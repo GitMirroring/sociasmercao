@@ -101,7 +101,7 @@ class modSociasMercao extends DolibarrModules
 		$this->dirs = array("/mymodule/temp");
 
 		// Config pages. Put here list of php page, stored into mymodule/admin directory, to use to setup module.
-		$this->config_page_url = array("setup.php@sociasmercao);
+		$this->config_page_url = array("setup.php@sociasmercao");
 
 		// Dependencies
 		$this->hidden = false;			// A condition to hide module
@@ -109,7 +109,7 @@ class modSociasMercao extends DolibarrModules
 		$this->depends = array('always1' => 'modMember');		// List of module class names as string that must be enabled if this module is enabled. Example: array('always1'=>'modModuleToEnable1','always2'=>'modModuleToEnable2', 'FR1'=>'modModuleToEnableFR'...)
 		$this->requiredby = array();	// List of module class names as string to disable if this one is disabled. Example: array('modModuleToDisable1', ...)
 		$this->conflictwith = array();	// List of module class names as string this module is in conflict with. Example: array('modModuleToDisable1', ...)
-		$this->langfiles = array();
+		$this->langfiles = array("sociasmercao@sociasmercao");
 		//$this->phpmin = array(7);					// Minimum version of PHP required by module
 		$this->need_dolibarr_version = array(9,0);		// Minimum version of Dolibarr required by module
 		$this->warnings_activation = array();			// Warning to show when we activate module. array('always'='text') or array('FR'='textfr','ES'='textes'...)
