@@ -1,14 +1,12 @@
-# MYMODULE FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
+# Socias Mercao module FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
 
 ## Features
-Description...
+This module expand membership module, what we want:
+* members paying quotas (manually, monthly, etc.)
+* members having with their quota a credit. (credit can be negative)
+* members are able to spend their credit for paying products.
 
-<!--
-![Screenshot mymodule](img/screenshot_mymodule.png?raw=true "MyModule"){imgmd}
--->
-
-Other modules are available on <a href="https://www.dolistore.com" target="_new">Dolistore.com</a>.
-
+We must integrate it with the membership module and the TPV module.
 
 
 ### Translations

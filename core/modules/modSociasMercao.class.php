@@ -1,7 +1,7 @@
 <?php
 /* Copyright (C) 2004-2018 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018	   Nicolas ZABOURI 	<info@inovea-conseil.com>
- * Copyright (C) ---Put here your own copyright and developer email---
+ * Copyright (C) 2019 Joaquín Cuéllar <joaquin@pixelada.org>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,20 +18,20 @@
  */
 
 /**
- * 	\defgroup   mymodule     Module MyModule
- *  \brief      MyModule module descriptor.
+ * 	\defgroup   sociasmercao    Module SociasMercao
+ *  \brief      SociasMercao module descriptor.
  *
- *  \file       htdocs/mymodule/core/modules/modMyModule.class.php
- *  \ingroup    mymodule
- *  \brief      Description and activation file for module MyModule
+ *  \file       htdocs/mymodule/core/modules/modSociasMercao.class.php
+ *  \ingroup    sociasmercao
+ *  \brief      Description and activation file for module SociasMercao
  */
 include_once DOL_DOCUMENT_ROOT .'/core/modules/DolibarrModules.class.php';
 
 
 /**
- *  Description and activation class for module MyModule
+ *  Description and activation class for module SociasMercao
  */
-class modMyModule extends DolibarrModules
+class modSociasMercao extends DolibarrModules
 {
 	/**
 	 * Constructor. Define names, constants, directories, boxes, permissions
@@ -46,9 +46,9 @@ class modMyModule extends DolibarrModules
 
 		// Id for module (must be unique).
 		// Use here a free id (See in Home -> System information -> Dolibarr for list of used modules id).
-		$this->numero = 500000;		// TODO Go on page https://wiki.dolibarr.org/index.php/List_of_modules_id to reserve id number for your module
+		$this->numero = 900000;		// TODO Go on page https://wiki.dolibarr.org/index.php/List_of_modules_id to reserve id number for your module
 		// Key text used to identify module (for permissions, menus, etc...)
-		$this->rights_class = 'mymodule';
+		$this->rights_class = 'sociasmercao';
 
 		// Family can be 'base' (core modules),'crm','financial','hr','projects','products','ecm','technic' (transverse modules),'interface' (link with external tools),'other','...'
 		// It is used to group modules by family in module setup page
