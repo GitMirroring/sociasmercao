@@ -106,7 +106,7 @@ class modSociasMercao extends DolibarrModules
 		// Dependencies
 		$this->hidden = false;			// A condition to hide module
 		//joa: i'd like to add core/member module ;-(
-		$this->depends = array('always1' => 'modAdherent');		// List of module class names as string that must be enabled if this module is enabled. Example: array('always1'=>'modModuleToEnable1','always2'=>'modModuleToEnable2', 'FR1'=>'modModuleToEnableFR'...)
+		$this->depends = array('always1' => 'modSociete');		// List of module class names as string that must be enabled if this module is enabled. Example: array('always1'=>'modModuleToEnable1','always2'=>'modModuleToEnable2', 'FR1'=>'modModuleToEnableFR'...)
 		$this->requiredby = array();	// List of module class names as string to disable if this one is disabled. Example: array('modModuleToDisable1', ...)
 		$this->conflictwith = array();	// List of module class names as string this module is in conflict with. Example: array('modModuleToDisable1', ...)
 		$this->langfiles = array("sociasmercao@sociasmercao");
