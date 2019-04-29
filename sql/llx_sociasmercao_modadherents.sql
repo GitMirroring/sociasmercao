@@ -24,6 +24,5 @@ CREATE TABLE llx_sociasmercao_modadherents(
 	-- ADDED
 	quota_type INTEGER DEFAULT 1 NOT NULL,
 	quota REAL,
-	)
 	-- END MODULEBUILDER FIELDS
 ) ENGINE=innodb;
