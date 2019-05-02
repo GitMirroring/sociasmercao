@@ -1,5 +1,5 @@
 <?php
-/* Copyright (C) ---Put here your own copyright and developer email---
+/* Copyright (C) 2019 Joaquín Cuéllar <joaquin@pixelada.org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,17 +16,19 @@
  */
 
 /**
- * \file    htdocs/modulebuilder/template/class/actions_mymodule.class.php
- * \ingroup mymodule
+ * \file    htdocs/sociasmercao/class/actions_sociasmercao.class.php
+ * \ingroup sociasmercao
  * \brief   Example hook overload.
  *
- * Put detailed description here.
+ * what we want:
+ *  - add a quota quantity definition for adherents
+ *  - add a quota renovation type for adherents (monthly, by cash...)
  */
 
 /**
- * Class ActionsMyModule
+ * Class ActionsSociasMercao
  */
-class ActionsMyModule
+class ActionsSociasMercao
 {
     /**
      * @var DoliDB Database handler.
