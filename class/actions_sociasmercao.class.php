@@ -104,7 +104,7 @@ class ActionsSociasMercao
 	   /* print_r($parameters); print_r($object); echo "action: " . $action; */
 	   if (in_array($parameters['currentcontext'], array('membercard')))  
 	   {
-	   	if($action 'create') //member creation
+	   	if($action == 'create') //member creation
 	   	{
 	   		$this->resprints .= '<table class="border" width="100%">';
 	   		$this->resprints .= '<tbody>';
@@ -112,7 +112,7 @@ class ActionsSociasMercao
 	   		$this->resprints .= '<tbody>';
 	   		$this->resprints .= "</table>\n";
 	   	}
-	   	if($action 'edit')
+	   	if($action == 'edit')
 	   	{
 		   	$this->resprints .= '<table class="border" width="100%">';
 	   		$this->resprints .= '<tbody>';
