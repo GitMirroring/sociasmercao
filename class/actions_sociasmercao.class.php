@@ -132,6 +132,7 @@ class ActionsSociasMercao
 		if (! $error) {
 			$this->results = array('myreturn' => 999);
 			//$this->resprints = 'A text to show';
+			print $this->resprints;
 			return 0; // or return 1 to replace standard code
 		} else {
 			$this->errors[] = 'Error message';
