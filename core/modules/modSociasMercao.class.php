@@ -19,7 +19,7 @@
  * 	\defgroup   sociasmercao    Module SociasMercao
  *  \brief      SociasMercao module descriptor.
  *
- *  \file       htdocs/mymodule/core/modules/modSociasMercao.class.php
+ *  \file       htdocs/sociasmercao/core/modules/modSociasMercao.class.php
  *  \ingroup    sociasmercao
  *  \brief      Description and activation file for module SociasMercao
  */
@@ -56,12 +56,12 @@ class modSociasMercao extends DolibarrModules
 		// Gives the possibility for the module, to provide his own family info and position of this family (Overwrite $this->family and $this->module_position. Avoid this)
 		//$this->familyinfo = array('myownfamily' => array('position' => '01', 'label' => $langs->trans("MyOwnFamily")));
 
-		// Module label (no space allowed), used if translation string 'ModuleMyModuleName' not found (MyModule is name of module).
+		// Module label (no space allowed), used if translation string 'ModuleSociasMercaoName' not found (SociasMercao is name of module).
 		$this->name = preg_replace('/^mod/i','',get_class($this));
-		// Module description, used if translation string 'ModuleMyModuleDesc' not found (MyModule is name of module).
+		// Module description, used if translation string 'ModuleSociasMercaoDesc' not found (SociasMercao is name of module).
 		$this->description = "Gestión de socias del Mercao Social";
 		// Used only if file README.md and README-LL.md not found.
-		$this->descriptionlong = "MyModule description (Long)";
+		$this->descriptionlong = "Gestión de socias del Mercao Social de Córdoba, con cuotas y pago de productos con cuota";
 
 		$this->editor_name = 'Pixelada S. Coop. And.';
 		$this->editor_url = 'https://pixelada.org';
@@ -71,7 +71,7 @@ class modSociasMercao extends DolibarrModules
 
         //Url to the file with your last numberversion of this module
         //$this->url_last_version = 'http://www.example.com/versionmodule.txt';
-		// Key used in llx_const table to save module status enabled/disabled (where MYMODULE is value of property name of module in uppercase)
+		// Key used in llx_const table to save module status enabled/disabled (where SOCIASMERCAO is value of property name of module in uppercase)
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		// Name of image file used for this module.
 		// If file is in theme/yourtheme/img directory under name object_pictovalue.png, use this->picto='pictovalue'
@@ -88,17 +88,17 @@ class modSociasMercao extends DolibarrModules
 		    'tpl' => 0,                                      	// Set this to 1 if module overwrite template dir (core/tpl)
 			'barcode' => 0,                                  	// Set this to 1 if module has its own barcode directory (core/modules/barcode)
 			'models' => 0,                                   	// Set this to 1 if module has its own models directory (core/modules/xxx)
-			'css' => array('/mymodule/css/mymodule.css.php'),	// Set this to relative path of css file if module has its own css file
-	 		'js' => array('/mymodule/js/mymodule.js.php'),          // Set this to relative path of js file if module must load a js on all pages
+			'css' => array('/sociasmercao/css/sociasmercao.css.php'),	// Set this to relative path of css file if module has its own css file
+	 		'js' => array('/sociasmercao/js/socaismercao.js.php'),          // Set this to relative path of js file if module must load a js on all pages
 			'hooks' => array('data'=>array('membertypecard','hookcontext2'), 'entity'=>'0'), 	// Set here all hooks context managed by module. To find available hook context, make a "grep -r '>initHooks(' *" on source code. You can also set hook context 'all'
 			'moduleforexternal' => 0							// Set this to 1 if feature of module are opened to external users
 		);
 
 		// Data directories to create when module is enabled.
-		// Example: this->dirs = array("/mymodule/temp","/mymodule/subdir");
-		$this->dirs = array("/mymodule/temp");
+		// Example: this->dirs = array("/sociasmercao/temp","/sociasmercao/subdir");
+		$this->dirs = array("/socaismercao/temp");
 
-		// Config pages. Put here list of php page, stored into mymodule/admin directory, to use to setup module.
+		// Config pages. Put here list of php page, stored into socaismercao/admin directory, to use to setup module.
 		$this->config_page_url = array("setup.php@sociasmercao");
 
 		// Dependencies
@@ -121,7 +121,7 @@ class modSociasMercao extends DolibarrModules
 		//                             1=>array('MYMODULE_MYNEWCONST2','chaine','myvalue','This is another constant to add',0, 'current', 1)
 		// );
 		$this->const = array(
-			1=>array('MYMODULE_MYCONSTANT', 'chaine', 'avalue', 'This is a constant to add', 1, 'allentities', 1)
+			1=>array('SOCIASMERCAO_MYCONSTANT', 'chaine', 'avalue', 'This is a constant to add', 1, 'allentities', 1)
 		);
 
 		// Some keys to add into the overwriting translation tables
@@ -237,13 +237,13 @@ class modSociasMercao extends DolibarrModules
 		/* BEGIN MODULEBUILDER TOPMENU */
 		$this->menu[$r++]=array('fk_menu'=>'',			                // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'top',			                // This is a Top menu entry
-								'titre'=>'MyModule',
-								'mainmenu'=>'mymodule',
+								'titre'=>'SociasMercao',
+								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'',
-								'url'=>'/mymodule/mymoduleindex.php',
-								'langs'=>'mymodule@mymodule',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
+								'url'=>'/sociasmercao/sociasmercaoindex.php',
+								'langs'=>'socaismercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 								'position'=>1000+$r,
-								'enabled'=>'$conf->mymodule->enabled',	// Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled.
+								'enabled'=>'$conf->sociasmercao->enabled',	// Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled.
 								'perms'=>'1',			                // Use 'perms'=>'$user->rights->mymodule->level1->level2' if you want your menu with a permission rules
 								'target'=>'',
 								'user'=>2);				                // 0=Menu for internal users, 1=external users, 2=both

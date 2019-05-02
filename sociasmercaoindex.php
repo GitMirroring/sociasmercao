@@ -1,8 +1,5 @@
 <?php
-/* Copyright (C) 2001-2005 Rodolphe Quiedeville <rodolphe@quiedeville.org>
- * Copyright (C) 2004-2015 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) 2005-2012 Regis Houssin        <regis.houssin@inodbox.com>
- * Copyright (C) 2015      Jean-François Ferry	<jfefe@aternatik.fr>
+/* Copyright (C) 2019 Joaquín Cuéllar <joaquin@pixelada.org>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,9 +16,9 @@
  */
 
 /**
- *	\file       htdocs/mymodule/template/mymoduleindex.php
- *	\ingroup    mymodule
- *	\brief      Home page of mymodule top menu
+ *	\file       htdocs/sociasmercao/sociasmercaoindex.php
+ *	\ingroup    sociasmercao
+ *	\brief      Home page of sociasmercao top menu
  */
 
 // Load Dolibarr environment
@@ -42,13 +39,13 @@ if (! $res) die("Include of main fails");
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
 
 // Load translation files required by the page
-$langs->loadLangs(array("mymodule@mymodule"));
+$langs->loadLangs(array("sociasmercao@sociasmercao"));
 
 $action=GETPOST('action', 'alpha');
 
 
 // Securite acces client
-if (! $user->rights->mymodule->read) accessforbidden();
+if (! $user->rights->sociasmercao->read) accessforbidden();
 $socid=GETPOST('socid','int');
 if (isset($user->societe_id) && $user->societe_id > 0)
 {
@@ -74,9 +71,9 @@ $now=dol_now();
 $form = new Form($db);
 $formfile = new FormFile($db);
 
-llxHeader("",$langs->trans("MyModuleArea"));
+llxHeader("",$langs->trans("SociasMercaoArea"));
 
-print load_fiche_titre($langs->trans("MyModuleArea"),'','mymodule.png@mymodule');
+print load_fiche_titre($langs->trans("SociasMercaoArea"),'','sociasmercao.png@sociasmercao');
 
 print '<div class="fichecenter"><div class="fichethirdleft">';
 
