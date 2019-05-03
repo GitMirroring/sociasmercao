@@ -264,19 +264,11 @@ class ActionsSociasMercao
 	   {
 	   	if($action == 'create') //member creation
 	   	{
-	   		$this->resprints .= '<table class="border" width="100%">';
-	   		$this->resprints .= '<tbody>';
 	   		$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-	   		//$this->resprints .= '<tbody>';
-	   		//$this->resprints .= "</table>\n";
 	   	}
 	   	if($action == 'edit')
 	   	{
-	//	   	$this->resprints .= '<table class="border" width="100%">';
-	 //  		$this->resprints .= '<tbody>';
-	  // 		$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-	   		//$this->resprints .= '<tbody>';
-	   		//$this->resprints .= "</table>\n";   	
+	  			$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
 	   	}
 	   	
 	 	}
