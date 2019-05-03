@@ -131,7 +131,6 @@ class ActionsSociasMercao
 
 		if (! $error) {
 			$this->results = array('myreturn' => 999);
-			//$this->resprints = 'A text to show';
 			print $this->resprints;
 			return 0; // or return 1 to replace standard code
 		} else {
@@ -266,4 +265,57 @@ class ActionsSociasMercao
 	}
 
 	/* Add here any other hooked methods... */
+	/**
+	 * Overloading the formObjectOptions function : replacing the parent's function with the one below
+	 *
+	 * @param   array           $parameters     Hook metadatas (context, etc...)
+	 * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
+	 * @param   string          $action         Current action (if set). Generally create or edit or null
+	 * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
+	 * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+	 */
+	public function formObjectOptions($parameters, &$object, &$action, $hookmanager)
+	{
+		global $conf, $user, $langs;
+
+		$error = 0; // Error counter
+		
+		/* MODIFYING ADHERENTS FORM */
+	   /* print_r($parameters); print_r($object); echo "action: " . $action; */
+	   if (in_array($parameters['currentcontext'], array('membercard')))  
+	   {
+	   	if($action == 'create') //member creation
+	   	{
+	   		$this->resprints .= '<table class="border" width="100%">';
+	   		$this->resprints .= '<tbody>';
+	   		$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
+	   		//$this->resprints .= '<tbody>';
+	   		//$this->resprints .= "</table>\n";
+	   	}
+	   	if($action == 'edit')
+	   	{
+		   	$this->resprints .= '<table class="border" width="100%">';
+	   		$this->resprints .= '<tbody>';
+	   		$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
+	   		//$this->resprints .= '<tbody>';
+	   		//$this->resprints .= "</table>\n";   	
+	   	}
+	   	
+	 	}
+       /* print_r($parameters); print_r($object); echo "action: " . $action; */
+	    if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
+	    {
+			// Do what you want here...
+			// You can for example call global vars like $fieldstosearchall to overwrite them, or update database depending on $action and $_POST values.
+		}
+
+		if (! $error) {
+			$this->results = array('myreturn' => 999);
+			print $this->resprints;
+			return 0; // or return 1 to replace standard code
+		} else {
+			$this->errors[] = 'Error message';
+			return -1;
+		}
+	}
 }
