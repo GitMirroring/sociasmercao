@@ -107,6 +107,7 @@ class ActionsSociasMercao
 			// You can for example call global vars like $fieldstosearchall to overwrite them, or update database depending on $action and $_POST values.
 		}
 
+
 		if (! $error) {
 			$this->results = array('myreturn' => 999);
 			print $this->resprints;
