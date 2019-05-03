@@ -100,28 +100,6 @@ class ActionsSociasMercao
 
 		$error = 0; // Error counter
 		
-		/* MODIFYING ADHERENTS FORM */
-	   /* print_r($parameters); print_r($object); echo "action: " . $action; */
-	   if (in_array($parameters['currentcontext'], array('membercard')))  
-	   {
-	   	if($action == 'create') //member creation
-	   	{
-	   		$this->resprints .= '<table class="border" width="100%">';
-	   		$this->resprints .= '<tbody>';
-	   		$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-	   		$this->resprints .= '<tbody>';
-	   		$this->resprints .= "</table>\n";
-	   	}
-	   	if($action == 'edit')
-	   	{
-		   	$this->resprints .= '<table class="border" width="100%">';
-	   		$this->resprints .= '<tbody>';
-	   		$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-	   		$this->resprints .= '<tbody>';
-	   		$this->resprints .= "</table>\n";   	
-	   	}
-	   	
-	 	}
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
 	    if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
 	    {
@@ -311,7 +289,6 @@ class ActionsSociasMercao
 
 		if (! $error) {
 			$this->results = array('myreturn' => 999);
-			print $this->resprints;
 			return 0; // or return 1 to replace standard code
 		} else {
 			$this->errors[] = 'Error message';
