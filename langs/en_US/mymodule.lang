@@ -51,3 +51,9 @@ MyPageName = My page name
 #
 MyWidget = My widget
 MyWidgetDescription = My widget description
+
+
+# fields
+
+QuotaType = Type of Quota
+Quota = Quota amount
