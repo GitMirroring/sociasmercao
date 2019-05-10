@@ -1,5 +1,5 @@
 <?php
-/* Copyright (C) 2019 Joaquín Cuéllar <joaquin@pixelada.org>
+/* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -99,8 +99,23 @@ class ActionsSociasMercao
 		global $conf, $user, $langs;
 
 		$error = 0; // Error counter
-		
-       /* print_r($parameters); print_r($object); echo "action: " . $action; */
+
+		/* TAKING REMOVING; UPDATING DATA FROM ADHERENTS FORM */
+	   /* print_r($parameters); print_r($object); echo "action: " . $action; */
+	   if (in_array($parameters['currentcontext'], array('membercard')))  
+	   {
+	   	if($action == 'update') //member creation
+	   	{
+	   	    $this->$object = new ModAdherents($db);
+	   	    $this->$object->$rowid = $object->$rowid;
+	   	    $this->$object->$quota = 	trim(GETPOST("MemberQuota", 'alpha'));
+	   	    $this->$object->$quota_type = '0';	   	    
+	   	    $this->$object->update($object->$user); 	    
+	   	}
+
+	 	}		
+
+	    /* print_r($parameters); print_r($object); echo "action: " . $action; */
 	    if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
 	    {
 			// Do what you want here...

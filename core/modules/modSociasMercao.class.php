@@ -1,5 +1,5 @@
 <?php
-/* Copyright (C) 2019 Joaquín Cuéllar <joaquin@pixelada.org>
+/* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,7 +16,7 @@
  */
 
 /**
- * 	\defgroup   sociasmercao    Module SociasMercao
+ *  \defgroup   sociasmercao    Module SociasMercao
  *  \brief      SociasMercao module descriptor.
  *
  *  \file       htdocs/sociasmercao/core/modules/modSociasMercao.class.php
@@ -38,9 +38,9 @@ class modSociasMercao extends DolibarrModules
 	 */
 	public function __construct($db)
 	{
-        global $langs,$conf;
+      global $langs,$conf;
 
-        $this->db = $db;
+      $this->db = $db;
 
 		// Id for module (must be unique).
 		// Use here a free id (See in Home -> System information -> Dolibarr for list of used modules id).
@@ -81,17 +81,17 @@ class modSociasMercao extends DolibarrModules
 		// Define some features supported by module (triggers, login, substitutions, menus, css, etc...)
 		$this->module_parts = array(
 		    'triggers' => 1,                                 	// Set this to 1 if module has its own trigger directory (core/triggers)
-			'login' => 0,                                    	// Set this to 1 if module has its own login method file (core/login)
-			'substitutions' => 1,                            	// Set this to 1 if module has its own substitution function file (core/substitutions)
-			'menus' => 0,                                    	// Set this to 1 if module has its own menus handler directory (core/menus)
-			'theme' => 0,                                    	// Set this to 1 if module has its own theme directory (theme)
+			 'login' => 0,                                    	// Set this to 1 if module has its own login method file (core/login)
+			 'substitutions' => 1,                            	// Set this to 1 if module has its own substitution function file (core/substitutions)
+			 'menus' => 0,                                    	// Set this to 1 if module has its own menus handler directory (core/menus)
+			 'theme' => 0,                                    	// Set this to 1 if module has its own theme directory (theme)
 		    'tpl' => 0,                                      	// Set this to 1 if module overwrite template dir (core/tpl)
-			'barcode' => 0,                                  	// Set this to 1 if module has its own barcode directory (core/modules/barcode)
-			'models' => 0,                                   	// Set this to 1 if module has its own models directory (core/modules/xxx)
-			'css' => array('/sociasmercao/css/sociasmercao.css.php'),	// Set this to relative path of css file if module has its own css file
-	 		'js' => array('/sociasmercao/js/socaismercao.js.php'),          // Set this to relative path of js file if module must load a js on all pages
-			'hooks' => array('data'=>array('membertypecard','membercard'), 'entity'=>'0'), 	// Set here all hooks context managed by module. To find available hook context, make a "grep -r '>initHooks(' *" on source code. You can also set hook context 'all'
-			'moduleforexternal' => 0							// Set this to 1 if feature of module are opened to external users
+			 'barcode' => 0,                                  	// Set this to 1 if module has its own barcode directory (core/modules/barcode)
+			 'models' => 0,                                   	// Set this to 1 if module has its own models directory (core/modules/xxx)
+			 'css' => array('/sociasmercao/css/sociasmercao.css.php'),	// Set this to relative path of css file if module has its own css file
+	 		 'js' => array('/sociasmercao/js/socaismercao.js.php'),          // Set this to relative path of js file if module must load a js on all pages
+			 'hooks' => array('data'=>array('membertypecard','membercard'), 'entity'=>'0'), 	// Set here all hooks context managed by module. To find available hook context, make a "grep -r '>initHooks(' *" on source code. You can also set hook context 'all'
+			 'moduleforexternal' => 0							// Set this to 1 if feature of module are opened to external users
 		);
 
 		// Data directories to create when module is enabled.
@@ -186,18 +186,18 @@ class modSociasMercao extends DolibarrModules
 
         // Boxes/Widgets
 		// Add here list of php file(s) stored in sociasmercao/core/boxes that contains class to show a widget.
-        $this->boxes = array(
-        	0=>array('file'=>'sociasmercaowidget1.php@sociasmercao','note'=>'Widget provided by SociasMercao','enabledbydefaulton'=>'Home'),
+      $this->boxes = array();
+      // 0=>array('file'=>'sociasmercaowidget1.php@sociasmercao','note'=>'Widget provided by SociasMercao','enabledbydefaulton'=>'Home'),
         	//1=>array('file'=>'mymodulewidget2.php@mymodule','note'=>'Widget provided by MyModule'),
         	//2=>array('file'=>'mymodulewidget3.php@mymodule','note'=>'Widget provided by MyModule')
-        );
+      // );
 
 
 		// Cronjobs (List of cron jobs entries to add when module is enabled)
 		// unit_frequency must be 60 for minute, 3600 for hour, 86400 for day, 604800 for week
-		$this->cronjobs = array(
-			0=>array('label'=>'MyJob label', 'jobtype'=>'method', 'class'=>'/sociasmercao/class/myobject.class.php', 'objectname'=>'MyObject', 'method'=>'doScheduledJob', 'parameters'=>'', 'comment'=>'Comment', 'frequency'=>2, 'unitfrequency'=>3600, 'status'=>0, 'test'=>'$conf->sociasmercao->enabled', 'priority'=>50)
-		);
+		$this->cronjobs = array();
+		// 0=>array('label'=>'MyJob label', 'jobtype'=>'method', 'class'=>'/sociasmercao/class/myobject.class.php', 'objectname'=>'MyObject', 'method'=>'doScheduledJob', 'parameters'=>'', 'comment'=>'Comment', 'frequency'=>2, 'unitfrequency'=>3600, 'status'=>0, 'test'=>'$conf->sociasmercao->enabled', 'priority'=>50)
+		// );
 		// Example: $this->cronjobs=array(0=>array('label'=>'My label', 'jobtype'=>'method', 'class'=>'/dir/class/file.class.php', 'objectname'=>'MyClass', 'method'=>'myMethod', 'parameters'=>'param1, param2', 'comment'=>'Comment', 'frequency'=>2, 'unitfrequency'=>3600, 'status'=>0, 'test'=>'$conf->mymodule->enabled', 'priority'=>50),
 		//                                1=>array('label'=>'My label', 'jobtype'=>'command', 'command'=>'', 'parameters'=>'param1, param2', 'comment'=>'Comment', 'frequency'=>1, 'unitfrequency'=>3600*24, 'status'=>0, 'test'=>'$conf->mymodule->enabled', 'priority'=>50)
 		// );
