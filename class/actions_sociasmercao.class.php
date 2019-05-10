@@ -112,7 +112,6 @@ class ActionsSociasMercao
 	   	    $this->$object->$quota_type = '0';	   	    
 	   	    $this->$object->update($object->$user); 	    
 	   	}
-
 	 	}		
 
 	    /* print_r($parameters); print_r($object); echo "action: " . $action; */
