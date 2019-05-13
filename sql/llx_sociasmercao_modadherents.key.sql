@@ -15,15 +15,15 @@
 
 
 -- BEGIN MODULEBUILDER INDEXES
-ALTER TABLE llx_cuotasocias_cuota ADD INDEX idx_cuotasocias_cuota_rowid (rowid);
-ALTER TABLE llx_cuotasocias_cuota ADD INDEX idx_cuotasocias_cuota_ref (ref);
-ALTER TABLE llx_cuotasocias_cuota ADD INDEX idx_cuotasocias_cuota_fk_soc (fk_soc);
-ALTER TABLE llx_cuotasocias_cuota ADD CONSTRAINT llx_cuotasocias_cuota_fk_user_creat FOREIGN KEY (fk_user_creat) REFERENCES llx_user(rowid);
-ALTER TABLE llx_cuotasocias_cuota ADD INDEX idx_cuotasocias_cuota_status (status);
+ALTER TABLE llx_sociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_rowid (rowid);
+ALTER TABLE llx_sociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_ref (ref);
+ALTER TABLE llx_sociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_fk_soc (fk_soc);
+ALTER TABLE llx_sociasmercao_modadherents ADD CONSTRAINT llx_sociasmercao_modadherents_fk_user_creat FOREIGN KEY (fk_user_creat) REFERENCES llx_user(rowid);
+ALTER TABLE llx_csociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_status (status);
 -- END MODULEBUILDER INDEXES
 
---ALTER TABLE llx_cuotasocias_cuota ADD UNIQUE INDEX uk_cuotasocias_cuota_fieldxy(fieldx, fieldy);
---ALTER TABLE llx_cuotasocias_cuota ADD CONSTRAINT llx_cuotasocias_cuota_fk_field FOREIGN KEY (fk_field) REFERENCES llx_cuotasocias_myotherobject(rowid);
+--ALTER TABLE llx_sociasmercao_modadherents ADD UNIQUE INDEX uk_sociasmercao_modadherents_fieldxy(fieldx, fieldy);
+--ALTER TABLE llx_csociasmercao_modadherents ADD CONSTRAINT llx_sociasmercao_modadherents_fk_field FOREIGN KEY (fk_field) REFERENCES llx_sociasmercao_modadherents(rowid);
 
 
 
