@@ -1,6 +1,6 @@
 <?php
 /* Copyright (C) 2015   Jean-François Ferry     <jfefe@aternatik.fr>
- * Copyright (C) ---Put here your own copyright and developer email---
+ * Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,9 +18,7 @@
 
 use Luracast\Restler\RestException;
 
-dol_include_once('/mymodule/class/myobject.class.php');
-
-
+dol_include_once('/sociasmercao/class/modadherents.class.php');
 
 /**
  * \file    htdocs/modulebuilder/template/class/api_mymodule.class.php
@@ -35,7 +33,7 @@ dol_include_once('/mymodule/class/myobject.class.php');
  * @access protected
  * @class  DolibarrApiAccess {@requires user,external}
  */
-class MyModuleApi extends DolibarrApi
+class SociasMercaoApi extends DolibarrApi
 {
     /**
      * @var array   $FIELDS     Mandatory fields, checked when create and update object
@@ -48,7 +46,7 @@ class MyModuleApi extends DolibarrApi
     /**
      * @var MyObject $myobject {@type MyObject}
      */
-    public $myobject;
+    public $modadherents;
 
     /**
      * Constructor
@@ -60,7 +58,7 @@ class MyModuleApi extends DolibarrApi
     {
 		global $db, $conf;
 		$this->db = $db;
-        $this->myobject = new MyObject($this->db);
+      $this->modadherents = new ModAdherents($this->db);
     }
 
     /**
@@ -76,20 +74,20 @@ class MyModuleApi extends DolibarrApi
      */
     function get($id)
     {
-		if(! DolibarrApiAccess::$user->rights->myobject->read) {
+		if(! DolibarrApiAccess::$user->rights->modadherents->read) {
 			throw new RestException(401);
 		}
 
-        $result = $this->myobject->fetch($id);
+        $result = $this->modadherents->fetch($id);
         if( ! $result ) {
-            throw new RestException(404, 'MyObject not found');
+            throw new RestException(404, 'ModAdherents not found');
         }
 
-		if( ! DolibarrApi::_checkAccessToResource('myobject',$this->myobject->id)) {
+		if( ! DolibarrApi::_checkAccessToResource('modadherents',$this->modadherents->id)) {
 			throw new RestException(401, 'Access not allowed for login '.DolibarrApiAccess::$user->login);
 		}
 
-		return $this->_cleanObjectDatas($this->myobject);
+		return $this->_cleanObjectDatas($this->modadherents);
     }
 
 
@@ -125,7 +123,7 @@ class MyModuleApi extends DolibarrApi
 
         $sql = "SELECT t.rowid";
         if ($restictonsocid && (!DolibarrApiAccess::$user->rights->societe->client->voir && !$socid) || $search_sale > 0) $sql .= ", sc.fk_soc, sc.fk_user"; // We need these fields in order to filter by sale (including the case where the user can only see his prospects)
-        $sql.= " FROM ".MAIN_DB_PREFIX."myobject_mytable as t";
+        $sql.= " FROM ".MAIN_DB_PREFIX."sociasmercao_modadherents as t";
 
         if ($restictonsocid && (!DolibarrApiAccess::$user->rights->societe->client->voir && !$socid) || $search_sale > 0) $sql.= ", ".MAIN_DB_PREFIX."societe_commerciaux as sc"; // We need this table joined to the select in order to filter by sale
         $sql.= " WHERE 1 = 1";
@@ -134,8 +132,8 @@ class MyModuleApi extends DolibarrApi
         //if ($mode == 1) $sql.= " AND s.client IN (1, 3)";
         //if ($mode == 2) $sql.= " AND s.client IN (2, 3)";
 
-        $tmpobject = new MyObject($db);
-        if ($tmpobject->ismultientitymanaged) $sql.= ' AND t.entity IN ('.getEntity('myobject').')';
+        $tmpobject = new ModAdherents($db);
+        if ($tmpobject->ismultientitymanaged) $sql.= ' AND t.entity IN ('.getEntity('modadherents').')';
         if ($restictonsocid && (!DolibarrApiAccess::$user->rights->societe->client->voir && !$socid) || $search_sale > 0) $sql.= " AND t.fk_soc = sc.fk_soc";
         if ($restictonsocid && $socid) $sql.= " AND t.fk_soc = ".$socid;
         if ($restictonsocid && $search_sale > 0) $sql.= " AND t.rowid = sc.fk_soc";		// Join for the needed table to filter by sale
@@ -172,7 +170,7 @@ class MyModuleApi extends DolibarrApi
             while ($i < $num)
             {
                 $obj = $db->fetch_object($result);
-                $myobject_static = new MyObject($db);
+                $myobject_static = new ModAdherents($db);
                 if($myobject_static->fetch($obj->rowid)) {
                     $obj_ret[] = $this->_cleanObjectDatas($myobject_static);
                 }
@@ -183,7 +181,7 @@ class MyModuleApi extends DolibarrApi
             throw new RestException(503, 'Error when retrieve myobject list');
         }
         if( ! count($obj_ret)) {
-            throw new RestException(404, 'No myobject found');
+            throw new RestException(404, 'No modadherents found');
         }
 		return $obj_ret;
     }
@@ -198,19 +196,19 @@ class MyModuleApi extends DolibarrApi
      */
     function post($request_data = null)
     {
-        if(! DolibarrApiAccess::$user->rights->myobject->create) {
+        if(! DolibarrApiAccess::$user->rights->modadherents->create) {
             throw new RestException(401);
         }
         // Check mandatory fields
         $result = $this->_validate($request_data);
 
         foreach($request_data as $field => $value) {
-            $this->myobject->$field = $value;
+            $this->modadherents->$field = $value;
         }
-        if( ! $this->myobject->create(DolibarrApiAccess::$user)) {
+        if( ! $this->modadherents->create(DolibarrApiAccess::$user)) {
             throw new RestException(500);
         }
-        return $this->myobject->id;
+        return $this->modadherents->id;
     }
 
     /**
@@ -224,24 +222,24 @@ class MyModuleApi extends DolibarrApi
      */
     function put($id, $request_data = null)
     {
-        if(! DolibarrApiAccess::$user->rights->myobject->create) {
+        if(! DolibarrApiAccess::$user->rights->modadherents->create) {
             throw new RestException(401);
         }
 
-        $result = $this->myobject->fetch($id);
+        $result = $this->modadherents->fetch($id);
         if( ! $result ) {
-            throw new RestException(404, 'MyObject not found');
+            throw new RestException(404, 'ModAdherents not found');
         }
 
-		if( ! DolibarrApi::_checkAccessToResource('myobject',$this->myobject->id)) {
+		if( ! DolibarrApi::_checkAccessToResource('modadherents',$this->modadherents->id)) {
 			throw new RestException(401, 'Access not allowed for login '.DolibarrApiAccess::$user->login);
 		}
 
         foreach($request_data as $field => $value) {
-            $this->myobject->$field = $value;
+            $this->modadherents->$field = $value;
         }
 
-        if($this->myobject->update($id, DolibarrApiAccess::$user))
+        if($this->modadherents->update($id, DolibarrApiAccess::$user))
             return $this->get($id);
 
         return false;
@@ -257,19 +255,19 @@ class MyModuleApi extends DolibarrApi
      */
     function delete($id)
     {
-    	if(! DolibarrApiAccess::$user->rights->myobject->delete) {
+    	if(! DolibarrApiAccess::$user->rights->modadherents->delete) {
 			throw new RestException(401);
 		}
-        $result = $this->myobject->fetch($id);
+        $result = $this->modadherents->fetch($id);
         if( ! $result ) {
-            throw new RestException(404, 'MyObject not found');
+            throw new RestException(404, 'ModAdherents not found');
         }
 
-        if( ! DolibarrApi::_checkAccessToResource('myobject',$this->myobject->id)) {
+        if( ! DolibarrApi::_checkAccessToResource('modadherents',$this->modadherents->id)) {
             throw new RestException(401, 'Access not allowed for login '.DolibarrApiAccess::$user->login);
         }
 
-		if( !$this->myobject->delete(DolibarrApiAccess::$user, 0))
+		if( !$this->modadherents->delete(DolibarrApiAccess::$user, 0))
         {
             throw new RestException(500);
         }
@@ -277,7 +275,7 @@ class MyModuleApi extends DolibarrApi
          return array(
             'success' => array(
                 'code' => 200,
-                'message' => 'MyObject deleted'
+                'message' => 'ModAdherents deleted'
             )
         );
     }
