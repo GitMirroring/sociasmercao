@@ -1,6 +1,6 @@
 <?php
 /* Copyright (C) 2007-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) ---Put here your own copyright and developer email---
+ * Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,9 +17,9 @@
  */
 
 /**
- * \file    test/unit/MyObjectTest.php
- * \ingroup mymodule
- * \brief   PHPUnit test for MyObject class.
+ * \file    test/unit/ModAdherentsTest.php
+ * \ingroup socaismercao
+ * \brief   PHPUnit test for ModAdherents class.
  */
 
 namespace test\unit;
@@ -28,7 +28,7 @@ namespace test\unit;
  * Class MyObjectTest
  * @package Testmymodule
  */
-class MyObjectTest extends \PHPUnit_Framework_TestCase
+class ModAdherentsTest extends \PHPUnit_Framework_TestCase
 {
 	/**
 	 * Global test setup
