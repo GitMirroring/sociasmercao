@@ -110,7 +110,7 @@ class ActionsSociasMercao
                $ToModify->rowid = $object->rowid;
                $ToModify->quota = 	trim(GETPOST("MemberQuota", 'alpha'));
                $ToModify->quota_type = '0';	   	    
-               $ToModify->update($object->user); 
+               $ToModify->update($user); 
                echo  $ToModify->quota;	    
            }
        }		
