@@ -25,6 +25,8 @@
  *  - add a quota renovation type for adherents (monthly, by cash...)
  */
 
+dol_include_once('/sociasmercao/class/modadherents.class.php', 'ModAdherents');
+
 /**
  * Class ActionsSociasMercao
  */

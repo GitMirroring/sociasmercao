@@ -25,7 +25,6 @@
  */
 include_once DOL_DOCUMENT_ROOT .'/core/modules/DolibarrModules.class.php';
 
-
 /**
  *  Description and activation class for module SociasMercao
  */
