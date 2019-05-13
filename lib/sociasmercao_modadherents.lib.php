@@ -1,5 +1,5 @@
 <?php
-/* Copyright (C) ---Put here your own copyright and developer email---
+/* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,27 +16,27 @@
  */
 
 /**
- * \file    htdocs/modulebuilder/template/lib/mymodule_myobject.lib.php
- * \ingroup mymodule
- * \brief   Library files with common functions for MyObject
+ * \file    htdocs/sociasmercao/lib/socaismercao_modadherents.lib.php
+ * \ingroup sociasmercao
+ * \brief   Library files with common functions for ModAdherents
  */
 
 /**
  * Prepare array of tabs for MyObject
  *
- * @param	MyObject	$object		MyObject
+ * @param	ModAdherents	$object		ModAdherents
  * @return 	array					Array of tabs
  */
-function myobjectPrepareHead($object)
+function modadherentsPrepareHead($object)
 {
 	global $db, $langs, $conf;
 
-	$langs->load("mymodule@mymodule");
+	$langs->load("sociasmercao@sociasmercao");
 
 	$h = 0;
 	$head = array();
 
-	$head[$h][0] = dol_buildpath("/mymodule/myobject_card.php", 1).'?id='.$object->id;
+	$head[$h][0] = dol_buildpath("/sociasmercao/modadherents_card.php", 1).'?id='.$object->id;
 	$head[$h][1] = $langs->trans("Card");
 	$head[$h][2] = 'card';
 	$h++;
@@ -46,7 +46,7 @@ function myobjectPrepareHead($object)
 		$nbNote = 0;
 		if (!empty($object->note_private)) $nbNote++;
 		if (!empty($object->note_public)) $nbNote++;
-		$head[$h][0] = dol_buildpath('/mymodule/myobject_note.php', 1).'?id='.$object->id;
+		$head[$h][0] = dol_buildpath('/sociasmercao/modadherents_note.php', 1).'?id='.$object->id;
 		$head[$h][1] = $langs->trans('Notes');
 		if ($nbNote > 0) $head[$h][1].= ' <span class="badge">'.$nbNote.'</span>';
 		$head[$h][2] = 'note';
@@ -55,16 +55,16 @@ function myobjectPrepareHead($object)
 
 	require_once DOL_DOCUMENT_ROOT.'/core/lib/files.lib.php';
 	require_once DOL_DOCUMENT_ROOT.'/core/class/link.class.php';
-	$upload_dir = $conf->mymodule->dir_output . "/myobject/" . dol_sanitizeFileName($object->ref);
+	$upload_dir = $conf->sociasmercao->dir_output . "/modadherents/" . dol_sanitizeFileName($object->ref);
 	$nbFiles = count(dol_dir_list($upload_dir,'files',0,'','(\.meta|_preview.*\.png)$'));
 	$nbLinks=Link::count($db, $object->element, $object->id);
-	$head[$h][0] = dol_buildpath("/mymodule/myobject_document.php", 1).'?id='.$object->id;
+	$head[$h][0] = dol_buildpath("/sociasmercao/modadherents_document.php", 1).'?id='.$object->id;
 	$head[$h][1] = $langs->trans('Documents');
 	if (($nbFiles+$nbLinks) > 0) $head[$h][1].= ' <span class="badge">'.($nbFiles+$nbLinks).'</span>';
 	$head[$h][2] = 'document';
 	$h++;
 
-	$head[$h][0] = dol_buildpath("/mymodule/myobject_agenda.php", 1).'?id='.$object->id;
+	$head[$h][0] = dol_buildpath("/sociasmercao/modadherents_agenda.php", 1).'?id='.$object->id;
 	$head[$h][1] = $langs->trans("Events");
 	$head[$h][2] = 'agenda';
 	$h++;
@@ -77,7 +77,7 @@ function myobjectPrepareHead($object)
 	//$this->tabs = array(
 	//	'entity:-tabname:Title:@mymodule:/mymodule/mypage.php?id=__ID__'
 	//); // to remove a tab
-	complete_head_from_modules($conf, $langs, $object, $head, $h, 'myobject@mymodule');
+	complete_head_from_modules($conf, $langs, $object, $head, $h, 'modadherents@sociasmercao');
 
 	return $head;
 }

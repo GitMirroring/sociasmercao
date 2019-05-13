@@ -1,6 +1,6 @@
 <?php
 /* Copyright (C) 2007-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) ---Put here your own copyright and developer email---
+ * Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org)>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,9 +17,9 @@
  */
 
 /**
- *   	\file       htdocs/modulebuilder/template/myobject_list.php
- *		\ingroup    mymodule
- *		\brief      List page for myobject
+ *   	\file       htdocs/sociasmercao/modadherents_list.php
+ *		\ingroup    sociasmercao
+ *		\brief      List page for modadherents
  */
 
 //if (! defined('NOREQUIREDB'))              define('NOREQUIREDB','1');					// Do not create database handler $db
@@ -58,10 +58,10 @@ if (! $res) die("Include of main fails");
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formcompany.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/date.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php';
-dol_include_once('/mymodule/class/myobject.class.php');
+dol_include_once('/sociasmercao/class/modadherents.class.php');
 
 // Load translation files required by the page
-$langs->loadLangs(array("mymodule@mymodule","other"));
+$langs->loadLangs(array("sociasmercao@sociasmercao","other"));
 
 $action     = GETPOST('action','aZ09')?GETPOST('action','aZ09'):'view';				// The action 'add', 'create', 'edit', 'update', 'view', ...
 $massaction = GETPOST('massaction','alpha');											// The bulk action (combo box choice into lists)
@@ -88,12 +88,12 @@ $pagenext = $page + 1;
 //if (! $sortorder) $sortorder="DESC";
 
 // Initialize technical objects
-$object = new MyObject($db);
+$object = new ModAdherents($db);
 $extrafields = new ExtraFields($db);
-$diroutputmassaction = $conf->mymodule->dir_output . '/temp/massgeneration/'.$user->id;
+$diroutputmassaction = $conf->sociasmercao->dir_output . '/temp/massgeneration/'.$user->id;
 $hookmanager->initHooks(array('myobjectlist'));     // Note that conf->hooks_modules contains array
 // Fetch optionals attributes and labels
-$extralabels = $extrafields->fetch_name_optionals_label('myobject');	// Load $extrafields->attributes['myobject']
+$extralabels = $extrafields->fetch_name_optionals_label('modadherents');	// Load $extrafields->attributes['myobject']
 $search_array_options = $extrafields->getOptionalsFromPost($object->table_element,'','search_');
 
 // Default sort order (if not yet defined by previous GETPOST)
@@ -178,11 +178,11 @@ if (empty($reshook))
 	}
 
 	// Mass actions
-	$objectclass='MyObject';
-	$objectlabel='MyObject';
-	$permtoread = $user->rights->mymodule->read;
-	$permtodelete = $user->rights->mymodule->delete;
-	$uploaddir = $conf->mymodule->dir_output;
+	$objectclass='ModAdherents';
+	$objectlabel='ModAdherents';
+	$permtoread = $user->rights->sociasmercao->read;
+	$permtodelete = $user->rights->sociasmercao->delete;
+	$uploaddir = $conf->sociasmercao->dir_output;
 	include DOL_DOCUMENT_ROOT.'/core/actions_massactions.inc.php';
 }
 
@@ -198,7 +198,7 @@ $now=dol_now();
 
 //$help_url="EN:Module_MyObject|FR:Module_MyObject_FR|ES:Módulo_MyObject";
 $help_url='';
-$title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("MyObjects"));
+$title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("ModAdherents"));
 
 
 // Build and execute select
@@ -331,7 +331,7 @@ $arrayofmassactions =  array(
 	//'presend'=>$langs->trans("SendByMail"),
 	//'builddoc'=>$langs->trans("PDFMerge"),
 );
-if ($user->rights->mymodule->delete) $arrayofmassactions['predelete']=$langs->trans("Delete");
+if ($user->rights->sociasmercao->delete) $arrayofmassactions['predelete']=$langs->trans("Delete");
 if (GETPOST('nomassaction','int') || in_array($massaction, array('presend','predelete'))) $arrayofmassactions=array();
 $massactionbutton=$form->selectMassAction('', $arrayofmassactions);
 
@@ -583,8 +583,8 @@ if (in_array('builddoc',$arrayofmassactions) && ($nbtotalofrecords === '' || $nb
 	$urlsource.=str_replace('&amp;','&',$param);
 
 	$filedir=$diroutputmassaction;
-	$genallowed=$user->rights->mymodule->read;
-	$delallowed=$user->rights->mymodule->create;
+	$genallowed=$user->rights->sociasmercao->read;
+	$delallowed=$user->rights->sociasmercao->create;
 
 	print $formfile->showdocuments('massfilesarea_mymodule','',$filedir,$urlsource,0,$delallowed,'',1,1,0,48,1,$param,$title,'','','',null,$hidegeneratedfilelistifempty);
 }
