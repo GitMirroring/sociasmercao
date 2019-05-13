@@ -109,9 +109,11 @@ class ActionsSociasMercao
                $ToModify = new ModAdherents($this->db);
                $ToModify->rowid = $object->rowid;
                $ToModify->quota = 	trim(GETPOST("MemberQuota", 'alpha'));
-               $ToModify->quota_type = '0';	   	    
-               $ToModify->update($user); 
-               echo  $ToModify->quota;	    
+               $ToModify->quota_type = '0';             	    
+               if($ToModify->update($user)<0)
+               {
+               	$ToModify->create($user);
+               } 
            }
        }		
 
