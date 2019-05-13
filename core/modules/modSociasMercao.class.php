@@ -89,14 +89,14 @@ class modSociasMercao extends DolibarrModules
 			 'barcode' => 0,                                  	// Set this to 1 if module has its own barcode directory (core/modules/barcode)
 			 'models' => 0,                                   	// Set this to 1 if module has its own models directory (core/modules/xxx)
 			 'css' => array('/sociasmercao/css/sociasmercao.css.php'),	// Set this to relative path of css file if module has its own css file
-	 		 'js' => array('/sociasmercao/js/socaismercao.js.php'),          // Set this to relative path of js file if module must load a js on all pages
+	 		 'js' => array('/sociasmercao/js/sociasmercao.js.php'),          // Set this to relative path of js file if module must load a js on all pages
 			 'hooks' => array('data'=>array('membertypecard','membercard'), 'entity'=>'0'), 	// Set here all hooks context managed by module. To find available hook context, make a "grep -r '>initHooks(' *" on source code. You can also set hook context 'all'
 			 'moduleforexternal' => 0							// Set this to 1 if feature of module are opened to external users
 		);
 
 		// Data directories to create when module is enabled.
 		// Example: this->dirs = array("/sociasmercao/temp","/sociasmercao/subdir");
-		$this->dirs = array("/socaismercao/temp");
+		$this->dirs = array("/sociasmercao/temp");
 
 		// Config pages. Put here list of php page, stored into socaismercao/admin directory, to use to setup module.
 		$this->config_page_url = array("setup.php@sociasmercao");
@@ -241,7 +241,7 @@ class modSociasMercao extends DolibarrModules
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'',
 								'url'=>'/sociasmercao/sociasmercaoindex.php',
-								'langs'=>'socaismercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
+								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 								'position'=>1000+$r,
 								'enabled'=>'$conf->sociasmercao->enabled',	// Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled.
 								'perms'=>'1',			                // Use 'perms'=>'$user->rights->mymodule->level1->level2' if you want your menu with a permission rules
