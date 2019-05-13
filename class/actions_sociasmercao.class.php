@@ -106,7 +106,7 @@ class ActionsSociasMercao
        {
            if($action == 'update') //member creation
            {           	           	   
-               $this->$object = new ModAdherents($this->$db);
+               $this->$object = new ModAdherents($this->db);
                $this->$object->$rowid = $object->$rowid;
                $this->$object->$quota = 	trim(GETPOST("MemberQuota", 'alpha'));
                $this->$object->$quota_type = '0';	   	    
