@@ -96,7 +96,7 @@ class ActionsSociasMercao
     */
     public function doActions($parameters, &$object, &$action, $hookmanager)
     {
-        global $db, $conf, $user, $langs;
+        $conf, $user, $langs;
 
         $error = 0; // Error counter
 
@@ -106,12 +106,12 @@ class ActionsSociasMercao
        {
            if($action == 'update') //member creation
            {           	           	   
-               $this->$object = new ModAdherents($db);
-               $this->$object->$rowid = $object->$rowid;
-               $this->$object->$quota = 	trim(GETPOST("MemberQuota", 'alpha'));
-               $this->$object->$quota_type = '0';	   	    
-               $this->$object->update($object->$user); 
-               echo  $this->$object->$quota;	    
+               $ToModify = new ModAdherents($this->db);
+               $ToModify->rowid = $object->$rowid;
+               $ToModify->quota = 	trim(GETPOST("MemberQuota", 'alpha'));
+               $ToModify->quota_type = '0';	   	    
+               $ToModify->update($object->$user); 
+               echo  $ToModify->quota;	    
            }
        }		
 
