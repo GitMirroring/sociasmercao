@@ -31,275 +31,278 @@
 class ActionsSociasMercao
 {
     /**
-     * @var DoliDB Database handler.
-     */
+    * @var DoliDB Database handler.
+    */
     public $db;
 
     /**
-     * @var string Error code (or message)
-     */
+    * @var string Error code (or message)
+    */
     public $error = '';
 
     /**
-     * @var array Errors
-     */
+    * @var array Errors
+    */
     public $errors = array();
 
 
-	/**
-	 * @var array Hook results. Propagated to $hookmanager->resArray for later reuse
-	 */
-	public $results = array();
+    /**
+    * @var array Hook results. Propagated to $hookmanager->resArray for later reuse
+    */
+    public $results = array();
 
-	/**
-	 * @var string String displayed by executeHook() immediately after return
-	 */
-	public $resprints;
+    /**
+    * @var string String displayed by executeHook() immediately after return
+    */
+    public $resprints;
 
+    /**
+    * Constructor
+    *
+    *  @param		DoliDB    $db    Database    handler
+    */
+    public function __construct($db)
+    {
+        $this->db = $db;
+    }
 
-	/**
-	 * Constructor
-	 *
-	 *  @param		DoliDB		$db      Database handler
-	 */
-	public function __construct($db)
-	{
-	    $this->db = $db;
-	}
+    /**
+    * Execute action
+    *
+    * @param	array			$parameters		Array of parameters
+    * @param	CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
+    * @param	string			$action      	'add', 'update', 'view'
+    * @return	int         					<0 if KO,
+    *                           				=0 if OK but we want to process standard actions too,
+    *                            				>0 if OK and we want to replace standard actions.
+    */
+    function getNomUrl($parameters,&$object,&$action)
+    {
+        global $db,$langs,$conf,$user;
+        $this->resprints = '';
+        return 0;
+    }
 
+    /**
+    * Overloading the doActions function : replacing the parent's function with the one below
+    *
+    * @param   array           $parameters     Hook metadatas (context, etc...)
+    * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
+    * @param   string          $action         Current action (if set). Generally create or edit or null
+    * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
+    * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+    */
+    public function doActions($parameters, &$object, &$action, $hookmanager)
+    {
+        global $conf, $user, $langs;
 
-	/**
-	 * Execute action
-	 *
-	 * @param	array			$parameters		Array of parameters
-	 * @param	CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
-	 * @param	string			$action      	'add', 'update', 'view'
-	 * @return	int         					<0 if KO,
-	 *                           				=0 if OK but we want to process standard actions too,
-	 *                            				>0 if OK and we want to replace standard actions.
-	 */
-	function getNomUrl($parameters,&$object,&$action)
-	{
-		global $db,$langs,$conf,$user;
-		$this->resprints = '';
-		return 0;
-	}
+        $error = 0; // Error counter
 
-	/**
-	 * Overloading the doActions function : replacing the parent's function with the one below
-	 *
-	 * @param   array           $parameters     Hook metadatas (context, etc...)
-	 * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
-	 * @param   string          $action         Current action (if set). Generally create or edit or null
-	 * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-	 * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
-	 */
-	public function doActions($parameters, &$object, &$action, $hookmanager)
-	{
-		global $conf, $user, $langs;
-
-		$error = 0; // Error counter
-
-		/* TAKING REMOVING; UPDATING DATA FROM ADHERENTS FORM */
-	   /* print_r($parameters); print_r($object); echo "action: " . $action; */
-	   if (in_array($parameters['currentcontext'], array('membercard')))  
-	   {
-	   	if($action == 'update') //member creation
-	   	{
-	   	    $this->$object = new ModAdherents($db);
-	   	    $this->$object->$rowid = $object->$rowid;
-	   	    $this->$object->$quota = 	trim(GETPOST("MemberQuota", 'alpha'));
-	   	    $this->$object->$quota_type = '0';	   	    
-	   	    $this->$object->update($object->$user); 	    
-	   	}
-	 	}		
-
-	    /* print_r($parameters); print_r($object); echo "action: " . $action; */
-	    if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
-	    {
-			// Do what you want here...
-			// You can for example call global vars like $fieldstosearchall to overwrite them, or update database depending on $action and $_POST values.
-		}
-
-
-		if (! $error) {
-			$this->results = array('myreturn' => 999);
-			print $this->resprints;
-			return 0; // or return 1 to replace standard code
-		} else {
-			$this->errors[] = 'Error message';
-			return -1;
-		}
-	}
-
-
-	/**
-	 * Overloading the doActions function : replacing the parent's function with the one below
-	 *
-	 * @param   array           $parameters     Hook metadatas (context, etc...)
-	 * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
-	 * @param   string          $action         Current action (if set). Generally create or edit or null
-	 * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-	 * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
-	 */
-	public function doMassActions($parameters, &$object, &$action, $hookmanager)
-	{
-	    global $conf, $user, $langs;
-
-	    $error = 0; // Error counter
-
-        /* print_r($parameters); print_r($object); echo "action: " . $action; */
-	    if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
-	    {
-	        foreach($parameters['toselect'] as $objectid)
-	        {
-	            // Do action on each object id
-	        }
-	    }
-
-	    if (! $error) {
-	        $this->results = array('myreturn' => 999);
-	        $this->resprints = 'A text to show';
-	        return 0; // or return 1 to replace standard code
-	    } else {
-	        $this->errors[] = 'Error message';
-	        return -1;
-	    }
-	}
-
-
-	/**
-	 * Overloading the addMoreMassActions function : replacing the parent's function with the one below
-	 *
-	 * @param   array           $parameters     Hook metadatas (context, etc...)
-	 * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
-	 * @param   string          $action         Current action (if set). Generally create or edit or null
-	 * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-	 * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
-	 */
-	public function addMoreMassActions($parameters, &$object, &$action, $hookmanager)
-	{
-	    global $conf, $user, $langs;
-
-	    $error = 0; // Error counter
-
-        /* print_r($parameters); print_r($object); echo "action: " . $action; */
-	    if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
-	    {
-	        $this->resprints = '<option value="0"'.($disabled?' disabled="disabled"':'').'>'.$langs->trans("MyModuleMassAction").'</option>';
-	    }
-
-	    if (! $error) {
-	        return 0; // or return 1 to replace standard code
-	    } else {
-	        $this->errors[] = 'Error message';
-	        return -1;
-	    }
-	}
-
-
-
-	/**
-	 * Execute action
-	 *
-	 * @param	array	$parameters		Array of parameters
-	 * @param   Object	$object		   	Object output on PDF
-	 * @param   string	$action     	'add', 'update', 'view'
-	 * @return  int 		        	<0 if KO,
-	 *                          		=0 if OK but we want to process standard actions too,
-	 *  	                            >0 if OK and we want to replace standard actions.
-	 */
-	function beforePDFCreation($parameters, &$object, &$action)
-	{
-		global $conf, $user, $langs;
-		global $hookmanager;
-
-		$outputlangs=$langs;
-
-		$ret=0; $deltemp=array();
-		dol_syslog(get_class($this).'::executeHooks action='.$action);
-
-		/* print_r($parameters); print_r($object); echo "action: " . $action; */
-		if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
-		{
-
-		}
-
-		return $ret;
-	}
-
-	/**
-	 * Execute action
-	 *
-	 * @param	array	$parameters		Array of parameters
-	 * @param   Object	$pdfhandler   	PDF builder handler
-	 * @param   string	$action     	'add', 'update', 'view'
-	 * @return  int 		        	<0 if KO,
-	 *                          		=0 if OK but we want to process standard actions too,
-	 *  	                            >0 if OK and we want to replace standard actions.
-	 */
-	function afterPDFCreation($parameters, &$pdfhandler, &$action)
-	{
-		global $conf, $user, $langs;
-		global $hookmanager;
-
-		$outputlangs=$langs;
-
-		$ret=0; $deltemp=array();
-		dol_syslog(get_class($this).'::executeHooks action='.$action);
-
-		/* print_r($parameters); print_r($object); echo "action: " . $action; */
-		if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
-		{
-
-		}
-
-		return $ret;
-	}
-
-	/* Add here any other hooked methods... */
-	/**
-	 * Overloading the formObjectOptions function : replacing the parent's function with the one below
-	 *
-	 * @param   array           $parameters     Hook metadatas (context, etc...)
-	 * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
-	 * @param   string          $action         Current action (if set). Generally create or edit or null
-	 * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-	 * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
-	 */
-	public function formObjectOptions($parameters, &$object, &$action, $hookmanager)
-	{
-		global $conf, $user, $langs;
-
-		$error = 0; // Error counter
-		
-		/* MODIFYING ADHERENTS FORM */
-	   /* print_r($parameters); print_r($object); echo "action: " . $action; */
-	   if (in_array($parameters['currentcontext'], array('membercard')))  
-	   {
-	   	if($action == 'create') //member creation
-	   	{
-	   		$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-	   	}
-	   	if($action == 'edit')
-	   	{
-	  			$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-	   	}
-	   	
-	 	}
+       /* TAKING REMOVING; UPDATING DATA FROM ADHERENTS FORM */
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
-	    if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
-	    {
-			// Do what you want here...
-			// You can for example call global vars like $fieldstosearchall to overwrite them, or update database depending on $action and $_POST values.
-		}
+       if (in_array($parameters['currentcontext'], array('membercard')))  
+       {
+           if($action == 'update') //member creation
+           {
+               $this->$object = new ModAdherents($db);
+               $this->$object->$rowid = $object->$rowid;
+               $this->$object->$quota = 	trim(GETPOST("MemberQuota", 'alpha'));
+               $this->$object->$quota_type = '0';	   	    
+               $this->$object->update($object->$user); 
+               echo  $this->$object->$quota;	    
+           }
+       }		
 
-		if (! $error) {
-			$this->results = array('myreturn' => 999);
-			return 0; // or return 1 to replace standard code
-		} else {
-			$this->errors[] = 'Error message';
-			return -1;
-		}
-	}
+       /* print_r($parameters); print_r($object); echo "action: " . $action; */
+       if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
+       {
+           // Do what you want here...
+           // You can for example call global vars like $fieldstosearchall to overwrite them, or update database depending on $action and $_POST values.
+       }
+
+       if (! $error) 
+       {
+           $this->results = array('myreturn' => 999);
+           print $this->resprints;
+           return 0; // or return 1 to replace standard code
+       } 
+       else 
+       {
+           $this->errors[] = 'Error message';
+           return -1;
+       }
+    }
+
+    /**
+    * Overloading the doActions function : replacing the parent's function with the one below
+    *
+    * @param   array           $parameters     Hook metadatas (context, etc...)
+    * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
+    * @param   string          $action         Current action (if set). Generally create or edit or null
+    * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
+    * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+    */
+    public function doMassActions($parameters, &$object, &$action, $hookmanager)
+    {
+        global $conf, $user, $langs;
+
+        $error = 0; // Error counter
+
+        /* print_r($parameters); print_r($object); echo "action: " . $action; */
+        if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
+        {
+            foreach($parameters['toselect'] as $objectid)
+            {
+                // Do action on each object id
+            }
+        }
+
+        if (! $error)
+        {
+            $this->results = array('myreturn' => 999);
+            $this->resprints = 'A text to show';
+            return 0; // or return 1 to replace standard code
+        } 
+        else 
+        {
+            $this->errors[] = 'Error message';
+            return -1;
+        }
+    }
+
+    /**
+    * Overloading the addMoreMassActions function : replacing the parent's function with the one below
+    *
+    * @param   array           $parameters     Hook metadatas (context, etc...)
+    * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
+    * @param   string          $action         Current action (if set). Generally create or edit or null
+    * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
+    * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+    */
+    public function addMoreMassActions($parameters, &$object, &$action, $hookmanager)
+    {
+        global $conf, $user, $langs;
+
+        $error = 0; // Error counter
+
+        /* print_r($parameters); print_r($object); echo "action: " . $action; */
+        if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
+        {
+            $this->resprints = '<option value="0"'.($disabled?' disabled="disabled"':'').'>'.$langs->trans("MyModuleMassAction").'</option>';
+        }
+
+        if (! $error)
+        {
+            return 0; // or return 1 to replace standard code
+        } 
+        else 
+        {
+            $this->errors[] = 'Error message';
+            return -1;
+        }
+    }
+
+    /**
+    * Execute action
+    *
+    * @param	array	$parameters		Array of parameters
+    * @param   Object	$object		   	Object output on PDF
+    * @param   string	$action     	'add', 'update', 'view'
+    * @return  int 		        	<0 if KO,
+    *                          		=0 if OK but we want to process standard actions too,
+    *  	                            >0 if OK and we want to replace standard actions.
+    */
+    function beforePDFCreation($parameters, &$object, &$action)
+    {
+        global $conf, $user, $langs;
+        global $hookmanager;
+
+        $outputlangs=$langs;
+
+        $ret=0; $deltemp=array();
+        dol_syslog(get_class($this).'::executeHooks action='.$action);
+
+        /* print_r($parameters); print_r($object); echo "action: " . $action; */
+        if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
+        {  
+
+        }
+        return $ret;
+    }
+
+    /**
+    * Execute action
+    *
+    * @param	array	$parameters		Array of parameters
+    * @param   Object	$pdfhandler   	PDF builder handler
+    * @param   string	$action     	'add', 'update', 'view'
+    * @return  int 		        	<0 if KO,
+    *                          		=0 if OK but we want to process standard actions too,
+    *  	                            >0 if OK and we want to replace standard actions.
+    */
+    function afterPDFCreation($parameters, &$pdfhandler, &$action)
+    {
+        global $conf, $user, $langs;
+        global $hookmanager;
+
+        $outputlangs=$langs;
+
+        $ret=0; $deltemp=array();
+        dol_syslog(get_class($this).'::executeHooks action='.$action);
+
+        /* print_r($parameters); print_r($object); echo "action: " . $action; */
+        if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))		// do something only for the context 'somecontext1' or 'somecontext2'
+        {
+
+        }
+        return $ret;
+    }
+
+    /* Add here any other hooked methods... */
+    /**
+    * Overloading the formObjectOptions function : replacing the parent's function with the one below
+    *
+    * @param   array           $parameters     Hook metadatas (context, etc...)
+    * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
+    * @param   string          $action         Current action (if set). Generally create or edit or null
+    * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
+    * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+    */
+    public function formObjectOptions($parameters, &$object, &$action, $hookmanager)
+    {
+        global $conf, $user, $langs;
+
+        $error = 0; // Error counter
+		
+        /* MODIFYING ADHERENTS FORM */
+        /* print_r($parameters); print_r($object); echo "action: " . $action; */
+        if (in_array($parameters['currentcontext'], array('membercard')))  
+        {
+            if($action == 'create') //member creation
+            {
+                $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
+            }
+            if($action == 'edit')
+            {
+                $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
+            }
+        }
+        /* print_r($parameters); print_r($object); echo "action: " . $action; */
+        if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
+        {
+            // Do what you want here...
+            // You can for example call global vars like $fieldstosearchall to overwrite them, or update database depending on $action and $_POST values.
+        }
+
+        if (! $error)
+        {
+            $this->results = array('myreturn' => 999);
+            return 0; // or return 1 to replace standard code
+        } 
+        else 
+        {
+            $this->errors[] = 'Error message';
+            return -1;
+        }
+    }
 }
