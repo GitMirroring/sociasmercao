@@ -96,9 +96,9 @@ class ActionsSociasMercao
     */
     public function doActions($parameters, &$object, &$action, $hookmanager)
     {
-        $conf, $user, $langs;
-
-        $error = 0; // Error counter
+    	global $conf, $user, $langs;
+    	
+    	$error = 0; // Error counter
 
        /* TAKING REMOVING; UPDATING DATA FROM ADHERENTS FORM */
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
