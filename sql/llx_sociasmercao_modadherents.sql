@@ -1,4 +1,4 @@
--- Copyright (C) 2019 Pixelada S. Coop. And. <info@pixelada.org>
+-- Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
 --
 -- This program is free software: you can redistribute it and/or modify
 -- it under the terms of the GNU General Public License as published by
@@ -14,15 +14,24 @@
 -- along with this program.  If not, see http://www.gnu.org/licenses/.
 
 
-CREATE TABLE llx_sociasmercao_modadherents(
-	-- BEGIN MODULEBUILDER FIELDS
-	rowid INTEGER AUTO_INCREMENT PRIMARY KEY,
-	entity INTEGER DEFAULT 1 NOT NULL,
-	date_creation DATETIME NOT NULL,
-	tms TIMESTAMP NOT NULL,
-	import_key VARCHAR(14),
-	-- ADDED
-	quota_type INTEGER DEFAULT 1 NOT NULL,
-	quota REAL
-	-- END MODULEBUILDER FIELDS
+CREATE TABLE llx_cuotasocias_cuota(
+        -- BEGIN MODULEBUILDER FIELDS
+        rowid integer AUTO_INCREMENT PRIMARY KEY NOT NULL, 
+        ref varchar(128) NOT NULL, 
+        label varchar(255), 
+        amount double(24,8) DEFAULT NULL, 
+        fk_soc integer, 
+        description text, 
+        note_public text, 
+        note_private text, 
+        date_creation datetime NOT NULL, 
+        tms timestamp NOT NULL, 
+        fk_user_creat integer NOT NULL, 
+        fk_user_modif integer, 
+        import_key varchar(14), 
+        status integer NOT NULL,
+        -- END MODULEBUILDER FIELDS
+	    -- ADDED
+	    quota_type INTEGER DEFAULT 1 NOT NULL,
+	    quota REAL	    
 ) ENGINE=innodb;
