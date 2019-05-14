@@ -622,6 +622,41 @@ class ModAdherents extends CommonObject
 
 		return $error;
 	}
+		/**
+	 * Check an object id/ref exists
+	 * If you don't need/want to instantiate object and just need to know if object exists, use this method instead of fetch
+	 *
+	 *  @param	int		$id      	Id of object
+	 *  @param  string	$ref     	Ref of object to check
+	 *  @return int     			<0 if KO, 0 if OK but not found, >0 if OK and exists
+	 */
+	public function isExistingObject($id, $ref = '')
+	{
+		global $db,$conf;
+
+		$sql = "SELECT rowid, ref";
+		$sql.= " FROM ".MAIN_DB_PREFIX."sociasmercao_".$this->element;
+		$sql.= " WHERE entity IN (".getEntity($element).")" ;
+
+		if ($id > 0) $sql.= " AND rowid = ".$db->escape($id);
+		elseif ($ref) $sql.= " AND ref = '".$db->escape($ref)."'";
+		else {
+			$error='ErrorWrongParameters';
+			dol_print_error(get_class()."::isExistingObject ".$error, LOG_ERR);
+			return -1;
+		}
+		if ($ref) $sql.= " AND entity = ".$conf->entity;
+
+		dol_syslog(get_class()."::isExistingObject", LOG_DEBUG);
+		$resql = $db->query($sql);
+		if ($resql)
+		{
+			$num=$db->num_rows($resql);
+			if ($num > 0) return 1;
+			else return 0;
+		}
+		return -1;
+	}
 }
 
 /**
