@@ -291,6 +291,8 @@ class ActionsSociasMercao
             {
                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
                 $this->resprints .= '<tr><td>parameters rowid:'.$parameters['rowid'].'</td></tr>';
+                $this->resprints .= '<tr><td>object rowid:'.$object->rowid.'</td></tr>';
+                $this->resprints .= '<tr><td>object id:'.$object->id.'</td></tr>';
             }
         }
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
