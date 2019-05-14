@@ -636,17 +636,9 @@ class ModAdherents extends CommonObject
 
 		$sql = "SELECT rowid, ref";
 		$sql.= " FROM ".MAIN_DB_PREFIX."sociasmercao_".$this->element;
-		$sql.= " WHERE entity IN (".getEntity($element).")" ;
-
-		if ($id > 0) $sql.= " AND rowid = ".$db->escape($id);
-		elseif ($ref) $sql.= " AND ref = '".$db->escape($ref)."'";
-		else {
-			$error='ErrorWrongParameters';
-			dol_print_error(get_class()."::isExistingObject ".$error, LOG_ERR);
-			return -1;
-		}
-		if ($ref) $sql.= " AND entity = ".$conf->entity;
-
+		$sql.= " WHERE rowid = ".$db->escape($id);
+		if ($ref) $sql.= " AND ref = '".$db->escape($ref)."'";
+		
 		dol_syslog(get_class()."::isExistingObject", LOG_DEBUG);
 		$resql = $db->query($sql);
 		if ($resql)
