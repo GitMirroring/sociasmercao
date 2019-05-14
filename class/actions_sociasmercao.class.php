@@ -285,12 +285,12 @@ class ActionsSociasMercao
             if($action == 'create') //member creation
             {
                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-                $this->resprints .= '<tr><td>'.$parameters['id'].'</td></tr>';
+                $this->resprints .= '<tr><td>'.$parameters['rowid'].'</td></tr>';
             }
             if($action == 'edit')
             {
                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-                $this->resprints .= '<tr><td>'.$parameters['id'].'</td></tr>';
+                $this->resprints .= '<tr><td>'.$parameters['rowid'].'</td></tr>';
             }
         }
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
