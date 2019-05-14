@@ -284,20 +284,18 @@ class ActionsSociasMercao
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
         if (in_array($parameters['currentcontext'], array('membercard')))  
         {
-            if($action == 'create') //member creation
-            {
-                $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-                // $this->resprints .= '<tr><td>parameters rowid:'.$parameters['rowid'].'</td></tr>';
-                $results['id'] = $object->id;
-            }
-            if($action == 'edit')
-            {
-                $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-                // $this->resprints .= '<tr><td>parameters rowid:'.$parameters['rowid'].'</td></tr>';
-                // $this->resprints .= '<tr><td>object rowid:'.$object->rowid.'</td></tr>';
-                // $this->resprints .= '<tr><td>object id:'.$object->id.'</td></tr>';
-                $results['id'] = $object->id;        
-            }
+        		 $MyAdh = new ModAdherents($this->db);
+             if($action == 'create') //member creation
+             {
+                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
+                 $results['id'] = $object->id;
+             }
+             if($action == 'edit')
+             {
+             	  $MyAdh->fetch($object->id,$object->id);
+                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
+                 $results['id'] = $object->id;        
+             }
         }
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
         if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
