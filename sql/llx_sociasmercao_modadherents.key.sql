@@ -17,9 +17,11 @@
 -- BEGIN MODULEBUILDER INDEXES
 ALTER TABLE llx_sociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_rowid (rowid);
 ALTER TABLE llx_sociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_ref (ref);
-ALTER TABLE llx_sociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_fk_soc (fk_soc);
-ALTER TABLE llx_sociasmercao_modadherents ADD CONSTRAINT llx_sociasmercao_modadherents_fk_user_creat FOREIGN KEY (fk_user_creat) REFERENCES llx_user(rowid);
+-- ALTER TABLE llx_sociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_fk_soc (fk_soc);
+-- ALTER TABLE llx_sociasmercao_modadherents ADD CONSTRAINT llx_sociasmercao_modadherents_fk_user_creat FOREIGN KEY (fk_user_creat) REFERENCES llx_user(rowid);
 ALTER TABLE llx_csociasmercao_modadherents ADD INDEX idx_sociasmercao_modadherents_status (status);
+-- we use the reference as unique reference to member rowid
+ALTER TABLE llx_csociasmercao_modadherents ADD UNIQUE(ref);
 -- END MODULEBUILDER INDEXES
 
 --ALTER TABLE llx_sociasmercao_modadherents ADD UNIQUE INDEX uk_sociasmercao_modadherents_fieldxy(fieldx, fieldy);
