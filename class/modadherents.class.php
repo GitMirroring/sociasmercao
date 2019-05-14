@@ -630,7 +630,7 @@ class ModAdherents extends CommonObject
 	 *  @param  string	$ref     	Ref of object to check
 	 *  @return int     			<0 if KO, 0 if OK but not found, >0 if OK and exists
 	 */
-	public function isExistingObject($id, $ref = '')
+	public function myIsExistingObject($id, $ref = '')
 	{
 		global $db,$conf;
 
