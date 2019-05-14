@@ -26,6 +26,7 @@
  */
 
 dol_include_once('/sociasmercao/class/modadherents.class.php', 'ModAdherents');
+require_once DOL_DOCUMENT_ROOT.'/core/class/html.form.class.php';
 
 /**
  * Class ActionsSociasMercao
@@ -57,6 +58,12 @@ class ActionsSociasMercao
     * @var string String displayed by executeHook() immediately after return
     */
     public $resprints;
+    
+    /**
+    * Defining Quota Type
+    */
+	 $QuotaType["manual"] = $langs->trans("PaymentManual");
+	 $QuotaType["monthly"] = $langs->trans("PaymentMonthly");
 
     /**
     * Constructor
@@ -291,6 +298,11 @@ class ActionsSociasMercao
         		 $MyAdh = new ModAdherents($this->db);
              if($action == 'create') //member creation
              {
+             	  $form = new Form($this->db);
+
+		           $this->resprints .= '<tr><td><span class="fieldrequired">'.$langs->trans("QuotaType").'</span></td><td>';
+		           $this->resprints .= $form->selectarray("QuotaType", $this->QuotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->QuotaType));
+		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
                  $results['id'] = $object->id;
              }

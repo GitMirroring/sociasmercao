@@ -57,3 +57,5 @@ MyWidgetDescription = My widget description
 
 QuotaType = forma de pago de cuota
 MemberQuota = Cuota
+PaymentManual = Pago manual
+PaymentMonthly = Pago mensual
