@@ -111,10 +111,14 @@ class ActionsSociasMercao
                $ToModify->ref = $object->id; 
                $ToModify->id = $ToModify->ref;              
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
-               $ToModify->quota_type = $object->id;             	    
-               if($ToModify->create($user)<0)
+               $ToModify->quota_type = $object->id; 
+               if($ToModify->isExistingObject($ToModify->element, $ToModify->id, $ToModify->ref, '')
                {
-               	$ToModify->update($user);
+               	 $ToModify->update($user);
+               } 
+               else 
+               {         	    
+                   $ToModify->create($user);
                } 
            }
        }		
