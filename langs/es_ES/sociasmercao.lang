@@ -55,5 +55,5 @@ MyWidgetDescription = My widget description
 
 # fields
 
-QuotaType = Tipo de cuota
-Quota = Cuota
+QuotaType = forma de pago de cuota
+MemberQuota = Cuota

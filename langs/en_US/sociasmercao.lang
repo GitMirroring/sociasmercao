@@ -14,35 +14,46 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #
-# Générique
+# Generic
 #
 
 # Module label 'ModuleMyModuleName'
-ModuleMyModuleName = Mon module
+ModuleMyModuleName = MyModule
 # Module description 'ModuleMyModuleDesc'
-ModuleMyModuleDesc = Description de MyModule
+ModuleMyModuleDesc = MyModule description
 
 #
-# Page d'administration
+# Admin page
 #
-MyModuleSetup = Configuration du module MyModule
-Settings = Réglages
-MyModuleSetupPage = Page de configuration du module MyModule
+MyModuleSetup = MyModule setup
+Settings = Settings
+MyModuleSetupPage = MyModule setup page
+MYMODULE_MYPARAM1 = My param 1
+MYMODULE_MYPARAM1Tooltip = My param 1 tooltip
+MYMODULE_MYPARAM2=My param 2
+MYMODULE_MYPARAM2Tooltip=My param 2 tooltip
+
 
 #
-# Page À propos
+# About page
 #
-About = À propos
-MyModuleAbout = À propos de MyModule
-MyModuleAboutPage = Page à propos de MyModule
+About = About
+MyModuleAbout = About MyModule
+MyModuleAboutPage = MyModule about page
 
 #
-# Page d'exemple
+# Sample page
 #
-MyPageName = Nom de ma page
+MyPageName = My page name
 
 #
-# Box d'exemple
+# Sample widget
 #
-MyWidget = Mon widget
-MyWidgetDescription = Description de mon widget
+MyWidget = My widget
+MyWidgetDescription = My widget description
+
+
+# fields
+
+QuotaType = Fee payment method
+MemberQuota = Fee amount
