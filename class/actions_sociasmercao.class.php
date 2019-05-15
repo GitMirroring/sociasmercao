@@ -299,7 +299,7 @@ class ActionsSociasMercao
              {
              	  $form = new Form($this->db);
 
-		           $this->resprints .= '<tr><td><span class="fieldrequired">'.$langs->trans("QuotaType").'</span></td><td>';
+		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
 		           $this->resprints .= $form->selectarray("QuotaType", $QuotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->quota_type));
 		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
@@ -310,7 +310,7 @@ class ActionsSociasMercao
              	  $MyAdh->fetch($object->id,$object->id);
              	  $form = new Form($this->db);
 
-		           $this->resprints .= '<tr><td><span class="fieldrequired">'.$langs->trans("QuotaType").'</span></td><td>';
+		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
 		           $this->resprints .= $form->selectarray("QuotaType", $QuotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$myAdh->quota_type));
 		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
