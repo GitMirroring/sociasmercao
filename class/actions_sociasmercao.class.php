@@ -58,13 +58,6 @@ class ActionsSociasMercao
     * @var string String displayed by executeHook() immediately after return
     */
     public $resprints;
-    
-    /**
-    * Defining Quota Type
-    */
-    public $quotaType = array();
-	 $quotaType["manual"] = $langs->trans("PaymentManual");
-	 $quotaType["monthly"] = $langs->trans("PaymentMonthly");
 
     /**
     * Constructor
@@ -289,6 +282,11 @@ class ActionsSociasMercao
     public function formObjectOptions($parameters, &$object, &$action, $hookmanager)
     {
         global $conf, $user, $langs;
+        /**
+        * Defining Quota Type
+        */
+        $QuotaType["manual"] = $langs->trans("PaymentManual");
+        $QuotaType["monthly"] = $langs->trans("PaymentMonthly");
 
         $error = 0; // Error counter
 		
@@ -302,7 +300,7 @@ class ActionsSociasMercao
              	  $form = new Form($this->db);
 
 		           $this->resprints .= '<tr><td><span class="fieldrequired">'.$langs->trans("QuotaType").'</span></td><td>';
-		           $this->resprints .= $form->selectarray("QuotaType", $this->quotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->quotaType));
+		           $this->resprints .= $form->selectarray("QuotaType", $QuotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->quota_type));
 		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
                  $results['id'] = $object->id;
@@ -310,6 +308,11 @@ class ActionsSociasMercao
              if($action == 'edit')
              {
              	  $MyAdh->fetch($object->id,$object->id);
+             	  $form = new Form($this->db);
+
+		           $this->resprints .= '<tr><td><span class="fieldrequired">'.$langs->trans("QuotaType").'</span></td><td>';
+		           $this->resprints .= $form->selectarray("QuotaType", $QuotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$myAdh->quota_type));
+		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
                  $results['id'] = $object->id;        
              }
