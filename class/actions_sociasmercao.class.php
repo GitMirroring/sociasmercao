@@ -295,16 +295,16 @@ class ActionsSociasMercao
         if (in_array($parameters['currentcontext'], array('membercard')))  
         {
         		 $MyAdh = new ModAdherents($this->db);
-             if($action == 'create') //member creation
-             {
-             	  $form = new Form($this->db);
+             // if($action == 'create') //member creation
+             // {
+             // 	  $form = new Form($this->db);
 
-		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
-		           $this->resprints .= $form->selectarray("QuotaType", $MyAdh->array_quota_type, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->quota_type));
-		           $this->resprints .= "</td></tr>";
-                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
-                 $results['id'] = $object->id;
-             }
+		       //     $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
+		       //     $this->resprints .= $form->selectarray("QuotaType", $MyAdh->array_quota_type, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->quota_type));
+		       //     $this->resprints .= "</td></tr>";
+             //     $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'int')?GETPOST('quota', 'int'):$object->quota).'"></td></tr>';
+             //     $results['id'] = $object->id;
+             // }
              if($action == 'edit')
              {
              	  $MyAdh->fetch($object->id,$object->id);
@@ -313,7 +313,7 @@ class ActionsSociasMercao
 		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
 		           $this->resprints .= $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->db2key_quota_type($MyAdh->quota_type));
 		           $this->resprints .= "</td></tr>";
-                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
+                 $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
                  $results['id'] = $object->id;        
              }
         }
