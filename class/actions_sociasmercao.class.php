@@ -62,9 +62,9 @@ class ActionsSociasMercao
     /**
     * Defining Quota Type
     */
-    $QuotaType = array();
-	 $QuotaType["manual"] = $langs->trans("PaymentManual");
-	 $QuotaType["monthly"] = $langs->trans("PaymentMonthly");
+    public $quotaType = array();
+	 $quotaType["manual"] = $langs->trans("PaymentManual");
+	 $quotaType["monthly"] = $langs->trans("PaymentMonthly");
 
     /**
     * Constructor
@@ -302,7 +302,7 @@ class ActionsSociasMercao
              	  $form = new Form($this->db);
 
 		           $this->resprints .= '<tr><td><span class="fieldrequired">'.$langs->trans("QuotaType").'</span></td><td>';
-		           $this->resprints .= $form->selectarray("QuotaType", $this->QuotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->QuotaType));
+		           $this->resprints .= $form->selectarray("QuotaType", $this->quotaType, (GETPOSTISSET("QuotaType")?GETPOST("QuotaType", 'alpha'):$object->quotaType));
 		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$object->quota).'"></td></tr>';
                  $results['id'] = $object->id;
