@@ -652,8 +652,6 @@ class ModAdherents extends CommonObject
 		}
 		return -1;
 	}
-			$this->build_quota_type_arrays();
-	}
 
 	/**
 	 * Build our quota type arrays, for form select box in GUI, 
