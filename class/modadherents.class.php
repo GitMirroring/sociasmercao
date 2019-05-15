@@ -117,7 +117,9 @@ class ModAdherents extends CommonObject
 	public $quota_type;
 	public $quota;
 	// END MODULEBUILDER PROPERTIES
-
+	//quota type arrays!
+	public $array_quota_type;
+	public $key_array_quota_type;
 	// If this object has a subtable with lines
 
 	/**
@@ -179,6 +181,7 @@ class ModAdherents extends CommonObject
 				}
 			}
 		}
+		$this->build_quota_type_arrays();
 	}
 
 	/**
@@ -649,6 +652,62 @@ class ModAdherents extends CommonObject
 		}
 		return -1;
 	}
+			$this->build_quota_type_arrays();
+	}
+
+	/**
+	 * Build our quota type arrays, for form select box in GUI, 
+	 * and it relationship with int quota_type database value
+	 *
+	 */
+	public function build_quota_type_arrays()
+	{
+        global $langs;
+        /**
+        * Defining Quota Type strings array
+        */
+        $this->array_quota_type["manual"] = $langs->trans("PaymentManual");
+        $this->array_quota_type["monthly"] = $langs->trans("PaymentMonthly");
+        /**
+        * Defining Quota Type keys array
+        */
+        $this->key_array_quota_type[0] = "manual";
+        $this->key_array_quota_type[1] = "monthly";              
+	}
+	
+	/**
+	 * From database quota type value to array key 
+	 * 
+	 * @param int dbvalue
+	 * @return string arrayKey
+	 */
+	public function db2key_quota_type($dbValue)
+	{
+        if($dbValue != 0 || $dbValue != 1)
+        {
+        	    $dbValue = 0;
+        }
+        return $this->key_array_quota_type[$dbValue];         
+	}	
+	
+	/**
+	 * From array key to database quota type value 
+	 * 
+	 * @param string arrayKey
+	 * @return int dbValue
+	 */
+	public function key2db_quota_type($key)
+	{
+        if($key == "monthly")
+        {
+        	   $dbValue = 1;
+        }
+        else 
+        {
+            $dbValue = 0;	
+     	  }
+        return $dbValue;         
+	}	
 }
 
 /**
