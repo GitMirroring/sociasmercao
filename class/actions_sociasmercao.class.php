@@ -62,6 +62,7 @@ class ActionsSociasMercao
     /**
     * Defining Quota Type
     */
+    $QuotaType = array();
 	 $QuotaType["manual"] = $langs->trans("PaymentManual");
 	 $QuotaType["monthly"] = $langs->trans("PaymentMonthly");
 
