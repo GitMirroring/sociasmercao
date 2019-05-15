@@ -311,7 +311,7 @@ class ActionsSociasMercao
              	  $form = new Form($this->db);
 
 		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
-		           $this->resprints .= $form->selectarray("QuotaType", $QuotaType, 2);
+		           $this->resprints .= $form->selectarray("QuotaType", $QuotaType, $QuotaType[$myAdh->quota_type]);
 		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="text" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
                  $results['id'] = $object->id;        
