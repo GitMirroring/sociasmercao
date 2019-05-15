@@ -681,7 +681,7 @@ class ModAdherents extends CommonObject
 	 */
 	public function db2key_quota_type($dbValue)
 	{
-        if($dbValue != 0 || $dbValue != 1)
+        if($dbValue != 0 && $dbValue != 1)
         {
         	    $dbValue = 0;
         }
