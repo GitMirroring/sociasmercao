@@ -53,7 +53,8 @@ MyWidget = My widget
 MyWidgetDescription = My widget description
 
 # TABS
-
+##list adherents
+ListOfModAdherents = Lista de los miembros del Mercao
 
 
 # fields
