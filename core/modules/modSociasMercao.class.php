@@ -238,7 +238,7 @@ class modSociasMercao extends DolibarrModules
 								'type'=>'top',			                // This is a Top menu entry
 								'titre'=>'Socias Mercao',
 								'mainmenu'=>'sociasmercao',
-								'leftmenu'=>'',
+								'leftmenu'=>'sociasmercao',
 								'url'=>'/sociasmercao/sociasmercaoindex.php',
 								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 								'position'=>1000+$r,
@@ -250,12 +250,12 @@ class modSociasMercao extends DolibarrModules
 		/* END MODULEBUILDER TOPMENU */
 
 		/* BEGIN MODULEBUILDER LEFTMENU MYOBJECT */
-		$this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
+		$this->menu[$r++]=array('fk_menu'=>'fk_mainmenu=sociasmercao',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
 								'titre'=>'List Members',
 								'mainmenu'=>'sociasmercao',
-								'leftmenu'=>'sociasmercao members_list',
-								'url'=>'/mymodule/modadherents_list.php',
+								'leftmenu'=>'sociasmercao_members_list',
+								'url'=>'/sociasmercao/modadherents_list.php',
 								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 								'position'=>1000+$r,
 								'enabled'=>'$conf->mymodule->enabled',  // Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
