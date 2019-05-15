@@ -283,14 +283,15 @@ else
 	$num = $db->num_rows($resql);
 }
 
+//GENTOOZA, REMOVED FOR TESTING PURPOSES
 // Direct jump if only one record found
-if ($num == 1 && ! empty($conf->global->MAIN_SEARCH_DIRECT_OPEN_IF_ONLY_ONE) && $search_all)
-{
-	$obj = $db->fetch_object($resql);
-	$id = $obj->rowid;
-	header("Location: ".dol_buildpath('/mymodule/myobject_card.php', 1).'?id='.$id);
-	exit;
-}
+//if ($num == 1 && ! empty($conf->global->MAIN_SEARCH_DIRECT_OPEN_IF_ONLY_ONE) && $search_all)
+//{
+//	$obj = $db->fetch_object($resql);
+//	$id = $obj->rowid;
+//	header("Location: ".dol_buildpath('/mymodule/myobject_card.php', 1).'?id='.$id);
+//	exit;
+//}
 
 
 // Output page
