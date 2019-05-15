@@ -365,7 +365,7 @@ print_barre_liste($title, $page, $_SERVER["PHP_SELF"], $param, $sortfield, $sort
 // Add code for pre mass action (confirmation or email presend form)
 $topicmail="SendMyObjectRef";
 $modelmail="myobject";
-$objecttmp=new MyObject($db);
+$objecttmp=new ModAdherents($db);
 $trackid='xxxx'.$object->id;
 include DOL_DOCUMENT_ROOT.'/core/tpl/massactions_pre.tpl.php';
 
