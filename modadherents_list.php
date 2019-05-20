@@ -139,9 +139,9 @@ foreach($object->fields as $key => $val)
 	if (! empty($val['visible'])) $arrayfields['t.'.$key]=array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position']);
 }
 // fields from adherents
-$arrayfields['d.lastname'] = array('label'=>$langs->trans("Lastname"), 'checked'=>1, 'position'=>2);
-$arrayfields['d.firstname'] = array('label'=>$langs->trans("Firstname"), 'checked'=>1, 'position'=>3);
-$arrayfields['d.email'] = array('label'=>$langs->trans("Email"), 'checked'=>1, 'position'=>4);
+$arrayfields['d.lastname'] = array('label'=>$langs->trans("Lastname"), 'checked'=>1, 'position'=>11);
+$arrayfields['d.firstname'] = array('label'=>$langs->trans("Firstname"), 'checked'=>1, 'position'=>12);
+$arrayfields['d.email'] = array('label'=>$langs->trans("Email"), 'checked'=>1, 'position'=>13);
 // Extra fields
 if (is_array($extrafields->attributes[$object->table_element]['label']) && count($extrafields->attributes[$object->table_element]['label']) > 0)
 {
@@ -505,22 +505,24 @@ while ($i < min($num, $limit))
 	}
 	// Store properties in $full_member for adherents
 	$full_member->id = $obj->rowid;
-	if (isset($obj->firstname)) $object->firstname = $obj->firstname;
-	if (isset($obj->lastname)) $object->lastname = $obj->lastname;
-	if (isset($obj->email)) $object->email = $obj->email;
+	if (isset($obj->firstname)) $full_member->firstname = $obj->firstname;
+	if (isset($obj->lastname)) $full_member->lastname = $obj->lastname;
+	if (isset($obj->email)) $full_member->email = $obj->email;
 	
 	// Show here line of result
 	print '<tr class="oddeven">';
 	foreach($arrayfields as $key => $val)
 	{
+       $pure_key = preg_split ("/\./", $key)[1];
+       $prefix = preg_split ("/\./", $key)[0];
 	    $cssforfield='';
 	    if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	    elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	    
 	    if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
-	    elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
+	    elseif ($key == 't.ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
 	    
-	    if (! empty($arrayfields['t.'.$key]['checked']) || ! empty($arrayfields['d.'.$key]['checked']))
+	    if (! empty($arrayfields[$key]['checked']))
 		{
 			print '<td';
 			if ($cssforfield || $val['css']) print ' class="';
@@ -529,14 +531,21 @@ while ($i < min($num, $limit))
 			print $val['css'];
 			if ($cssforfield || $val['css']) print '"';
 			print '>';
-			print $object->showOutputField($val, $key, $obj->$key, '');
+			if ($prefix == 't')
+			{
+			    print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');
+			}
+			elseif($prefix == 'd')
+			{
+			    print $full_member->showOutputField($val, $pure_key, $obj->$pure_key, '');				
+			}
 			print '</td>';
 			if (! $i) $totalarray['nbfield']++;
 			//TODO polemic cause of .t prefix
 			if (! empty($val['isameasure'])) 
 			{
-				if (! $i) $totalarray['pos'][$totalarray['nbfield']]='t.'.$key;
-				$totalarray['val']['t.'.$key] += $obj->$key;
+				if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$pure_key;
+				$totalarray['val'][$pure_key] += $obj->pure_$key;
 			}
 		}
 	}
