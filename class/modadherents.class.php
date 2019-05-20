@@ -738,7 +738,7 @@ class ModAdherents extends CommonObject
 		if ($key == quota_type)
 		{
 			$type = 'varchar(255)';
-			$value = $this->db2key_quota_type($value);
+			$value = $this->array_quota_type[$this->db2key_quota_type($value)];
 		}
 
 		// Convert var to be able to share same code than showOutputField of extrafields
