@@ -533,12 +533,12 @@ while ($i < min($num, $limit))
 			print '>';
 			if ($prefix == 't')
 			{
-				 print "pref: ".$prefix." pure key: ".$pure_key;
+				 print "pref: ".$prefix.", pure key: ".$pure_key. ", obj->pur_key: ".$obj->$pure_key;
 			    print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');
 			}
 			elseif($prefix == 'd')
 			{
-				 print "pref: ".$prefix." pure key: ".$pure_key;
+				 print "pref: ".$prefix.", pure key: ".$pure_key. ", obj->pur_key: ".$obj->$pure_key;
 			    print $full_member->showOutputField($val, $pure_key, $obj->$pure_key, '');				
 			}
 			print '</td>';
