@@ -139,9 +139,9 @@ foreach($object->fields as $key => $val)
 	if (! empty($val['visible'])) $arrayfields['t.'.$key]= array_merge ($val,array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position'], 'type'=>$val['type']));
 }
 // fields from adherents
-$arrayfields['d.lastname'] = array('label'=>$langs->trans("Lastname"), 'checked'=>1, 'position'=>11, 'type'=>'varchar(50)', 'hidden'=>0);
-$arrayfields['d.firstname'] = array('label'=>$langs->trans("Firstname"), 'checked'=>1, 'position'=>12, 'type'=>'varchar(50)', 'hidden'=>0);
-$arrayfields['d.email'] = array('label'=>$langs->trans("Email"), 'checked'=>1, 'position'=>13, 'type'=>'varchar(255)', 'hidden'=>0);
+$arrayfields['d.lastname'] = array('label'=>$langs->trans("Lastname"), 'checked'=>1, 'position'=>11, 'type'=>'varchar(50)', 'hidden'=>0, 'visible'=>1);
+$arrayfields['d.firstname'] = array('label'=>$langs->trans("Firstname"), 'checked'=>1, 'position'=>12, 'type'=>'varchar(50)', 'visible'=>1);
+$arrayfields['d.email'] = array('label'=>$langs->trans("Email"), 'checked'=>1, 'position'=>13, 'type'=>'varchar(255)', 'visible'=>1);
 // Extra fields
 if (is_array($extrafields->attributes[$object->table_element]['label']) && count($extrafields->attributes[$object->table_element]['label']) > 0)
 {
