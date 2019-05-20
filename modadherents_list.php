@@ -139,9 +139,9 @@ foreach($object->fields as $key => $val)
 	if (! empty($val['visible'])) $arrayfields['t.'.$key]=array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position']);
 }
 // fields from adherents
-$arrayfields['d.lastname'] = array('label'=>$langs->trans("Lastname"), 'checked'=>1, 'position' = 2);
-$arrayfields['d.firstname'] = array('label'=>$langs->trans("Firstname"), 'checked'=>1, 'position' = 3);
-$arrayfields['d.email'] = array('label'=>$langs->trans("Email"), 'checked'=>1, 'position' = 4);
+$arrayfields['d.lastname'] = array('label'=>$langs->trans("Lastname"), 'checked'=>1, 'position'=>2);
+$arrayfields['d.firstname'] = array('label'=>$langs->trans("Firstname"), 'checked'=>1, 'position'=>3);
+$arrayfields['d.email'] = array('label'=>$langs->trans("Email"), 'checked'=>1, 'position'=>4);
 // Extra fields
 if (is_array($extrafields->attributes[$object->table_element]['label']) && count($extrafields->attributes[$object->table_element]['label']) > 0)
 {
