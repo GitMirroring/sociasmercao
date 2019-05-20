@@ -136,7 +136,7 @@ $arrayfields=array();
 foreach($object->fields as $key => $val)
 {
 	// If $val['visible']==0, then we never show the field
-	if (! empty($val['visible'])) $arrayfields['t.'.$key]=array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position'], 'type'=>$val['type']);
+	if (! empty($val['visible'])) $arrayfields['t.'.$key]= array_merge ($val,array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position'], 'type'=>$val['type']));
 }
 // fields from adherents
 $arrayfields['d.lastname'] = array('label'=>$langs->trans("Lastname"), 'checked'=>1, 'position'=>11, 'type'=>'varchar(50)');
