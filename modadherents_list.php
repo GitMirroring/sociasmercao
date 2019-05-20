@@ -422,7 +422,8 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 // Fields title search
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
-foreach($object->fields as $key => $val)
+// foreach($object->fields as $key => $val)
+foreach ($arrayfields as $key => $val)
 {
 	$cssforfield='';
 	if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
@@ -448,7 +449,8 @@ print '</tr>'."\n";
 // Fields title label
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
-foreach($object->fields as $key => $val)
+// foreach($object->fields as $key => $val)
+foreach ($arrayfields as $key => $val)
 {
 	$cssforfield='';
 	if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
@@ -495,10 +497,15 @@ while ($i < min($num, $limit))
 	{
 		if (isset($obj->$key)) $object->$key = $obj->$key;
 	}
-
+	// Store properties in $full_member for adherents
+	$full_member->id = $obj->rowid;
+	if (isset($obj->firstname)) $object->firstname = $obj->firstname;
+	if (isset($obj->lastname)) $object->lastname = $obj->lastname;
+	if (isset($obj->email)) $object->email = $obj->email;
+	
 	// Show here line of result
 	print '<tr class="oddeven">';
-	foreach($object->fields as $key => $val)
+	foreach($arrayfields as $key => $val)
 	{
 	    $cssforfield='';
 	    if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
@@ -507,7 +514,7 @@ while ($i < min($num, $limit))
 	    if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	    elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
 	    
-	    if (! empty($arrayfields['t.'.$key]['checked']))
+	    if (! empty($arrayfields['t.'.$key]['checked']) || ! empty($arrayfields['d.'.$key]['checked']))
 		{
 			print '<td';
 			if ($cssforfield || $val['css']) print ' class="';
@@ -519,7 +526,8 @@ while ($i < min($num, $limit))
 			print $object->showOutputField($val, $key, $obj->$key, '');
 			print '</td>';
 			if (! $i) $totalarray['nbfield']++;
-			if (! empty($val['isameasure']))
+			//TODO polemic cause of .t prefix
+			if (! empty($val['isameasure'])) 
 			{
 				if (! $i) $totalarray['pos'][$totalarray['nbfield']]='t.'.$key;
 				$totalarray['val']['t.'.$key] += $obj->$key;
