@@ -545,7 +545,7 @@ while ($i < min($num, $limit))
 			if (! empty($val['isameasure'])) 
 			{
 				if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$pure_key;
-				$totalarray['val'][$pure_key] += $obj->pure_$key;
+				$totalarray['val'][$pure_key] += $obj->$pure_key;
 			}
 		}
 	}
