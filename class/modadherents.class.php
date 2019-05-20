@@ -706,7 +706,6 @@ class ModAdherents extends CommonObject
      	  }
         return $dbValue;         
 	}	
-}
 
 /**
 	 * Return HTML string to show a field into a page
@@ -1101,3 +1100,4 @@ class MyObjectLine
 	public $prop2;
 }
 */
+}
