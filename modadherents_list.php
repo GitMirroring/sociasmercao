@@ -531,6 +531,7 @@ while ($i < min($num, $limit))
 			print $val['css'];
 			if ($cssforfield || $val['css']) print '"';
 			print '>';
+			print "pref: ".$prefix." pure key: ".$pure_key;
 			if ($prefix == 't')
 			{
 			    print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');
