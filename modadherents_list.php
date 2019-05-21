@@ -494,7 +494,6 @@ $i=0;
 $totalarray=array();
 while ($i < min($num, $limit))
 {
-	print $i." num:".$num." limit:".$limit. " min:".min($num, $limit);
 	$obj = $db->fetch_object($resql);
 	if (empty($obj)) break;		// Should not happen
 
@@ -570,7 +569,6 @@ while ($i < min($num, $limit))
 	print '</tr>';
 
 	$i++;
-	print $i." num:".$num." limit:".$limit. " min:".min($num, $limit);
 }
 
 // Show total line
