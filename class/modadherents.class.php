@@ -668,25 +668,19 @@ class ModAdherents extends CommonObject
         /**
         * Defining Quota Type strings array
         */
-        $this->array_quota_type[0] = $langs->trans("PaymentByCash");
-        $this->array_quota_type[1] = $langs->trans("PaymentByBank");
-        /**
-        * Defining Quota Type keys array
-        */
-        //$this->key_array_quota_type[0] = "cash";
-        //$this->key_array_quota_type[1] = "bank";   
+        $this->array_quota_type = array(
+        0 => $langs->trans("PaymentByCash"),
+        1 => $langs->trans("PaymentByBank")
+        );
         /**
         * Defining Quota Frequency strings array
         */
-        $this->array_quota_freq["month"] = $langs->trans("monthly");
-        $this->array_quota_freq["3month"] = $langs->trans("3monthly");
-        $this->array_quota_freq["6month"] = $langs->trans("6monthly");
-        /**
-        * Defining Quota Frequency keys array
-        */
-        $this->key_array_quota_freq[0] = "month";
-        $this->key_array_quota_freq[1] = "3month";
-        $this->key_array_quota_freq[2] = "6month";             
+        $this->array_quota_freq = array(
+        0 => $langs->trans("monthly"),
+        1 => $langs->trans("3monthly"),
+        2 => $langs->trans("6monthly")
+        );
+         
 	}
 	
 	/**
