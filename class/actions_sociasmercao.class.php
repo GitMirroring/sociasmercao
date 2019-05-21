@@ -114,13 +114,15 @@ class ActionsSociasMercao
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
                
                $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
+               $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
 
                if($ToModify->myIsExistingObject($ToModify->id, $ToModify->ref))
                {
                	 $ToModify->update($user);
                } 
                else 
-               {         	    
+               {
+                   $ToModify->credit = 0;         	    
                    $ToModify->create($user);
                } 
            }
@@ -314,6 +316,9 @@ class ActionsSociasMercao
 
 		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
 		           $this->resprints .= $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->quota_type);
+		           $this->resprints .= "</td></tr>";
+     	           $this->resprints .= '<tr><td>'.$langs->trans("QuotaFreq").'</td><td>';
+		           $this->resprints .= $form->selectarray("QuotaFreq", $MyAdh->array_quota_freq, $id = $MyAdh->quota_freq);
 		           $this->resprints .= "</td></tr>";
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
                  $results['id'] = $object->id;        
