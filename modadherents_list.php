@@ -533,6 +533,7 @@ while ($i < min($num, $limit))
 			print '>';
 			if ($prefix == 't')
 			{
+			    print "val type:".$val['type']." ";
 			    print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');
 			}
 			elseif($prefix == 'd')
