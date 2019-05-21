@@ -533,7 +533,14 @@ while ($i < min($num, $limit))
 			print '>';
 			if ($prefix == 't')
 			{
-			    print "val type:".$val['type']." ";
+				 if($pure_key == 'ref')
+				 {
+				     foreach ($val as $myKey => $myValue)
+				     {
+				         print "valKey:".$myKey." valValue:".$myValue." ";
+				     }				 
+				 }
+			    
 			    print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');
 			}
 			elseif($prefix == 'd')
