@@ -95,8 +95,10 @@ class ModAdherents extends CommonObject
 		'fk_user_modif' => array('type'=>'integer', 'label'=>'UserModif', 'enabled'=>1, 'visible'=>-2, 'position'=>511, 'notnull'=>-1,),
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>1, 'visible'=>-2, 'position'=>1000, 'notnull'=>-1,),
 		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>-1, 'position'=>1000, 'notnull'=>1, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Borrador', '1'=>'Activo', '-1'=>'Cancelado')),
-	   'quota_type'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>1,  'default'=>1, 'notnull'=>1,  'index'=>1, 'position'=>520),
+	   'quota_type'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>1,  'default'=>1, 'notnull'=>1,  'index'=>1, 'position'=>540),
+	   'quota_freq'        =>array('type'=>'integer',      'label'=>'QuotaFreq',           'enabled'=>1, 'visible'=>1,  'default'=>1, 'notnull'=>1,  'index'=>1, 'position'=>530),
 	   'quota'        =>array('type'=>'real',      'label'=>'Quota',           'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>0, 'index'=>1, 'position'=>520),
+	   'credit'        =>array('type'=>'real',      'label'=>'Credit',           'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>0, 'index'=>1, 'position'=>550)
 	);
 
 	public $rowid;
@@ -116,10 +118,12 @@ class ModAdherents extends CommonObject
 	//personalized fields
 	public $quota_type;
 	public $quota;
+	public $quota_freq;
+	public $credit;
 	// END MODULEBUILDER PROPERTIES
 	//quota type arrays!
 	public $array_quota_type;
-	public $key_array_quota_type;
+	//public $key_array_quota_type;
 	// If this object has a subtable with lines
 
 	/**
@@ -181,7 +185,7 @@ class ModAdherents extends CommonObject
 				}
 			}
 		}
-		$this->build_quota_type_arrays();
+		$this->build_quota_arrays();	
 	}
 
 	/**
@@ -658,19 +662,31 @@ class ModAdherents extends CommonObject
 	 * and it relationship with int quota_type database value
 	 *
 	 */
-	public function build_quota_type_arrays()
+	public function build_quota_arrays()
 	{
         global $langs;
         /**
         * Defining Quota Type strings array
         */
-        $this->array_quota_type["manual"] = $langs->trans("PaymentManual");
-        $this->array_quota_type["monthly"] = $langs->trans("PaymentMonthly");
+        $this->array_quota_type[0] = $langs->trans("PaymentByCash");
+        $this->array_quota_type[1] = $langs->trans("PaymentByBank");
         /**
         * Defining Quota Type keys array
         */
-        $this->key_array_quota_type[0] = "manual";
-        $this->key_array_quota_type[1] = "monthly";              
+        //$this->key_array_quota_type[0] = "cash";
+        //$this->key_array_quota_type[1] = "bank";   
+        /**
+        * Defining Quota Frequency strings array
+        */
+        $this->array_quota_freq["month"] = $langs->trans("monthly");
+        $this->array_quota_freq["3month"] = $langs->trans("3monthly");
+        $this->array_quota_freq["6month"] = $langs->trans("6monthly");
+        /**
+        * Defining Quota Frequency keys array
+        */
+        $this->key_array_quota_freq[0] = "month";
+        $this->key_array_quota_freq[1] = "3month";
+        $this->key_array_quota_freq[2] = "6month";             
 	}
 	
 	/**
@@ -696,7 +712,7 @@ class ModAdherents extends CommonObject
 	 */
 	public function key2db_quota_type($key)
 	{
-        if($key == "monthly")
+        if($key == "bank")
         {
         	   $dbValue = 1;
         }
