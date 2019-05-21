@@ -570,6 +570,7 @@ while ($i < min($num, $limit))
 	print '</tr>';
 
 	$i++;
+	print $i." num:".$num." limit:".$limit. " min:".min($num, $limit);
 }
 
 // Show total line
