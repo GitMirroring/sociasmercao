@@ -127,12 +127,12 @@ class ActionsSociasMercao
                } 
            } 
            //delete member
-           elseif($action='confirm_delete' && $user->rights->adherent->supprimer && $parameters['confirm'] == 'yes')
+           elseif($action=='confirm_delete' && $user->rights->adherent->supprimer && $parameters['confirm'] == 'yes')
            {
                $ToModify = new ModAdherents($this->db);
-               $result=$object->delete($object->id, $user);
+               $result = $object->delete($object->id, $user);
            }		
-
+       }
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
        if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
        {
