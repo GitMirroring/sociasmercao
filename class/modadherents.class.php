@@ -123,7 +123,7 @@ class ModAdherents extends CommonObject
 	// END MODULEBUILDER PROPERTIES
 	//quota type arrays!
 	public $array_quota_type;
-	//public $key_array_quota_type;
+	public $array_quota_freq;
 	// If this object has a subtable with lines
 
 	/**
@@ -416,11 +416,11 @@ class ModAdherents extends CommonObject
 
         $result = '';
 
-        $label = '<u>' . $langs->trans("MyObject") . '</u>';
+        $label = '<u>' . $langs->trans("Adherents") . '</u>';
         $label.= '<br>';
         $label.= '<b>' . $langs->trans('Ref') . ':</b> ' . $this->ref;
 
-        $url = dol_buildpath('/mymodule/myobject_card.php',1).'?id='.$this->id;
+        $url = dol_buildpath('/adherents/card.php',1).'?id='.$this->id;
 
         if ($option != 'nolink')
         {
