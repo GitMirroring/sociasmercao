@@ -31,7 +31,9 @@ CREATE TABLE llx_sociasmercao_modadherents(
         import_key varchar(14), 
         status integer NOT NULL,
         -- END MODULEBUILDER FIELDS
-	    -- ADDED
-	    quota_type INTEGER DEFAULT 1 NOT NULL,
-	    quota REAL	    
+	-- ADDED
+	quota_type INTEGER DEFAULT 1 NOT NULL,
+	quota_freq INTEGER DEFAULT 1 NOT NULL,
+	quota REAL,
+	credit REAL,
 ) ENGINE=innodb;
