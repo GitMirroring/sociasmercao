@@ -57,9 +57,13 @@ MyWidgetDescription = My widget description
 ModAdherents = Miembros del Mercao
 
 
-# fields
+# new fields, in members forms
 
 QuotaType = forma de pago de cuota
-MemberQuota = Cuota
-PaymentManual = Pago manual
-PaymentMonthly = Pago mensual
+QuotaFreq = frecuencia de pago de cuota
+MemberQuota = cuota
+PaymentByCash = en efectivo
+PaymentByBank = por banco
+monthly = mensual
+3monthly = trimestral
+6monthly = semestral
