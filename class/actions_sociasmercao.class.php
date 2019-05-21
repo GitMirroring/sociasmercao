@@ -113,9 +113,12 @@ class ActionsSociasMercao
                $ToModify->id = $ToModify->ref;              
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
                
-               array_search(trim(GETPOST("QuotaType", 'alpha')), $ToModify->array_quota_type)?
-               $ToModify->quota_type = (int)array_search(trim(GETPOST("QuotaType", 'alpha')), $ToModify->array_quota_type):
-               $ToModify->quota_type = 0;
+               $ToModify->quota_type = (int)array_search(trim(GETPOST("QuotaType", 'alpha')), $ToModify->array_quota_type)?
+               print "quota_type value: ".$ToModify->quota_type."<br/>";
+               if($ToModify->quota_type === NULL || $ToModify->quota_type === FALSE)
+               {
+                   $ToModify->quota_type = 0;
+               }
                print "array_search result of: ".trim(GETPOST('QuotaType', 'alpha'))." different to: ".$ToModify->array_quota_type[1]; 
 					print "quota_type value: ".$ToModify->quota_type; 
                if($ToModify->myIsExistingObject($ToModify->id, $ToModify->ref))
