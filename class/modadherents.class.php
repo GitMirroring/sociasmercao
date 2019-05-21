@@ -683,40 +683,6 @@ class ModAdherents extends CommonObject
          
 	}
 	
-	/**
-	 * From database quota type value to array key 
-	 * 
-	 * @param int dbvalue
-	 * @return string arrayKey
-	 */
-	public function db2key_quota_type($dbValue)
-	{
-        if($dbValue != 0 && $dbValue != 1)
-        {
-        	    $dbValue = 0;
-        }
-        return $this->key_array_quota_type[$dbValue];         
-	}	
-	
-	/**
-	 * From array key to database quota type value 
-	 * 
-	 * @param string arrayKey
-	 * @return int dbValue
-	 */
-	public function key2db_quota_type($key)
-	{
-        if($key == "bank")
-        {
-        	   $dbValue = 1;
-        }
-        else 
-        {
-            $dbValue = 0;	
-     	  }
-        return $dbValue;         
-	}	
-
 /**
 	 * Return HTML string to show a field into a page
 	 * Code very similar with showOutputField of extra fields
