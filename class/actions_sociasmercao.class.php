@@ -113,7 +113,7 @@ class ActionsSociasMercao
                $ToModify->id = $ToModify->ref;              
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
                
-               $ToModify->quota_type = (int)array_search(trim(GETPOST("QuotaType", 'alpha')), $ToModify->array_quota_type)?
+               $ToModify->quota_type = (int)array_search(trim(GETPOST("QuotaType", 'alpha')), $ToModify->array_quota_type);
                print "quota_type value: ".$ToModify->quota_type."<br/>";
                if($ToModify->quota_type === NULL || $ToModify->quota_type === FALSE)
                {
