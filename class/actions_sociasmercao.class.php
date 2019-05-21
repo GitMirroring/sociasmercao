@@ -126,6 +126,27 @@ class ActionsSociasMercao
                    $ToModify->create($user);
                } 
            }
+           elseif($action == 'confirm_create') //member creation
+           {           	           	   
+               $ToModify = new ModAdherents($this->db);
+               $ToModify->rowid = $object->id;
+               $ToModify->ref = $object->id; 
+               $ToModify->id = $ToModify->ref;              
+               $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
+               
+               $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
+               $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
+
+               if($ToModify->myIsExistingObject($ToModify->id, $ToModify->ref))
+               {
+               	 $ToModify->update($user);
+               } 
+               else 
+               {
+                   $ToModify->credit = 0;         	    
+                   $ToModify->create($user);
+               } 
+           }           
        }		
 
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
