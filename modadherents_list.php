@@ -494,6 +494,7 @@ $i=0;
 $totalarray=array();
 while ($i < min($num, $limit))
 {
+	print $i." num:".$num." limit:".$limit;
 	$obj = $db->fetch_object($resql);
 	if (empty($obj)) break;		// Should not happen
 
