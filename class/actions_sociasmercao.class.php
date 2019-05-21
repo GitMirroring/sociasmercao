@@ -112,7 +112,7 @@ class ActionsSociasMercao
                $ToModify->ref = $object->id; 
                $ToModify->id = $ToModify->ref;              
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
-               $ToModify->quota_type = $ToModify->key2db_quota_type(trim(GETPOST("QuotaType", 'alpha')));
+               $ToModify->quota_type = trim(GETPOST("QuotaType", 'numeric')));
                if($ToModify->myIsExistingObject($ToModify->id, $ToModify->ref))
                {
                	 $ToModify->update($user);
