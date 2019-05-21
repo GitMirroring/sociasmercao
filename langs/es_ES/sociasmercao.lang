@@ -67,3 +67,4 @@ PaymentByBank = por banco
 monthly = mensual
 3monthly = trimestral
 6monthly = semestral
+UserCreationExplanation = Para los datos de pago de cuota, cree primero la socia y luego editela
