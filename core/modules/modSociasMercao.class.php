@@ -266,7 +266,7 @@ class modSociasMercao extends DolibarrModules
 								
 		$this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao,fk_leftmenu=sociasmercao_members',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
-								'titre'=>$langs->trans('List Members'),
+								'titre'=>$langs->trans('ListMembers'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_modadherents_list',
 								'url'=>'/sociasmercao/modadherents_list.php',
@@ -278,7 +278,7 @@ class modSociasMercao extends DolibarrModules
 								'user'=>2);				                // 0=Menu for internal users, 1=external users, 2=both
       $this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao,fk_leftmenu=sociasmercao_members',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
-								'titre'=>$langs->trans('New Member'),
+								'titre'=>$langs->trans('NewMember'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_modadherents_new',
 								'url'=>'/adherents/card.php?leftmenu=members&action=create',
@@ -306,7 +306,7 @@ class modSociasMercao extends DolibarrModules
 							
 		$this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao,fk_leftmenu=sociasmercao_movements',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
-								'titre'=>$langs->trans('List Movements'),
+								'titre'=>$langs->trans('ListMovements'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_movements_list',
 								'url'=>'/sociasmercao/movements_list.php',
@@ -319,7 +319,7 @@ class modSociasMercao extends DolibarrModules
 
 		$this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao,fk_leftmenu=sociasmercao_movements',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
-								'titre'=>$langs->trans('New Payment from credit'),
+								'titre'=>$langs->trans('NewPaymentFromCredit'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_movements_new_pay',
 								'url'=>'/sociasmercao/movements_card.php?action=new_payment',
@@ -332,7 +332,7 @@ class modSociasMercao extends DolibarrModules
 
       $this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao,fk_leftmenu=sociasmercao_movements',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
-								'titre'=>$langs->trans('New Deposit to credit'),
+								'titre'=>$langs->trans('NewDepositToCredit'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_movements_new_deposit',
 								'url'=>'/sociasmercao/movements_card.php?action=new_deposit',

@@ -55,12 +55,12 @@ MyWidgetDescription = My widget description
 # TABS
 ##list adherents
 Members = Miembros del Mercao
-List Members = Listado de miembros
-New Member = Nuevo miembro
+ListMembers = Listado de miembros
+NewMember = Nuevo miembro
 Movements = Movimientos
-List Movements = Listado de movimientos
-New Payment from credit = Nueva compra en tienda
-New Deposito to credit = Nuevo depósito en cuenta
+ListMovements = Listado de movimientos
+NewPaymentFromCredit = Nueva compra en tienda
+NewDepositToCredit = Nuevo depósito en cuenta
 
 # new fields, in members forms
 
