@@ -325,7 +325,7 @@ class ActionsSociasMercao
              if($action != 'edit' && $parameters['id'] > 0) //show member card
              {
                  $MyAdh->fetch($object->id,$object->id);
-                 $this->resprints .= '<tr><td><p style="font-weight:105%">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$MyAdh->credit.'" readonly></td></tr>';
+                 $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$MyAdh->credit.'" style="font-weight: bold;" readonly></td></tr>';
                  	
              }
         }
