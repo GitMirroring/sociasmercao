@@ -322,6 +322,12 @@ class ActionsSociasMercao
                  $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
                  $results['id'] = $object->id;        
              }
+             if($action != 'edit' && $parameters['id'] > 0) //show member card
+             {
+                 $MyAdh->fetch($object->id,$object->id);
+                 $this->resprints .= '<tr><td>'.$langs->trans("Credit").'</td><td><input type="number" name="credit" size="20" value="'.$MyAdh->credit.'" readonly></td></tr>';
+                 	
+             }
         }
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
         if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
