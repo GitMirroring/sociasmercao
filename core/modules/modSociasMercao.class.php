@@ -253,7 +253,20 @@ class modSociasMercao extends DolibarrModules
 		$this->menu[$r++]=array(
 		                  'fk_menu'=>'fk_mainmenu=sociasmercao',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
-								'titre'=>'List Members',
+								'titre'=>$langs->trans('Members'),
+								'mainmenu'=>'sociasmercao',
+								'leftmenu'=>'sociasmercao_members',
+								'url'=>'/sociasmercao/sociasmercaoindex.php',
+								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
+								'position'=>1000+$r,
+								'enabled'=>'$conf->sociasmercao->enabled',  // Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
+								'perms'=>'1',			                // Use 'perms'=>'$user->rights->mymodule->level1->level2' if you want your menu with a permission rules
+								'target'=>'',
+								'user'=>2);				                // 0=Menu for internal users, 1=external users, 2=both
+								
+		$this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao,fk_leftmenu=sociasmercao_members',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
+								'type'=>'left',			                // This is a Left menu entry
+								'titre'=>$langs->trans('List Members'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_modadherents_list',
 								'url'=>'/sociasmercao/modadherents_list.php',
@@ -263,20 +276,34 @@ class modSociasMercao extends DolibarrModules
 								'perms'=>'1',			                // Use 'perms'=>'$user->rights->mymodule->level1->level2' if you want your menu with a permission rules
 								'target'=>'',
 								'user'=>2);				                // 0=Menu for internal users, 1=external users, 2=both
-								
-		/* $this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=mymodule,fk_leftmenu=mymodule',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
+		//MOVEMENTS MENUS
+		$this->menu[$r++]=array(
+		                  'fk_menu'=>'fk_mainmenu=sociasmercao',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
 								'type'=>'left',			                // This is a Left menu entry
-								'titre'=>'New MyObject',
-								'mainmenu'=>'mymodule',
-								'leftmenu'=>'mymodule_myobject_new',
-								'url'=>'/mymodule/myobject_page.php?action=create',
-								'langs'=>'mymodule@mymodule',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
+								'titre'=>$langs->trans('Movements'),
+								'mainmenu'=>'sociasmercao',
+								'leftmenu'=>'sociasmercao_movements',
+								'url'=>'/sociasmercao/sociasmercaoindex.php',
+								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 								'position'=>1000+$r,
-								'enabled'=>'$conf->mymodule->enabled',  // Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
+								'enabled'=>'$conf->sociasmercao->enabled',  // Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
 								'perms'=>'1',			                // Use 'perms'=>'$user->rights->mymodule->level1->level2' if you want your menu with a permission rules
 								'target'=>'',
 								'user'=>2);				                // 0=Menu for internal users, 1=external users, 2=both
-		END MODULEBUILDER LEFTMENU MYOBJECT */
+							
+		$this->menu[$r++]=array(	'fk_menu'=>'fk_mainmenu=sociasmercao,fk_leftmenu=sociasmercao_movements',	    // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
+								'type'=>'left',			                // This is a Left menu entry
+								'titre'=>$langs->trans('List Movements'),
+								'mainmenu'=>'sociasmercao',
+								'leftmenu'=>'sociasmercao_movements_list',
+								'url'=>'/sociasmercao/movements_list.php',
+								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
+								'position'=>1000+$r,
+								'enabled'=>'$conf->sociasmercao->enabled',  // Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
+								'perms'=>'1',			                // Use 'perms'=>'$user->rights->mymodule->level1->level2' if you want your menu with a permission rules
+								'target'=>'',
+								'user'=>2);				                // 0=Menu for internal users, 1=external users, 2=both
+		/*END MODULEBUILDER LEFTMENU MYOBJECT */
 
 
 		// Exports
