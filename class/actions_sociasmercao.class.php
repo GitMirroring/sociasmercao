@@ -130,7 +130,8 @@ class ActionsSociasMercao
            elseif($action=='confirm_delete' && $user->rights->adherent->supprimer && $parameters['confirm'] == 'yes')
            {
                $ToModify = new ModAdherents($this->db);
-               $result = $object->delete($object->id, $user);
+               $ToModify->fetch(NULL,$object->id);
+               $result = $ToModify->delete($user);
            }		
        }
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
