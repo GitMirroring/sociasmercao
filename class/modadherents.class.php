@@ -498,8 +498,9 @@ class ModAdherents extends CommonObject
 		{
 			global $langs;
 			//$langs->load("mymodule");
-			$this->labelstatus[1] = $langs->trans('Enabled');
-			$this->labelstatus[0] = $langs->trans('Disabled');
+			$this->labelstatus[1] = $langs->trans('NoDelay');
+			$this->labelstatus[0] = $langs->trans('Delay');
+			$this->labelstatus[-1] = $langs->trans('LongDelay');
 		}
 
 		if ($mode == 0)
@@ -517,8 +518,12 @@ class ModAdherents extends CommonObject
 		}
 		elseif ($mode == 3)
 		{
+			//ok
 			if ($status == 1) return img_picto($this->labelstatus[$status],'statut4', '', false, 0, 0, '', 'valignmiddle');
-			elseif ($status == 0) return img_picto($this->labelstatus[$status],'statut5', '', false, 0, 0, '', 'valignmiddle');
+			//quota paying delay
+			elseif ($status == 0) return img_picto($this->labelstatus[$status],'statut1', '', false, 0, 0, '', 'valignmiddle');
+			//quota paying long delay
+			elseif ($status == -1) return img_picto($this->labelstatus[$status],'statut8', '', false, 0, 0, '', 'valignmiddle');
 		}
 		elseif ($mode == 4)
 		{
