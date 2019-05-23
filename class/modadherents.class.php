@@ -99,7 +99,7 @@ class ModAdherents extends CommonObject
 	   'quota_freq'        =>array('type'=>'integer',      'label'=>'QuotaFreq',           'enabled'=>1, 'visible'=>1,  'default'=>1, 'notnull'=>1,  'index'=>1, 'position'=>530),
 	   'quota'        =>array('type'=>'real',      'label'=>'MemberQuota',           'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>0, 'index'=>1, 'position'=>520),
 	   'credit'        =>array('type'=>'real',      'label'=>'Credit',           'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>0, 'index'=>1, 'position'=>550),
-	   'last_quota' => array('type'=>'datetime', 'label'=>'DateLastQuota', 'enabled'=>1, 'visible'=>1, 'position'=>560, 'notnull'=>1,),
+	   'date_last_quota' => array('type'=>'datetime', 'label'=>'DateLastQuota', 'enabled'=>1, 'visible'=>1, 'position'=>560, 'notnull'=>1,),
 	);
 
 	public $rowid;
@@ -121,7 +121,7 @@ class ModAdherents extends CommonObject
 	public $quota;
 	public $quota_freq;
 	public $credit;
-	public $last_quota;
+	public $date_last_quota;
 	// END MODULEBUILDER PROPERTIES
 	//quota type arrays!
 	public $array_quota_type;
