@@ -94,11 +94,12 @@ class ModAdherents extends CommonObject
 		'fk_user_creat' => array('type'=>'integer', 'label'=>'UserAuthor', 'enabled'=>1, 'visible'=>-2, 'position'=>510, 'notnull'=>1, 'foreignkey'=>'llx_user.rowid',),
 		'fk_user_modif' => array('type'=>'integer', 'label'=>'UserModif', 'enabled'=>1, 'visible'=>-2, 'position'=>511, 'notnull'=>-1,),
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>1, 'visible'=>-2, 'position'=>1000, 'notnull'=>-1,),
-		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>-1, 'position'=>1000, 'notnull'=>1, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Borrador', '1'=>'Activo', '-1'=>'Cancelado')),
+		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>1, 'position'=>1000, 'notnull'=>1, 'index'=>1, 'arrayofkeyval'=>array('0'=>'retraso', '1'=>'Al día', '-1'=>'gran retraso')),
 	   'quota_type'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>1,  'default'=>1, 'notnull'=>1,  'index'=>1, 'position'=>540),
 	   'quota_freq'        =>array('type'=>'integer',      'label'=>'QuotaFreq',           'enabled'=>1, 'visible'=>1,  'default'=>1, 'notnull'=>1,  'index'=>1, 'position'=>530),
 	   'quota'        =>array('type'=>'real',      'label'=>'MemberQuota',           'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>0, 'index'=>1, 'position'=>520),
-	   'credit'        =>array('type'=>'real',      'label'=>'Credit',           'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>0, 'index'=>1, 'position'=>550)
+	   'credit'        =>array('type'=>'real',      'label'=>'Credit',           'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>0, 'index'=>1, 'position'=>550),
+	   'last_quota' => array('type'=>'datetime', 'label'=>'DateLastQuota', 'enabled'=>1, 'visible'=>1, 'position'=>560, 'notnull'=>1,),
 	);
 
 	public $rowid;
@@ -120,6 +121,7 @@ class ModAdherents extends CommonObject
 	public $quota;
 	public $quota_freq;
 	public $credit;
+	public $last_quota;
 	// END MODULEBUILDER PROPERTIES
 	//quota type arrays!
 	public $array_quota_type;

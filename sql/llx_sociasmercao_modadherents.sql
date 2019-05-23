@@ -35,5 +35,6 @@ CREATE TABLE llx_sociasmercao_modadherents(
 	quota_type INTEGER DEFAULT 1 NOT NULL,
 	quota_freq INTEGER DEFAULT 1 NOT NULL,
 	quota REAL,
-	credit REAL
+	credit REAL,
+    date_last_quota NOT NULL
 ) ENGINE=innodb;
