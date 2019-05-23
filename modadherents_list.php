@@ -100,7 +100,8 @@ $extralabels = $extrafields->fetch_name_optionals_label('modadherents');	// Load
 $search_array_options = $extrafields->getOptionalsFromPost($object->table_element,'','search_');
 
 // Default sort order (if not yet defined by previous GETPOST)
-if (! $sortfield) $sortfield="t.".key($object->fields);   // Set here default search field. By default 1st field in definition.
+//if (! $sortfield) $sortfield="t.".key($object->fields);   // Set here default search field. By default 1st field in definition.
+if (! $sortfield) $sortfield="t.ref";   // Set here default search field. By default 1st field in definition.
 if (! $sortorder) $sortorder="ASC";
 
 // Security check
@@ -233,7 +234,7 @@ $sql=preg_replace('/, $/','', $sql);
 $sql.= " FROM ".MAIN_DB_PREFIX.$object->table_element." as t";
 // adherent table and join result to unique ref
 $sql .= ", ".MAIN_DB_PREFIX.$full_member->table_element." as d";
-$sql .= " WHERE t.ref = d.rowid ORDER BY t.ref";
+$sql .= " WHERE t.ref = d.rowid";
 // Extrafields probably not working anymore
 // if (is_array($extrafields->attributes[$object->table_element]['label']) && count($extrafields->attributes[$object->table_element]['label'])) $sql.= " LEFT JOIN ".MAIN_DB_PREFIX.$object->table_element."_extrafields as ef on (t.rowid = ef.fk_object)";
 // if ($object->ismultientitymanaged == 1) $sql.= " WHERE t.entity IN (".getEntity($object->element).")";
