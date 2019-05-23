@@ -52,6 +52,11 @@ MyPageName = My page name
 MyWidget = My widget
 MyWidgetDescription = My widget description
 
+#status labels
+NoDelay = al día
+Delay = retraso
+LongDelay = retraso largo
+
 # TABS
 ##list adherents
 Members = Miembros del Mercao
