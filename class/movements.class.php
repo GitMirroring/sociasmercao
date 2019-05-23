@@ -180,7 +180,7 @@ class Movements extends CommonObject
 				}
 			}
 		}
-		$this->build_quota_arrays();	
+		$this->build_arrays();	
 	}
 
 	/**
