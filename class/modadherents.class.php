@@ -641,12 +641,14 @@ class ModAdherents extends CommonObject
 	 */
 	public function myIsExistingObject($id, $ref = '')
 	{
+		if(empty($id) && empty($ref)) return -1;
 		global $db,$conf;
 
 		$sql = "SELECT rowid, ref";
 		$sql.= " FROM ".MAIN_DB_PREFIX."sociasmercao_".$this->element;
-		$sql.= " WHERE rowid = ".$db->escape($id);
-		if ($ref) $sql.= " AND ref = '".$db->escape($ref)."'";
+		if(!empty($rowid) && empty($ref)) $sql.= " WHERE rowid = ".$db->escape($id);
+		elseif(empty($rowid) && !empty($ref)) $sql.= " WHERE ref = '".$db->escape($ref)."'";
+		else $sql.= "WHERE rowid = ".$db->escape($id)." AND ref = '".$db->escape($ref)."'";
 		
 		dol_syslog(get_class()."::isExistingObject", LOG_DEBUG);
 		$resql = $db->query($sql);
