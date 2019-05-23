@@ -114,7 +114,7 @@ class ActionsSociasMercao
                $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
 
-               if($ToModify->myIsExistingObject(NULL, $ToModify->ref))
+               if($ToModify->myIsExistingObject(null, $ToModify->ref))
                {
                	 $ToModify->update($user);
                } 
