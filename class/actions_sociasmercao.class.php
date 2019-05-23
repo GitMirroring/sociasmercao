@@ -309,7 +309,7 @@ class ActionsSociasMercao
 		       }
              if($action == 'edit')
              {
-             	  $MyAdh->fetch($object->id,$object->id);
+             	  $MyAdh->fetch(null,$object->id);
              	  $form = new Form($this->db);
 
 		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
@@ -323,7 +323,7 @@ class ActionsSociasMercao
              }
              if($action != 'edit' && $parameters['id'] > 0) //show member card
              {
-                 $MyAdh->fetch($object->id,$object->id);
+                 $MyAdh->fetch(null,$object->id);
                  $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$MyAdh->credit.'" style="font-weight: bold;" readonly></td></tr>';
                  	
              }
