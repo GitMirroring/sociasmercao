@@ -108,15 +108,13 @@ class ActionsSociasMercao
            if($action == 'update') //member creation
            {           	           	   
                $ToModify = new ModAdherents($this->db);
-               $ToModify->rowid = $object->id;
-               $ToModify->ref = $object->id; 
-               $ToModify->id = $ToModify->ref;              
+               $ToModify->ref = $object->id;              
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
                
                $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
 
-               if($ToModify->myIsExistingObject($ToModify->id, $ToModify->ref))
+               if($ToModify->myIsExistingObject(NULL, $ToModify->ref))
                {
                	 $ToModify->update($user);
                } 
