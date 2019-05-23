@@ -422,7 +422,7 @@ class ModAdherents extends CommonObject
         $label.= '<br>';
         $label.= '<b>' . $langs->trans('Ref') . ':</b> ' . $this->ref;
 
-        $url = dol_buildpath('/adherents/card.php',1).'?id='.$this->id;
+        $url = dol_buildpath('/adherents/card.php',1).'?id='.$this->ref;
 
         if ($option != 'nolink')
         {
