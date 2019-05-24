@@ -172,7 +172,7 @@ jQuery(document).ready(function() {
 
 
 // Part to create, new_payment
-if ($action == 'newPayment' || $action == 'newDeposit')
+if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 {
 	if($action == 'newPayment') print load_fiche_titre($langs->trans("NewPaymentFromCredit"));
 	else print load_fiche_titre($langs->trans(NewDepositToCredit));
@@ -189,8 +189,12 @@ if ($action == 'newPayment' || $action == 'newDeposit')
 	$myAdherent = new adherent($db);
 	$myAdherent->fetch($id,null);
 	
+	$myModAdherents = new ModAdherents($db);
+	$myModAdherents->fetch(null,$id);
+	
 	print '<tr><td>ID</td><td>'.$id.'</td></tr>';
 	print '<tr><td>'.$langs->trans('member').'</td><td>'.$myAdherent->lastname.', '.$myAdherent->firstname.'</td></tr>';
+	print '<tr><td>'.$langs->trans('Credit').'</td><td><bold>'.$myModAdherents->credit.'</bold></td></tr>';
 	//print $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->quota_type);
 	//$this->resprints .= "</td></tr>";
    //$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
