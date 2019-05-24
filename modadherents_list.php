@@ -426,6 +426,7 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 
+if(action == 'new_payment' || action == 'new_deposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -450,12 +451,12 @@ print $searchpicto;
 print '</td>';
 print '</tr>'."\n";
 
-//link to payment or deposit
-if(action == 'new_payment' || action == 'new_deposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
 
 // Fields title label
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
+//link to payment or deposit
+if(action == 'new_payment' || action == 'new_deposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
