@@ -172,7 +172,7 @@ jQuery(document).ready(function() {
 
 
 // Part to create, new_payment
-print $action;
+print 'action = '.$action;
 if ($action == 'newPayment' || $action == 'newDeposit')
 {
 	if($action == 'newPayment') print load_fiche_titre($langs->trans("NewPaymentFromCredit"));
@@ -248,7 +248,7 @@ if (($id || $ref) && $action == 'edit')
 }
 */
 // Part to show record
-if ($object->id > 0 && (empty($action) || ($action != 'new_deposit' && $action != 'new_payment')))
+if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action != 'newPayment')))
 {
    $res = $object->fetch_optionals();
 
