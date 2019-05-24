@@ -426,7 +426,7 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 
-if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
+if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$langs->trans('link').'" readonly></td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -456,7 +456,7 @@ print '</tr>'."\n";
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 //link to payment or deposit
-if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
+if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$langs->trans('link').'" readonly></td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -510,7 +510,7 @@ while ($i < min($num, $limit))
    	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
    	print '<td>';
    	print '<a href="'.$url.'">';
-      print '<input type="button" value="'.$lang->trans("go").'" />';
+      print '<input type="button" value="'.$langs->trans("go").'" />';
       print '</a>';
    	print '</td>';
    }
