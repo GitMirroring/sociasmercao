@@ -70,12 +70,12 @@ $langs->loadLangs(array("sociasmercao@sociasmercao","other"));
 // Get parameters
 $id			= GETPOST('id', 'int');
 $ref        = GETPOST('ref', 'alpha');
-$action		= GETPOST('action', 'aZ09')?GETPOST('action','aZ09'):'me cago en la puta que no llega ná!';
+$action		= GETPOST('action', 'aZ09');
 $confirm    = GETPOST('confirm', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
 $contextpage= GETPOST('contextpage','aZ')?GETPOST('contextpage','aZ'):'modadherentscard';   // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
-
+print 'action = '.$action.' and id = '.$id;
 // Initialize technical objects
 $object=new Movements($db);
 $extrafields = new ExtraFields($db);
@@ -110,7 +110,7 @@ include DOL_DOCUMENT_ROOT.'/core/actions_fetchobject.inc.php';  // Must be inclu
  *
  * Put here all code to do according to value of "action" parameter
  */
-
+print 'action = '.$action.' and id = '.$id;
 //$parameters=array();
 //$reshook=$hookmanager->executeHooks('doActions',$parameters,$object,$action);    // Note that $action and $object may have been modified by some hooks
 //if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');
@@ -143,7 +143,7 @@ if (empty($reshook))
 	$trackid='modadherents'.$object->id;
 	include DOL_DOCUMENT_ROOT.'/core/actions_sendmails.inc.php';
 }
-
+print 'action = '.$action.' and id = '.$id;
 /*
  * View
  *
