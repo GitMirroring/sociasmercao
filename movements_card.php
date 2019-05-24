@@ -60,6 +60,8 @@ if (! $res) die("Include of main fails");
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formcompany.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
 dol_include_once('/sociasmercao/class/movements.class.php');
+dol_include_once('/sociasmercao/class/modadherents.class.php');
+dol_include_once('/adherents/class/adherent.class.php');
 //dol_include_once('/sociasmercao/lib/sociasmercao_modadherents.lib.php');
 
 // Load translation files required by the page
@@ -142,9 +144,6 @@ if (empty($reshook))
 	include DOL_DOCUMENT_ROOT.'/core/actions_sendmails.inc.php';
 }
 
-
-
-
 /*
  * View
  *
@@ -173,51 +172,28 @@ jQuery(document).ready(function() {
 
 
 // Part to create, new_payment
-if ($action == 'new_payment')
+if ($action == 'newPayment' || $action == 'newDeposit')
 {
-	print load_fiche_titre($langs->trans("NewPaymentFromCredit"));
-
+	if($action == 'newPayment') print load_fiche_titre($langs->trans("NewPaymentFromCredit"));
+	else print load_fiche_titre($langs->trans(NewDepositToCredit));
+	
 	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
 	print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
 	print '<input type="hidden" name="action" value="add">';
 	print '<input type="hidden" name="backtopage" value="'.$backtopage.'">';
 
 	dol_fiche_head(array(), '');
-
 	print '<table class="border centpercent">'."\n";
-
-	// Common attributes
-	//include DOL_DOCUMENT_ROOT . '/core/tpl/commonfields_add.tpl.php';
-
-	// Other attributes
-	include DOL_DOCUMENT_ROOT . '/core/tpl/extrafields_add.tpl.php';
-
-	print '</table>'."\n";
-
-	dol_fiche_end();
-
-	print '<div class="center">';
-	print '<input type="submit" class="button" name="add" value="'.dol_escape_htmltag($langs->trans("Create")).'">';
-	print '&nbsp; ';
-	print '<input type="'.($backtopage?"submit":"button").'" class="button" name="cancel" value="'.dol_escape_htmltag($langs->trans("Cancel")).'"'.($backtopage?'':' onclick="javascript:history.go(-1)"').'>';	// Cancel for create does not post form if we don't know the backtopage
-	print '</div>';
-
-	print '</form>';
-}
-// Part to create, new_deposit
-if ($action == 'new_deposit')
-{
-	print load_fiche_titre($langs->trans(NewDepositToCredit));
-
-	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
-	print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
-	print '<input type="hidden" name="action" value="add">';
-	print '<input type="hidden" name="backtopage" value="'.$backtopage.'">';
-
-	dol_fiche_head(array(), '');
-
-	print '<table class="border centpercent">'."\n";
-
+	
+	//adherent attributes
+	myAdherent = new adherent($db);
+	myAdherent->fetch($id);
+	
+	print '<tr><td>ID</td><td>'.$id.'</td></tr>';
+	print '<tr><td>'.$langs->trans('member').'</td><td>'.myAdherents->firstname.', '..myAdherents->lastname.</td></tr>;
+	//print $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->quota_type);
+	//$this->resprints .= "</td></tr>";
+   //$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
 	// Common attributes
 	//include DOL_DOCUMENT_ROOT . '/core/tpl/commonfields_add.tpl.php';
 
