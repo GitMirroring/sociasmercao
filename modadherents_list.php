@@ -525,7 +525,7 @@ while ($i < min($num, $limit))
 	//link to payment or deposit
    if($action == 'newPayment' || $action == 'newDeposit')
    {
-   	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
+   	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'&id='.$obj->ref;
    	print '<td>';
    	print '<a href="'.$url.'">';
       print '<input type="button" value="'.($action == 'newPayment'?$langs->trans('buy'):$langs->trans('deposit')).'" />';
