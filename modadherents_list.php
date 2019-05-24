@@ -211,8 +211,10 @@ $now=dol_now();
 
 //$help_url="EN:Module_MyObject|FR:Module_MyObject_FR|ES:Módulo_MyObject";
 $help_url='';
-$title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("ModAdherents"));
 
+if(action == 'new_payment') $title = $langs->trans('selectMemberForNewPayment');
+elseif(action == 'new_deposit') $title = $langs->trans('selectMemberForNewDeposit');
+else $title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("ModAdherents"));
 
 // Build and execute select
 // --------------------------------------------------------------------
@@ -305,13 +307,13 @@ else
 
 //GENTOOZA, REMOVED FOR TESTING PURPOSES
 // Direct jump if only one record found
-//if ($num == 1 && ! empty($conf->global->MAIN_SEARCH_DIRECT_OPEN_IF_ONLY_ONE) && $search_all)
-//{
-//	$obj = $db->fetch_object($resql);
-//	$id = $obj->rowid;
-//	header("Location: ".dol_buildpath('/mymodule/myobject_card.php', 1).'?id='.$id);
-//	exit;
-//}
+if ($num == 1 && ! empty($conf->global->MAIN_SEARCH_DIRECT_OPEN_IF_ONLY_ONE) && $search_all)
+{
+	$obj = $db->fetch_object($resql);
+	$id = $obj->ref;
+	header("Location: ".dol_buildpath('/adherents/card.php', 1).'?id='.$id);
+	exit;
+}
 
 
 // Output page
@@ -423,6 +425,7 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 // Fields title search
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
+
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -447,6 +450,8 @@ print $searchpicto;
 print '</td>';
 print '</tr>'."\n";
 
+//link to payment or deposit
+if(action == 'new_payment' || action == 'new_deposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
 
 // Fields title label
 // --------------------------------------------------------------------
@@ -489,7 +494,7 @@ if (is_array($extrafields->attributes[$object->table_element]['computed']) && co
 }
 
 
-// Loop on record
+// Loop on() record
 // --------------------------------------------------------------------
 $i=0;
 $totalarray=array();
@@ -497,6 +502,18 @@ while ($i < min($num, $limit))
 {
 	$obj = $db->fetch_object($resql);
 	if (empty($obj)) break;		// Should not happen
+	
+	//link to payment or deposit
+   if(action == 'new_payment' || action == 'new_deposit')
+   {
+   	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
+   	print '<td>';
+   	print '<a href="'.$url.'">';
+      print '<input type="button" value="'.$lang->trans("go").'" />';
+      print '</a>';
+   	print '</td>';
+   }
+   //
 
 	// Store properties in $object
 	$object->id = $obj->rowid;
