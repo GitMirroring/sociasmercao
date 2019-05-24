@@ -212,8 +212,8 @@ $now=dol_now();
 //$help_url="EN:Module_MyObject|FR:Module_MyObject_FR|ES:Módulo_MyObject";
 $help_url='';
 
-if($action == 'new_payment') $title = $langs->trans('selectMemberForNewPayment');
-elseif($action == 'new_deposit') $title = $langs->trans('selectMemberForNewDeposit');
+if($action == 'newPayment') $title = $langs->trans('selectMemberForNewPayment');
+elseif($action == 'newDeposit') $title = $langs->trans('selectMemberForNewDeposit');
 else $title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("ModAdherents"));
 
 // Build and execute select
@@ -426,7 +426,7 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 
-if($action == 'new_payment' || $action == 'new_deposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
+if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -456,7 +456,7 @@ print '</tr>'."\n";
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 //link to payment or deposit
-if($action == 'new_payment' || $action == 'new_deposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
+if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$lang->trans('link').'" readonly></td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -505,7 +505,7 @@ while ($i < min($num, $limit))
 	if (empty($obj)) break;		// Should not happen
 	
 	//link to payment or deposit
-   if($action == 'new_payment' || $action == 'new_deposit')
+   if($action == 'newPayment' || $action == 'newDeposit')
    {
    	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
    	print '<td>';
