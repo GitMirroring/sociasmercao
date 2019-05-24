@@ -84,7 +84,7 @@ $hookmanager->initHooks(array('modadherentscard','globalcard'));     // Note tha
 // Fetch optionals attributes and labels
 $extralabels = $extrafields->fetch_name_optionals_label($object->table_element);
 $search_array_options=$extrafields->getOptionalsFromPost($object->table_element,'','search_');
-
+print 'action = '.$action.' and id = '.$id;
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all",'alpha'));
 $search=array();
@@ -92,9 +92,9 @@ foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key,'alpha')) $search[$key]=GETPOST('search_'.$key,'alpha');
 }
-
+print 'action = '.$action.' and id = '.$id;
 if (empty($action) && empty($id) && empty($ref)) $action='view';
-
+print 'action = '.$action.' and id = '.$id;
 // Load object
 include DOL_DOCUMENT_ROOT.'/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
 
@@ -143,7 +143,7 @@ if (empty($reshook))
 	$trackid='modadherents'.$object->id;
 	include DOL_DOCUMENT_ROOT.'/core/actions_sendmails.inc.php';
 }
-print 'action = '.$action.' and id = '.$id;
+
 /*
  * View
  *
