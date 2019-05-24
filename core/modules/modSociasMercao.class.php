@@ -322,7 +322,7 @@ class modSociasMercao extends DolibarrModules
 								'titre'=>$langs->trans('NewPaymentFromCredit'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_movements_new_pay',
-								'url'=>'/sociasmercao/movements_card.php?action=new_payment',
+								'url'=>'/sociasmercao/modadherents_list.php?action=newPayment',
 								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 								'position'=>1000+$r,
 								'enabled'=>'$conf->sociasmercao->enabled',  // Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
@@ -335,7 +335,7 @@ class modSociasMercao extends DolibarrModules
 								'titre'=>$langs->trans('NewDepositToCredit'),
 								'mainmenu'=>'sociasmercao',
 								'leftmenu'=>'sociasmercao_movements_new_deposit',
-								'url'=>'/sociasmercao/movements_card.php?action=new_deposit',
+								'url'=>'/sociasmercao/modadherents_list.php?action=newDeposit',
 								'langs'=>'sociasmercao@sociasmercao',	        // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 								'position'=>1000+$r,
 								'enabled'=>'$conf->sociasmercao->enabled',  // Define condition to show or hide menu entry. Use '$conf->mymodule->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
