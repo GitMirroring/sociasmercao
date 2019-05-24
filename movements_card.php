@@ -94,7 +94,7 @@ foreach($object->fields as $key => $val)
 }
 
 if (empty($action) && empty($id) && empty($ref)) $action='view';
-print '  4 action = '.$action.' and id = '.$id;
+
 // Load object
 //include DOL_DOCUMENT_ROOT.'/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
 
@@ -110,7 +110,7 @@ print '  4 action = '.$action.' and id = '.$id;
  *
  * Put here all code to do according to value of "action" parameter
  */
-print '  5 action = '.$action.' and id = '.$id;
+
 //$parameters=array();
 //$reshook=$hookmanager->executeHooks('doActions',$parameters,$object,$action);    // Note that $action and $object may have been modified by some hooks
 //if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');
@@ -172,7 +172,6 @@ jQuery(document).ready(function() {
 
 
 // Part to create, new_payment
-print 'action = '.$action.' and id = '.$id;
 if ($action == 'newPayment' || $action == 'newDeposit')
 {
 	if($action == 'newPayment') print load_fiche_titre($langs->trans("NewPaymentFromCredit"));
