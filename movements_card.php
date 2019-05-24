@@ -75,7 +75,7 @@ $confirm    = GETPOST('confirm', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
 $contextpage= GETPOST('contextpage','aZ')?GETPOST('contextpage','aZ'):'modadherentscard';   // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
-print '1 action = '.$action.' and id = '.$id;
+
 // Initialize technical objects
 $object=new Movements($db);
 $extrafields = new ExtraFields($db);
@@ -84,7 +84,7 @@ $hookmanager->initHooks(array('modadherentscard','globalcard'));     // Note tha
 // Fetch optionals attributes and labels
 $extralabels = $extrafields->fetch_name_optionals_label($object->table_element);
 $search_array_options=$extrafields->getOptionalsFromPost($object->table_element,'','search_');
-print '2 action = '.$action.' and id = '.$id;
+
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all",'alpha'));
 $search=array();
@@ -92,11 +92,11 @@ foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key,'alpha')) $search[$key]=GETPOST('search_'.$key,'alpha');
 }
-print '3 action = '.$action.' and id = '.$id;
+
 if (empty($action) && empty($id) && empty($ref)) $action='view';
-print '4 action = '.$action.' and id = '.$id;
+print '  4 action = '.$action.' and id = '.$id;
 // Load object
-include DOL_DOCUMENT_ROOT.'/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
+//include DOL_DOCUMENT_ROOT.'/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
 
 // Security check - Protection if external user
 //if ($user->societe_id > 0) access_forbidden();
@@ -110,7 +110,7 @@ include DOL_DOCUMENT_ROOT.'/core/actions_fetchobject.inc.php';  // Must be inclu
  *
  * Put here all code to do according to value of "action" parameter
  */
-print '5 action = '.$action.' and id = '.$id;
+print '  5 action = '.$action.' and id = '.$id;
 //$parameters=array();
 //$reshook=$hookmanager->executeHooks('doActions',$parameters,$object,$action);    // Note that $action and $object may have been modified by some hooks
 //if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');
