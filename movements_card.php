@@ -172,7 +172,7 @@ jQuery(document).ready(function() {
 
 
 // Part to create, new_payment
-print 'action = '.$action;
+print 'action = '.$action.' and id = '.$id;
 if ($action == 'newPayment' || $action == 'newDeposit')
 {
 	if($action == 'newPayment') print load_fiche_titre($langs->trans("NewPaymentFromCredit"));
