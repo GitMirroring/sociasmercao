@@ -187,10 +187,10 @@ if ($action == 'newPayment' || $action == 'newDeposit')
 	
 	//adherent attributes
 	$myAdherent = new adherent($db);
-	$myAdherent->fetch($id);
+	$myAdherent->fetch($id,null);
 	
 	print '<tr><td>ID</td><td>'.$id.'</td></tr>';
-	print '<tr><td>'.$langs->trans('member').'</td><td>'.$myAdherents->firstname.', '.$myAdherents->lastname.'</td></tr>';
+	print '<tr><td>'.$langs->trans('member').'</td><td>'.$myAdherent->firstname.', '.$myAdherent->lastname.'</td></tr>';
 	//print $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->quota_type);
 	//$this->resprints .= "</td></tr>";
    //$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
