@@ -79,3 +79,11 @@ monthly = mensual
 6monthly = semestral
 UserCreationExplanation = Para los datos de pago de cuota, cree primero la socia y luego editela
 Credit = saldo actual
+
+# lists
+selectMemberForNewPayment = Selecciona una socia para una nueva COMPRA
+selectMemberForNewDeposit = Selecciona una socia para un nuevo DEPÓSITO
+link = enlace
+buy = a comprar!
+deposit = a depositar!
+
