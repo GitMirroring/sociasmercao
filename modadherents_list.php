@@ -345,6 +345,10 @@ foreach($search as $key => $val)
 {
 	$param.= '&search_'.$key.'='.urlencode($search[$key]);
 }
+//gentooza add
+if(!empty($param)) $param .= '&action='.$action;
+else $param .= '?action='.$action;
+
 if ($optioncss != '')     $param.='&optioncss='.urlencode($optioncss);
 // Add $param from extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_param.tpl.php';
@@ -456,7 +460,7 @@ print '</tr>'."\n";
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 //link to payment or deposit
-if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre">'.$langs->trans('link').'"</td>';
+if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre">'.$langs->trans('link').'</td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -524,7 +528,7 @@ while ($i < min($num, $limit))
    	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
    	print '<td>';
    	print '<a href="'.$url.'">';
-      print '<input type="button" value="'.$langs->trans("go").'" />';
+      print '<input type="button" value="'.$action == 'newPayment'?$langs->trans("buy"):$langs->trans("deposit").'" />'
       print '</a>';
    	print '</td>';
    }
