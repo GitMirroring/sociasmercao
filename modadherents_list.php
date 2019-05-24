@@ -528,7 +528,7 @@ while ($i < min($num, $limit))
    	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
    	print '<td>';
    	print '<a href="'.$url.'">';
-      print '<input type="button" value="'.$action == 'newPayment'?$langs->trans("buy"):$langs->trans("deposit").'" />'
+      print '<input type="button" value="'.$action == 'newPayment'?$langs->trans("buy"):$langs->trans("deposit").'" />';
       print '</a>';
    	print '</td>';
    }
