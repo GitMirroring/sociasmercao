@@ -426,7 +426,7 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 
-if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$langs->trans('link').'" readonly></td>';
+if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"></td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -456,7 +456,7 @@ print '</tr>'."\n";
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 //link to payment or deposit
-if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"><input type="text" value="'.$langs->trans('link').'" readonly></td>';
+if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre">'.$langs->trans('link').'"</td>';
 // foreach($object->fields as $key => $val)
 foreach ($arrayfields as $key => $val)
 {
@@ -504,18 +504,6 @@ while ($i < min($num, $limit))
 	$obj = $db->fetch_object($resql);
 	if (empty($obj)) break;		// Should not happen
 	
-	//link to payment or deposit
-   if($action == 'newPayment' || $action == 'newDeposit')
-   {
-   	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
-   	print '<td>';
-   	print '<a href="'.$url.'">';
-      print '<input type="button" value="'.$langs->trans("go").'" />';
-      print '</a>';
-   	print '</td>';
-   }
-   //
-
 	// Store properties in $object
 	$object->id = $obj->rowid;
 	foreach($object->fields as $key => $val)
@@ -530,6 +518,17 @@ while ($i < min($num, $limit))
 	
 	// Show here line of result
 	print '<tr class="oddeven">';
+	//link to payment or deposit
+   if($action == 'newPayment' || $action == 'newDeposit')
+   {
+   	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'?id='.$obj->ref;
+   	print '<td>';
+   	print '<a href="'.$url.'">';
+      print '<input type="button" value="'.$langs->trans("go").'" />';
+      print '</a>';
+   	print '</td>';
+   }
+   //
 	foreach($arrayfields as $key => $val)
 	{
        $pure_key = preg_split ("/\./", $key)[1];
