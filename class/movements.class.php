@@ -274,6 +274,72 @@ class Movements extends CommonObject
 		return $result;
 	}
 
+	
+	/**
+	 * Load object lines in memory from the database
+	 *
+	 * @param string $ref  Ref
+	 * @param int $num  Last $num records to return
+	 * @return array|int                 int <0 if KO, array of pages if OK
+	 */
+	public function fetchLastRecords($ref, $num = 5)
+	{
+		global $conf;
+
+		dol_syslog(__METHOD__, LOG_DEBUG);
+
+		$records=array();
+
+		$sql = 'SELECT';
+		$sql .= ' t.rowid, t.description, t.date_creation, t.fk_user_creat,';
+		$sql .= ' t.credit_prev, t.credit_final, t.mov_type'
+		$sql .= ' FROM ' . MAIN_DB_PREFIX . $this->table_element. ' as t';
+		$sql .= ' WHERE t.ref = '.$ref;
+
+      $sortfield = 't.date_creation';
+      $limit = 5;
+
+		if (!empty($sortfield)) 
+		{
+			$sql .= $this->db->order($sortfield, $sortorder);
+		}
+		if (!empty($limit)) 
+		{
+			$sql .=  ' ' . $this->db->plimit($limit, $offset);
+		}
+
+		$resql = $this->db->query($sql);
+		if ($resql) 
+		{
+			$num = $this->db->num_rows($resql);
+
+			while ($obj = $this->db->fetch_object($resql))
+			{
+				$record = new self($this->db);
+
+				$record->id = $obj->rowid;
+            $record->description = $obj->description;
+            $record->date_creation = $obj->date_creation;
+            $record->fk_user_creat = $obj->fk_user_creat;
+            $record->credit_prev = $obj->credit_prev;
+            $record->credit_final = $obj->credit_final;
+            $record->mov_type = $obj->mov_type;
+
+				//var_dump($record->id);
+				$records[$record->id] = $record;
+			}
+			$this->db->free($resql);
+
+			return $records;
+		} 
+		else 
+		{
+			$this->errors[] = 'Error ' . $this->db->lasterror();
+			dol_syslog(__METHOD__ . ' ' . join(',', $this->errors), LOG_ERR);
+
+			return -1;
+		}
+	}
 	/**
 	 * Load object lines in memory from the database
 	 *

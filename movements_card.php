@@ -195,6 +195,13 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	print '<tr><td>ID</td><td>'.$id.'</td></tr>';
 	print '<tr><td>'.$langs->trans('member').'</td><td>'.$myAdherent->lastname.', '.$myAdherent->firstname.'</td></tr>';
 	print '<tr><td>'.$langs->trans('Credit').'</td><td><bold>'.$myModAdherents->credit.'</bold></td></tr>';
+	print '</table>'."\n";
+	//last 5 movements
+	$myMovements = new Movements($db);
+	$records = $myMovements->fetchLastRecords($id);
+
+	
+	
 	//print $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->quota_type);
 	//$this->resprints .= "</td></tr>";
    //$this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
@@ -205,6 +212,185 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	include DOL_DOCUMENT_ROOT . '/core/tpl/extrafields_add.tpl.php';
 
 	print '</table>'."\n";
+	//insert table of last 5 movements of member
+	
+   print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
+   print '<table class="tagtable liste">';
+
+   // Fields title label
+   // --------------------------------------------------------------------
+   print '<tr class="liste_titre">'; 
+   // foreach($object->fields as $key => $val)
+   foreach ($arrayfields as $key => $val)
+   {
+	    $cssforfield='';
+	    if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
+	    if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
+	    if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+	if (! empty($arrayfields[$key]['checked']))
+	{
+		 print getTitleFieldOfList($arrayfields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
+	}
+	
+	/* if (! empty($arrayfields['t.'.$key]['checked']))
+	{
+		 print getTitleFieldOfList($arrayfields['t.'.$key]['label'], 0, $_SERVER['PHP_SELF'], 't.'.$key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
+	} */
+   }
+   // Extra fields
+   include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_title.tpl.php';
+   // Hook fields
+   $parameters=array('arrayfields'=>$arrayfields,'param'=>$param,'sortfield'=>$sortfield,'sortorder'=>$sortorder);
+   $reshook=$hookmanager->executeHooks('printFieldListTitle', $parameters, $object);    // Note that $action and $object may have been modified by hook
+   print $hookmanager->resPrint;
+   print getTitleFieldOfList($selectedfields, 0, $_SERVER["PHP_SELF"],'','','','align="center"',$sortfield,$sortorder,'maxwidthsearch ')."\n";
+   print '</tr>'."\n";
+
+   // Detect if we need a fetch on each output line
+   $needToFetchEachLine=0;
+   if (is_array($extrafields->attributes[$object->table_element]['computed']) && count($extrafields->attributes[$object->table_element]['computed']) > 0)
+{
+	foreach ($extrafields->attributes[$object->table_element]['computed'] as $key => $val)
+	{
+		if (preg_match('/\$object/',$val)) $needToFetchEachLine++;  // There is at least one compute field that use $object
+	}
+}
+
+
+// Loop on() record
+// --------------------------------------------------------------------
+$i=0;
+$totalarray=array();
+while ($i < min($num, $limit))
+{
+	$obj = $db->fetch_object($resql);
+	if (empty($obj)) break;		// Should not happen
+	
+	// Store properties in $object
+	$object->id = $obj->rowid;
+	foreach($object->fields as $key => $val)
+	{
+		if (isset($obj->$key)) $object->$key = $obj->$key;
+	}
+	// Store properties in $full_member for adherents
+	$full_member->id = $obj->rowid;
+	if (isset($obj->firstname)) $full_member->firstname = $obj->firstname;
+	if (isset($obj->lastname)) $full_member->lastname = $obj->lastname;
+	if (isset($obj->email)) $full_member->email = $obj->email;
+	
+	// Show here line of result
+	print '<tr class="oddeven">';
+	//link to payment or deposit
+   if($action == 'newPayment' || $action == 'newDeposit')
+   {
+   	$url = dol_buildpath('/sociasmercao/movements_card.php',1).'?action='.$action.'&id='.$obj->ref;
+   	print '<td>';
+   	print '<a href="'.$url.'">';
+      print '<input type="button" value="'.($action == 'newPayment'?$langs->trans('buy'):$langs->trans('deposit')).'" />';
+      print '</a>';
+   	print '</td>';
+   }
+   //
+	foreach($arrayfields as $key => $val)
+	{
+       $pure_key = preg_split ("/\./", $key)[1];
+       $prefix = preg_split ("/\./", $key)[0];
+	    $cssforfield='';
+	    if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
+	    elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+	    
+	    if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
+	    elseif ($key == 't.ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
+	    
+	    if (! empty($arrayfields[$key]['checked']))
+		{
+			print '<td';
+			if ($cssforfield || $val['css']) print ' class="';
+			print $cssforfield;
+			if ($cssforfield && $val['css']) print ' ';
+			print $val['css'];
+			if ($cssforfield || $val['css']) print '"';
+			print '>';
+			if ($prefix == 't')
+			{
+			    print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');
+			}
+			elseif($prefix == 'd')
+			{
+			    print $full_member->showOutputField($val, $pure_key, $obj->$pure_key, '');				
+			}
+			print '</td>';
+			if (! $i) $totalarray['nbfield']++;
+			//TODO polemic cause of .t prefix
+			if (! empty($val['isameasure'])) 
+			{
+				if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$pure_key;
+				$totalarray['val'][$pure_key] += $obj->$pure_key;
+			}
+		}
+	}
+	// Extra fields
+	include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_print_fields.tpl.php';
+	// Fields from hook
+	$parameters=array('arrayfields'=>$arrayfields, 'obj'=>$obj);
+	$reshook=$hookmanager->executeHooks('printFieldListValue', $parameters, $object);    // Note that $action and $object may have been modified by hook
+	print $hookmanager->resPrint;
+	// Action column
+	print '<td class="nowrap" align="center">';
+	if ($massactionbutton || $massaction)   // If we are in select mode (massactionbutton defined) or if we have already selected and sent an action ($massaction) defined
+	{
+		$selected=0;
+		if (in_array($obj->rowid, $arrayofselected)) $selected=1;
+		print '<input id="cb'.$obj->rowid.'" class="flat checkforselect" type="checkbox" name="toselect[]" value="'.$obj->rowid.'"'.($selected?' checked="checked"':'').'>';
+	}
+	print '</td>';
+	if (! $i) $totalarray['nbfield']++;
+
+	print '</tr>';
+
+	$i++;
+}
+
+// Show total line
+if (isset($totalarray['pos']))
+{
+	print '<tr class="liste_total">';
+	$i=0;
+	while ($i < $totalarray['nbfield'])
+	{
+		$i++;
+		if (! empty($totalarray['pos'][$i]))  print '<td align="right">'.price($totalarray['val'][$totalarray['pos'][$i]]).'</td>';
+		else
+		{
+			if ($i == 1)
+			{
+				if ($num < $limit) print '<td align="left">'.$langs->trans("Total").'</td>';
+				else print '<td align="left">'.$langs->trans("Totalforthispage").'</td>';
+			}
+			else print '<td></td>';
+		}
+	}
+	print '</tr>';
+}
+
+// If no record found
+if ($num == 0)
+{
+	$colspan=1;
+	foreach($arrayfields as $key => $val) { if (! empty($val['checked'])) $colspan++; }
+	print '<tr><td colspan="'.$colspan.'" class="opacitymedium">'.$langs->trans("NoRecordFound").'</td></tr>';
+}
+
+
+$db->free($resql);
+
+$parameters=array('arrayfields'=>$arrayfields, 'sql'=>$sql);
+$reshook=$hookmanager->executeHooks('printFieldListFooter', $parameters, $object);    // Note that $action and $object may have been modified by hook
+print $hookmanager->resPrint;
+
+print '</table>'."\n";
+print '</div>'."\n";
+// end print last 5 movements of user table
 
 	dol_fiche_end();
 
