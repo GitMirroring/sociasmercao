@@ -199,6 +199,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	//last 5 movements
 	$myMovements = new Movements($db);
 	$records = $myMovements->fetchLastRecords($id);
+	$arrayfields = $myMovements->fields;
  	//insert table of last 5 movements of member
 	print 'sql good <br/>';
    print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
