@@ -293,7 +293,7 @@ class Movements extends CommonObject
 		//TODO fields by visible value
 		$sql = 'SELECT';
 		$sql .= ' t.rowid,t.amount, t.description, t.date_creation, t.fk_user_creat,';
-		$sql .= ' t.credit_prev, t.credit_final, t.mov_type'
+		$sql .= ' t.credit_prev, t.credit_final, t.mov_type';
 		$sql .= ' FROM ' . MAIN_DB_PREFIX . $this->table_element. ' as t';
 		$sql .= ' WHERE t.ref = '.$ref;
 
