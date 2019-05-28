@@ -200,7 +200,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	$myMovements = new Movements($db);
 	$records = $myMovements->fetchLastRecords($id);
  	//insert table of last 5 movements of member
-	
+	print 'sql good <br/>';
    print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
    print '<table class="tagtable liste">';
 
@@ -232,7 +232,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print $hookmanager->resPrint;
    print getTitleFieldOfList($selectedfields, 0, $_SERVER["PHP_SELF"],'','','','align="center"',$sortfield,$sortorder,'maxwidthsearch ')."\n";
    print '</tr>'."\n";
-
+   print 'title good <br/>';
    // Detect if we need a fetch on each output line
    $needToFetchEachLine=0;
    if (is_array($extrafields->attributes[$object->table_element]['computed']) && count($extrafields->attributes[$object->table_element]['computed']) > 0)
