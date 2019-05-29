@@ -197,8 +197,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	print '<tr><td>'.$langs->trans('Credit').'</td><td><bold>'.$myModAdherents->credit.'</bold></td></tr>';
 	print '</table>'."\n";
 	//last 5 movements
-	$myMovements = new Movements($db);
-	$records = $myMovements->fetchLastRecords($id);
+	$myMovement = new Movements($db);
+	$records = $myMovement->fetchLastRecords($id);
 	$arrayfields = array(
 	   't.ref' => array('label'=>$langs->trans("Ref"), 'checked'=>1),
    	't.amount' => array('label'=>$langs->trans("Amount"), 'checked'=>1),
@@ -217,7 +217,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    // Fields title label
    // --------------------------------------------------------------------
    print '<tr class="liste_titre">'; 
-   foreach($myMovements->fields as $key => $val)
+   foreach($myMovement->fields as $key => $val)
    {
 	   $cssforfield='';
 	   if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
@@ -225,7 +225,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	   if (!empty($arrayfields['t.'.$key]['checked']))
 	   {
-		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
+		   print getTitleFieldOfList($myMovement->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
 	   }	
    }
    // Extra fields
@@ -236,7 +236,6 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print $hookmanager->resPrint;
    //print getTitleFieldOfList($selectedfields, 0, $_SERVER["PHP_SELF"],'','','','align="center"',$sortfield,$sortorder,'maxwidthsearch ')."\n";
    print '</tr>'."\n";
-   print 'title good <br/>';
    // Detect if we need a fetch on each output line
    $needToFetchEachLine=0;
    if (is_array($extrafields->attributes[$object->table_element]['computed']) && count($extrafields->attributes[$object->table_element]['computed']) > 0)
@@ -311,7 +310,18 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '</table>'."\n";
    print '</div>'."\n";
    // end print last 5 movements of user table
+   //last fields in form
+   //amount
+   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.(GETPOST('amount', 'alpha')?GETPOST('quota', 'alpha'):$myMovement->quota).'"></td></tr>';
+   //date
+   print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td><td>\n';
+	print $form->selectDate(($myMovement->date_creation ? $myMovement->date_creation : -1), 'creation', '', '', 1, 'formsoc');
+	print '</td></tr>\n';
+	//movement type
 
+	//description
+   print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td><td>\n';
+   print '<td><textarea rows="4" cols="50" name="description"></textarea></td>\n';	 	
 	dol_fiche_end();
 
 	print '<div class="center">';
