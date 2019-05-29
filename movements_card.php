@@ -311,19 +311,19 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '</div>'."\n";
    // end print last 5 movements of user table
    //last fields in form
-   print '<table class="border" width="100%">';
+   print '<table class="border" width="100%">'."\n";
    //amount
-   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.(GETPOST('amount', 'alpha')?GETPOST('quota', 'alpha'):$myMovement->quota).'"></td>';
+   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.(GETPOST('amount', 'alpha')?GETPOST('quota', 'alpha'):$myMovement->quota).'"></td>'."\n";
    //date
-   print '<td class="fieldrequired">'.$langs->trans("Date").'</td>';
-	print $form->selectDate(($myMovement->date_creation ? $myMovement->date_creation : -1), 'creation', '', '', 1, 'formsoc');
-	print '</td></tr>';
+   print '<td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
+	print $form->selectDate(($myMovement->date_creation ? $myMovement->date_creation : -1), 'creation', '', '', 1, 'formsoc')."\n";
+	print '</td></tr>'."\n";
 	//movement type
 
 	//description
-   print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>';
-   print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>';
-   </table>	 	
+   print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
+   print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>'."\n";
+   print '</table>'."\n";	 	
 	dol_fiche_end();
 
 	print '<div class="center">';
