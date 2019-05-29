@@ -314,7 +314,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    //amount
    print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.(GETPOST('amount', 'alpha')?GETPOST('quota', 'alpha'):$myMovement->quota).'"></td>';
    //date
-   print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>';
+   print '<td class="fieldrequired">'.$langs->trans("Date").'</td>';
 	print $form->selectDate(($myMovement->date_creation ? $myMovement->date_creation : -1), 'creation', '', '', 1, 'formsoc');
 	print '</td></tr>';
 	//movement type
