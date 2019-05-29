@@ -199,7 +199,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	//last 5 movements
 	$myMovements = new Movements($db);
 	$records = $myMovements->fetchLastRecords($id);
-	$arrayfields = =array(
+	$arrayfields = array(
 	   't.ref' => array('label'=>$langs->trans("Ref"), 'checked'=>1),
    	't.amount' => array('label'=>$langs->trans("Amount"), 'checked'=>1),
 		't.description' => array('label'=>$langs->trans("Description"), 'checked'=>1),
