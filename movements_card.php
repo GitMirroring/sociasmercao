@@ -216,20 +216,16 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    // Fields title label
    // --------------------------------------------------------------------
    print '<tr class="liste_titre">'; 
-   foreach($$myMovements->fields as $key => $val)
+   foreach($myMovements->fields as $key => $val)
    {
 	   $cssforfield='';
 	   if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-	   if (! empty($arrayfields[$key]['checked']))
+	   if (!empty($myMovements->fields[$key]['checked']))
 	   {
-		   print getTitleFieldOfList($arrayfields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
+		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
 	   }	
-	   if (! empty($arrayfields[$key]['checked']))
-	   {
-		   print getTitleFieldOfList($arrayfields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
-	   } 
    }
    // Extra fields
    include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_title.tpl.php';
