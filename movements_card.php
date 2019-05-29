@@ -311,6 +311,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '</div>'."\n";
    // end print last 5 movements of user table
    //last fields in form
+   print '<table class="border" width="100%">';
    //amount
    print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.(GETPOST('amount', 'alpha')?GETPOST('quota', 'alpha'):$myMovement->quota).'"></td>';
    //date
@@ -321,7 +322,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	//description
    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>';
-   print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>';	 	
+   print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>';
+   </table>	 	
 	dol_fiche_end();
 
 	print '<div class="center">';
