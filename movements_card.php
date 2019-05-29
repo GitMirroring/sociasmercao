@@ -199,17 +199,24 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	//last 5 movements
 	$myMovements = new Movements($db);
 	$records = $myMovements->fetchLastRecords($id);
-	$arrayfields = $myMovements->fields;
+	$arrayfields = =array(
+	   't.ref' => array('label'=>$langs->trans("Ref"), 'checked'=>1),
+   	't.amount' => array('label'=>$langs->trans("Amount"), 'checked'=>1),
+		't.description' => array('label'=>$langs->trans("Description"), 'checked'=>1),
+		't.date_creation' => array('label'=>$langs->trans("CreationDate"), 'checked'=>1),
+		't.fk_user_creat' => array('label'=>$langs->trans("CreationUser"), 'checked'=>1),
+	   't.credit_prev' => array('label'=>$langs->trans("PreviousCredit"), 'checked'=>1),
+	   't.credit_final' => array('label'=>$langs->trans("FinalCredit"), 'checked'=>1),
+	   't.mov_type' => array('label'=>$langs->trans("MovType"), 'checked'=>1),
+	);
  	//insert table of last 5 movements of member
-	print 'sql good <br/>';
    print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
    print '<table class="tagtable liste">';
 
    // Fields title label
    // --------------------------------------------------------------------
    print '<tr class="liste_titre">'; 
-   // foreach($object->fields as $key => $val)
-   foreach ($arrayfields as $key => $val)
+   foreach($$myMovements->fields as $key => $val)
    {
 	   $cssforfield='';
 	   if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
@@ -218,8 +225,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	   if (! empty($arrayfields[$key]['checked']))
 	   {
 		   print getTitleFieldOfList($arrayfields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
-	   }
-	
+	   }	
 	   if (! empty($arrayfields[$key]['checked']))
 	   {
 		   print getTitleFieldOfList($arrayfields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
