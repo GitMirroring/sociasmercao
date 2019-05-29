@@ -224,7 +224,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	   if (!empty($myMovements->fields[$key]['checked']))
 	   {
-		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
+		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', null, '', '', '', '')."\n";
 	   }	
    }
    // Extra fields
