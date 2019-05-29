@@ -213,6 +213,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
    print '<table class="tagtable liste">';
 
+   $param = '';
    // Fields title label
    // --------------------------------------------------------------------
    print '<tr class="liste_titre">'; 
@@ -224,7 +225,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	   if (!empty($myMovements->fields[$key]['checked']))
 	   {
-		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', null, '', '', '', '')."\n";
+		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
 	   }	
    }
    // Extra fields
