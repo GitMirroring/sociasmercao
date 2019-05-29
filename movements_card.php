@@ -223,7 +223,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	   if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-	   if (!empty($arrayfields['t'.$key]['checked']))
+	   if (!empty($arrayfields['t.'.$key]['checked']))
 	   {
 		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
 	   }	
