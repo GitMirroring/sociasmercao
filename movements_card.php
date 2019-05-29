@@ -223,7 +223,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	   if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-	   if (!empty($myMovements->fields[$key]['checked']))
+	   if (!empty($myMovements->fields[$key]['visible']))
 	   {
 		   print getTitleFieldOfList($myMovements->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
 	   }	
@@ -234,7 +234,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    $parameters=array('arrayfields'=>$arrayfields,'param'=>$param,'sortfield'=>$sortfield,'sortorder'=>$sortorder);
    $reshook=$hookmanager->executeHooks('printFieldListTitle', $parameters, $object);    // Note that $action and $object may have been modified by hook
    print $hookmanager->resPrint;
-   print getTitleFieldOfList($selectedfields, 0, $_SERVER["PHP_SELF"],'','','','align="center"',$sortfield,$sortorder,'maxwidthsearch ')."\n";
+   //print getTitleFieldOfList($selectedfields, 0, $_SERVER["PHP_SELF"],'','','','align="center"',$sortfield,$sortorder,'maxwidthsearch ')."\n";
    print '</tr>'."\n";
    print 'title good <br/>';
    // Detect if we need a fetch on each output line
