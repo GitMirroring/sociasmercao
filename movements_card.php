@@ -249,9 +249,9 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    $totalarray=array();
    if($records !== -1)
    {
-      foreach($records as $object)
+      foreach($records as $obj)
 	   {
-	      if (empty($object)) break;		// Should not happen
+	      if (empty($obj)) break;		// Should not happen
 	
 	      // Show here line of result
 	      print '<tr class="oddeven">';
@@ -274,14 +274,14 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
 			      print '>';				      		
-			      print $object->showOutputField($val, $pure_key, $object->$pure_key, '');						
+			      print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
 			      if (! empty($val['visible'])) 
 			      {
 				      if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$key;
-				      $totalarray['val'][$key] += $object->$key;
+				      $totalarray['val'][$key] += $obj->$key;
 			      }
 		      }
 	      }
