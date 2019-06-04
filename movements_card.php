@@ -258,7 +258,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	      foreach($obj->fields as $key => $val)
 	      {
-	         $cssforfield='';
+            $cssforfield='';
 	         if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	         elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	    	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
@@ -273,7 +273,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
 			      print '>';
-			      print '$val:'.$val.' ,$val["type"]:'.$val["type"].', $key:'.$key.' ,$obj->$key:'.$obj->$key;				      		
+			      print '$val["type"]:'.$val["type"].', $key:'.$key.' ,$obj->$key:'.$obj->$key;				      		
 			      print $myMovement->showOutputField($val, $key, $obj->$key);						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
