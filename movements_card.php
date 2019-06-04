@@ -168,7 +168,11 @@ jQuery(document).ready(function() {
 	});
 });
 </script>';
-
+// adding new movement
+if($action == 'addMovement')
+{
+   print "adding!";
+}
 
 // Part to create, new_payment
 if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
@@ -327,7 +331,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	dol_fiche_end();
 
 	print '<div class="center">';
-	print '<input type="submit" class="button" name="add" value="'.dol_escape_htmltag($langs->trans("Create")).'">';
+	// print '<input type="submit" class="button" name="add" value="'.dol_escape_htmltag($langs->trans("Create")).'">';
+	print '<input type="submit" class="button" name="addMovement" value="'.dol_escape_htmltag($langs->trans("Create")).'">';
 	print '&nbsp; ';
 	print '<input type="'.($backtopage?"submit":"button").'" class="button" name="cancel" value="'.dol_escape_htmltag($langs->trans("Cancel")).'"'.($backtopage?'':' onclick="javascript:history.go(-1)"').'>';	// Cancel for create does not post form if we don't know the backtopage
 	print '</div>';
