@@ -121,10 +121,10 @@ if (empty($reshook))
 
 	$permissiontoadd = $user->rights->sociasmercao->write;
 	$permissiontodelete = $user->rights->sociasmercao->delete || ($permissiontoadd && $object->status == 0);
-    	$backurlforlist = dol_buildpath('/sociasmercao/modadherents_list.php',1);
+    	$backurlforlist = dol_buildpath('/sociasmercao/movements_list.php',1);
 	if (empty($backtopage)) {
 	    if (empty($id)) $backtopage = $backurlforlist;
-	    else $backtopage = dol_buildpath('/sociasmercao/modadherents_card.php',1).($id > 0 ? $id : '__ID__');
+	    else $backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($id > 0 ? $id : '__ID__');
     	}
 	$triggermodname = 'SOCIASMERCAO_MODADHERENTS_MODIFY';	// Name of trigger action code to execute when we modify record
 
