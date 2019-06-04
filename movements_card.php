@@ -257,7 +257,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	      print '<tr class="oddeven">';
 
 	      foreach($arrayfields as $key => $val)
-	      {            
+	      {
+	      	$pure_key = preg_split ("/\./", $key)[1];            
 	         $cssforfield='';
 	         if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	         elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
@@ -272,9 +273,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      if ($cssforfield && $val['css']) print ' ';
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
-			      print '>';	
-			      print 'show value from '.$key.':';		
-			      print $object->showOutputField($val, $key, $obj->$key, '');						
+			      print '>';				      		
+			      print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
