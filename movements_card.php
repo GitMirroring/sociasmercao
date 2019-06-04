@@ -182,7 +182,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	
 	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
 	print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
-	print '<input type="hidden" name="action" value="add">';
+	print '<input type="hidden" name="action" value="addMovement">';
 	print '<input type="hidden" name="backtopage" value="'.$backtopage.'">';
 
 	dol_fiche_head(array(), '');
