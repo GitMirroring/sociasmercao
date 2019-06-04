@@ -149,7 +149,7 @@ if (empty($reshook))
  *
  * Put here all code to build page
  */
-
+print 'BASE!';
 $form=new Form($db);
 $formfile=new FormFile($db);
 
