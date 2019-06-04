@@ -273,12 +273,13 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      if ($cssforfield && $val['css']) print ' ';
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
-			      print '>';				      		
+			      print '>';
+			      print '$val:'.$val.' , $pure_key:'.$pure_key.' ,$obj->$pure_key:'.$obj->$pure_key;				      		
 			      print $myMovement->showOutputField($val, $pure_key, $obj->$pure_key, '');						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
-			      if (! empty($val['visible'])) 
+			      if (! empty($val['isameasure'])) 
 			      {
 				      if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$key;
 				      $totalarray['val'][$key] += $obj->$key;
