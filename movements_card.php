@@ -323,7 +323,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	//description
    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
    print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>'."\n";
-   print '</table>'."\n";	 	
+   print '</table>'."\n";	 
+   print 'escape: '.dol_escape_htmltag($langs->trans("Create"));	
 	dol_fiche_end();
 
 	print '<div class="center">';
