@@ -149,7 +149,6 @@ if (empty($reshook))
  *
  * Put here all code to build page
  */
-print 'BASE!';
 $form=new Form($db);
 $formfile=new FormFile($db);
 
@@ -310,7 +309,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '</table>'."\n";
    print '</div>'."\n";
    // end print last 5 movements of user table
-   //last fields in form
+   // last fields in form
    print '<table class="border" width="100%">'."\n";
    //amount
    print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.(GETPOST('amount', 'alpha')?GETPOST('quota', 'alpha'):$myMovement->quota).'"></td></tr>'."\n";
@@ -318,13 +317,13 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
 	print '<td>'.$form->selectDate(($myMovement->date_creation ? $myMovement->date_creation : -1), 'creation', '', '', 1, 'formsoc').'</td>'."\n";
 	print '</td></tr>'."\n";
-	//movement type
+	// movement type
 
-	//description
+	// description
    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
    print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>'."\n";
    print '</table>'."\n";	 
-   print 'escape: '.dol_escape_htmltag($langs->trans("Create"));	
+	
 	dol_fiche_end();
 
 	print '<div class="center">';
@@ -375,8 +374,8 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
    $res = $object->fetch_optionals();
 
    print 'ESTAMOS AQUÍ!!';
-	$head = modadherentsPrepareHead($object);
-	dol_fiche_head($head, 'card', $langs->trans("modadherents"), -1, 'ModAdherents@sociasmercao');
+	//$head = modadherentsPrepareHead($object);
+	//dol_fiche_head($head, 'card', $langs->trans("modadherents"), -1, 'ModAdherents@sociasmercao');
 
 	$formconfirm = '';
 
