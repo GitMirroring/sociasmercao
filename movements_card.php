@@ -256,7 +256,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	      // Show here line of result
 	      print '<tr class="oddeven">';
 
-	      foreach($arrayfields as $key => $val)
+	      foreach($obj->fields as $key => $val)
 	      {
 	      	$pure_key = preg_split ("/\./", $key)[1];            
 	         $cssforfield='';
