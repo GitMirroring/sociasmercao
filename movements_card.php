@@ -374,6 +374,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 {
    $res = $object->fetch_optionals();
 
+   print 'ESTAMOS AQUÍ!!';
 	$head = modadherentsPrepareHead($object);
 	dol_fiche_head($head, 'card', $langs->trans("modadherents"), -1, 'ModAdherents@sociasmercao');
 
@@ -421,7 +422,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 
 	// Object card
 	// ------------------------------------------------------------
-	$linkback = '<a href="' .dol_buildpath('/sociasmercao/modadherents_list.php',1) . '?restore_lastsearch_values=1' . (! empty($socid) ? '&socid=' . $socid : '') . '">' . $langs->trans("BackToList") . '</a>';
+	$linkback = '<a href="' .dol_buildpath('/sociasmercao/movements_list.php',1) . '?restore_lastsearch_values=1' . (! empty($socid) ? '&socid=' . $socid : '') . '">' . $langs->trans("BackToList") . '</a>';
 
 	$morehtmlref='<div class="refidno">';
 	/*
@@ -539,6 +540,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
     			print '<a class="butActionRefused" href="#" title="'.dol_escape_htmltag($langs->trans("NotEnoughPermissions")).'">'.$langs->trans('Delete').'</a>'."\n";
     		}
     	}
+    	print 'DISTINTO A PRESEND y A EDITLINE!';
     	print '</div>'."\n";
 	}
 
@@ -552,8 +554,8 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 	{
 	    print '<div class="fichecenter"><div class="fichehalfleft">';
 	    print '<a name="builddoc"></a>'; // ancre
-
-	    // Documents
+		 print 'DISTINTO A PRESEND!';
+		 // Documents
 	    /*$objref = dol_sanitizeFileName($object->ref);
 	    $relativepath = $comref . '/' . $comref . '.pdf';
 	    $filedir = $conf->sociasmercao->dir_output . '/' . $objref;
