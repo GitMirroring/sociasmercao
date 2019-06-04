@@ -111,9 +111,9 @@ if (empty($action) && empty($id) && empty($ref)) $action='view';
  * Put here all code to do according to value of "action" parameter
  */
 
-//$parameters=array();
-//$reshook=$hookmanager->executeHooks('doActions',$parameters,$object,$action);    // Note that $action and $object may have been modified by some hooks
-//if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');
+$parameters=array();
+$reshook=$hookmanager->executeHooks('doActions',$parameters,$object,$action);    // Note that $action and $object may have been modified by some hooks
+if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');
 
 if (empty($reshook))
 {
@@ -168,11 +168,6 @@ jQuery(document).ready(function() {
 	});
 });
 </script>';
-// adding new movement
-if($action == 'addMovement')
-{
-   print "adding!";
-}
 
 // Part to create, new_payment
 if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
@@ -182,7 +177,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	
 	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
 	print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
-	print '<input type="hidden" name="action" value="addMovement">';
+	print '<input type="hidden" name="action" value="add">';
 	print '<input type="hidden" name="backtopage" value="'.$backtopage.'">';
 
 	dol_fiche_head(array(), '');
@@ -332,7 +327,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	print '<div class="center">';
 	// print '<input type="submit" class="button" name="add" value="'.dol_escape_htmltag($langs->trans("Create")).'">';
-	print '<input type="submit" class="button" name="addMovement" value="'.dol_escape_htmltag($langs->trans("Create")).'">';
+	print '<input type="submit" class="button" name="add" value="'.dol_escape_htmltag($langs->trans("Create")).'">';
 	print '&nbsp; ';
 	print '<input type="'.($backtopage?"submit":"button").'" class="button" name="cancel" value="'.dol_escape_htmltag($langs->trans("Cancel")).'"'.($backtopage?'':' onclick="javascript:history.go(-1)"').'>';	// Cancel for create does not post form if we don't know the backtopage
 	print '</div>';
