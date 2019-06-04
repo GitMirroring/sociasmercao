@@ -197,16 +197,13 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	//last 5 movements
 	$myMovement = new Movements($db);
 	$records = $myMovement->fetchLastRecords($id);
-	$arrayfields = array(
-	   't.ref' => array('label'=>$langs->trans("Ref"), 'checked'=>1),
-   	't.amount' => array('label'=>$langs->trans("Amount"), 'checked'=>1),
-		't.description' => array('label'=>$langs->trans("Description"), 'checked'=>1),
-		't.date_creation' => array('label'=>$langs->trans("CreationDate"), 'checked'=>1),
-		't.fk_user_creat' => array('label'=>$langs->trans("CreationUser"), 'checked'=>1),
-	   't.credit_prev' => array('label'=>$langs->trans("PreviousCredit"), 'checked'=>1),
-	   't.credit_final' => array('label'=>$langs->trans("FinalCredit"), 'checked'=>1),
-	   't.mov_type' => array('label'=>$langs->trans("MovType"), 'checked'=>1),
-	);
+   // Definition of fields for list
+   $arrayfields=array();
+   foreach($myMovement->fields as $key => $val)
+   {
+	   // If $val['visible']==0, then we never show the field
+	   if (! empty($val['visible'])) $arrayfields['t.'.$key]=array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position']);
+   }
  	//insert table of last 5 movements of member
    print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
    print '<table class="tagtable liste">';
