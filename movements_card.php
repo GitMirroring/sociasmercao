@@ -277,7 +277,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
-			      if (! empty($val['isameasure'])) 
+			      if (! empty($val['visible'])) 
 			      {
 				      if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$key;
 				      $totalarray['val'][$key] += $object->$key;
