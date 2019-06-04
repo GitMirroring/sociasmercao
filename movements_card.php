@@ -258,14 +258,13 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	      foreach($obj->fields as $key => $val)
 	      {
-	      	$pure_key = preg_split ("/\./", $key)[1];            
 	         $cssforfield='';
 	         if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	         elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	    	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
-	         elseif ($key == 't.ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
+	         elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
 	    
-	         if (! empty($arrayfields[$key]['checked']))
+	         if (! empty($val['visible']))
 		      {
 			      print '<td';
 			      if ($cssforfield || $val['css']) print ' class="';
@@ -274,8 +273,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
 			      print '>';
-			      print '$val:'.$val.' ,$val["type"]:'.$val["type"].', $pure_key:'.$pure_key.' ,$obj->$pure_key:'.$obj->$pure_key;				      		
-			      print $myMovement->showOutputField($val, $pure_key, $obj->$pure_key);						
+			      print '$val:'.$val.' ,$val["type"]:'.$val["type"].', $key:'.$key.' ,$obj->$key:'.$obj->$key;				      		
+			      print $myMovement->showOutputField($val, $key, $obj->$key);						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
