@@ -323,7 +323,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>'."\n";
    print '</table>'."\n";	 
    //hidden info to store
-   print '<input type="hidden" name="refid" value="'.$id.'">'."\n";
+   print '<input type="hidden" name="ref" value="'.$id.'">'."\n";
 	
 	dol_fiche_end();
 
