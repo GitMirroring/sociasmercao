@@ -274,7 +274,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
 			      print '>';				      		
-			      print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');						
+			      print $myMovement->showOutputField($val, $pure_key, $obj->$pure_key, '');						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
