@@ -274,7 +274,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
 			      print '>';				      		
-			      print $object->showOutputField($val, $pure_key, $obj->$pure_key, '');						
+			      print $object->showOutputField($val, $pure_key, $object->$pure_key, '');						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
@@ -288,7 +288,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	      // Extra fields
 	      include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_print_fields.tpl.php';
 	      // Fields from hook
-	      $parameters=array('arrayfields'=>$arrayfields, 'obj'=>$obj);
+	      $parameters=array('arrayfields'=>$arrayfields, 'obj'=>$object);
 	      $reshook=$hookmanager->executeHooks('printFieldListValue', $parameters, $object);    // Note that $action and $object may have been modified by hook
 	      print $hookmanager->resPrint;	      
 	      print '</td>';
