@@ -252,7 +252,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	
 	      // Show here line of result
 	      print '<tr class="oddeven">';
-
+         print 'hola';
 	      foreach($obj->fields as $key => $val)
 	      {
             $cssforfield='';
