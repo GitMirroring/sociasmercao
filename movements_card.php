@@ -125,7 +125,8 @@ if (empty($reshook))
 	//if (empty($backtopage)) {
 	    //if (empty($id)) $backtopage = $backurlforlist;
 	    //else 
-	    $backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).(($action == 'newPayment' || $action == 'newDeposit')?'?action='.$action:'?action=view').($id > 0 ? '&id='.$id : '__ID__');
+	// $backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).(($action == 'newPayment' || $action == 'newDeposit')?'?action='.$action:'?action=view').($id > 0 ? '&id='.$id : '__ID__');
+	$backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($id > 0 ? '&id='.$id : '__ID__');
    // 	}
 	$triggermodname = 'SOCIASMERCAO_MODADHERENTS_MODIFY';	// Name of trigger action code to execute when we modify record
 
