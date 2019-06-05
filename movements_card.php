@@ -151,7 +151,8 @@ if (empty($action) && empty($id) && empty($ref)) $action='view';
 		{
 		    // Creation OK
 			$urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($object->ref > 0 ? '?id='.$object->ref : '');
-			header("Location: ".$urltogo);		
+			header("Location: ".$urltogo);
+			exit;		
 		}
 		else
 		{
