@@ -251,8 +251,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	      if (empty($obj)) break;		// Should not happen
 	
 	      // Show here line of result
-	      print '<tr class="oddeven">';
-         print 'hola';
+	      print '<tr class="oddeven">';         
 	      foreach($obj->fields as $key => $val)
 	      {
             $cssforfield='';
@@ -260,7 +259,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	         elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	    	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	         elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
-	    
+	         print $arrayfields['t'.$key]['checked'];
 	         if (! empty($arrayfields['t'.$key]['checked']))
 		      {
 			      print '<td';
