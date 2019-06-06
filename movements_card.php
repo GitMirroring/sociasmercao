@@ -139,7 +139,7 @@ if (empty($reshook))
    {
 	   foreach ($object->fields as $key => $val)
 	   {
-		   if (in_array($key, array('rowid', 'entity', 'date_creation', 'tms', 'fk_user_creat', 'fk_user_modif', 'import_key'))) continue;	// Ignore special fields
+		   if (in_array($key, array('rowid', 'entity', 'tms', 'fk_user_creat', 'fk_user_modif', 'import_key'))) continue;	// Ignore special fields
 
 		   // Set value to insert
 		   if (in_array($object->fields[$key]['type'], array('text', 'html'))) 
@@ -393,7 +393,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	// description
    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
-   print '<td><textarea rows="4" cols="50" name="description">'.($object->description?$object->description:'').'"</textarea></td></tr>'."\n";
+   print '<td><textarea rows="4" cols="50" name="description">'.($object->description?$object->description:'').'</textarea></td></tr>'."\n";
    print '</table>'."\n";	 
    //hidden info to store
    print '<input type="hidden" name="ref" value="'.$id.'">'."\n";
