@@ -194,14 +194,14 @@ if (empty($reshook))
 			   else  setEventMessages($object->error, null, 'errors');
 			   if($action == 'addPayment') $action='newPayment';
 			   else $action='newDeposit';
-			   $id = $id;
+			   $id = $object->ref;
 		   }
 	   }
 	   else
 	   {//TODO
 		   if($action == 'addPayment') $action='newPayment';
 			else $action='newDeposit';
-		   $id = $id;
+		   $id = $object->ref;
 	   } 
     }
 	
