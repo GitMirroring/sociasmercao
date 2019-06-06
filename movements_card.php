@@ -191,7 +191,7 @@ if (empty($reshook))
 			   // Creation KO
 			   if (! empty($object->errors)) setEventMessages(null, $object->errors, 'errors');
 			   else  setEventMessages($object->error, null, 'errors');
-			   $action='create';
+			   //$action='create';
 		   }
 	   }
 	   else
