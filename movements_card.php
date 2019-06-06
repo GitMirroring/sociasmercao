@@ -387,7 +387,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
    //date
    print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
-	print '<td>'.$form->selectDate(($object->date_creation ? $object->date_creation : -1), 'creation', '', '', 1, 'formsoc').'</td>'."\n";
+	print '<td>'.$form->selectDate(($object->date_creation ? $object->date_creation : -1), 'date_creation', '', '', 1, 'formsoc').'</td>'."\n";
 	print '</td></tr>'."\n";
 	// movement type
 
