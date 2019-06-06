@@ -393,7 +393,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	// description
    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
-   print '<td><textarea rows="4" cols="50" name="description" value="'.($object->desciption?$object->desciption:'').'"></textarea></td></tr>'."\n";
+   print '<td><textarea rows="4" cols="50" name="description" value="'.($object->description?$object->description:'').'"></textarea></td></tr>'."\n";
    print '</table>'."\n";	 
    //hidden info to store
    print '<input type="hidden" name="ref" value="'.$id.'">'."\n";
