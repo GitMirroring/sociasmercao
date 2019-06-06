@@ -182,7 +182,7 @@ if (empty($reshook))
 		   if ($result > 0)
 		   {
 		      // Creation OK
-			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($object->ref > 0 ? '?id='.$object->ref : '');
+			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($object->ref > 0 ? '?id='.$object->ref : 'NO_REF');
 			   header("Location: ".$urltogo);
 			   exit;		
 		   }
