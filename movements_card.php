@@ -76,6 +76,7 @@ $cancel     = GETPOST('cancel', 'aZ09');
 $contextpage= GETPOST('contextpage','aZ')?GETPOST('contextpage','aZ'):'modadherentscard';   // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 
+print $action;
 // Initialize technical objects
 $object=new Movements($db);
 $extrafields = new ExtraFields($db);
@@ -242,7 +243,8 @@ jQuery(document).ready(function() {
 	});
 });
 </script>';
-
+print $action;
+print $id;
 //VIEW
 // Part to create, new_payment
 if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
