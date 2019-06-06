@@ -92,7 +92,7 @@ foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key,'alpha')) $search[$key]=GETPOST('search_'.$key,'alpha');
 }
-print $action;
+
 if (empty($action) && empty($id) && empty($ref)) $action='view';
 
 // Load object
@@ -134,7 +134,7 @@ if (empty($reshook))
 	// Actions cancel, add, update, delete or clone
 	//include DOL_DOCUMENT_ROOT.'/core/actions_addupdatedelete.inc.php';
 	// Action to add record
-   if($action == 'add' && ! empty($permissiontoadd))
+   if(($action == 'addDeposit' || $action == 'addPayment') && ! empty($permissiontoadd))
    {
 	   foreach ($object->fields as $key => $val)
 	   {
@@ -182,7 +182,7 @@ if (empty($reshook))
 		   if ($result > 0)
 		   {
 		      // Creation OK
-			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($object->ref > 0 ? '?id='.$object->ref : '');
+			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($object->rowid > 0 ? '?id='.$object->rowid : '');
 			   header("Location: ".$urltogo);
 			   exit;		
 		   }
@@ -191,12 +191,16 @@ if (empty($reshook))
 			   // Creation KO
 			   if (! empty($object->errors)) setEventMessages(null, $object->errors, 'errors');
 			   else  setEventMessages($object->error, null, 'errors');
-			   //$action='create';
+			   if($action == 'addPayment') $action='newPayment';
+			   else $action='newDeposit';
+			   $id = $id;
 		   }
 	   }
 	   else
 	   {//TODO
-		   $action='create';
+		   if($action == 'addPayment') $action='newPayment';
+			else $action='newDeposit';
+		   $id = $id;
 	   } 
     }
 	
@@ -248,7 +252,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	
 	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
 	print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
-	print '<input type="hidden" name="action" value="add">';
+	if($action == 'newPayment') print '<input type="hidden" name="action" value="addPayment">';
+	else print '<input type="hidden" name="action" value="addDeposit">';
 	print '<input type="hidden" name="backtopage" value="'.$backtopage.'">';
 
 	dol_fiche_head(array(), '');
