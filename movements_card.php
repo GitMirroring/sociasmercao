@@ -273,11 +273,11 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	print '<tr><td>'.$langs->trans('Credit').'</td><td><bold>'.$myModAdherents->credit.'</bold></td></tr>';
 	print '</table>'."\n";
 	//last 5 movements
-	$myMovement = new Movements($db);
-	$records = $myMovement->fetchLastRecords($id);
+	//$myMovement = new Movements($db);
+	$records = $object->fetchLastRecords($id);
    // Definition of fields for list
    $arrayfields=array();
-   foreach($myMovement->fields as $key => $val)
+   foreach($object->fields as $key => $val)
    {
 	   // If $val['visible']==0, then we never show the field
 	   if (! empty($val['visible'])) $arrayfields['t.'.$key]=array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position']);
@@ -290,7 +290,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    // Fields title label
    // --------------------------------------------------------------------
    print '<tr class="liste_titre">'; 
-   foreach($myMovement->fields as $key => $val)
+   foreach($object->fields as $key => $val)
    {
 	   $cssforfield='';
 	   if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
@@ -298,7 +298,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 	   if (!empty($arrayfields['t.'.$key]['checked']))
 	   {
-		   print getTitleFieldOfList($myMovement->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
+		   print getTitleFieldOfList($object->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
 	   }	
    }
    // Extra fields
@@ -346,7 +346,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 			      print $val['css'];
 			      if ($cssforfield || $val['css']) print '"';
 			      print '>';				      		
-			      print $myMovement->showOutputField($val, $key, $obj->$key);						
+			      print $object->showOutputField($val, $key, $obj->$key);						
 			      print '</td>';
 			      if (! $i) $totalarray['nbfield']++;
 			      
@@ -384,19 +384,19 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    // last fields in form
    print '<table class="border" width="100%">'."\n";
    //amount
-   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.(GETPOST('amount', 'alpha')?GETPOST('quota', 'alpha'):$myMovement->quota).'"></td></tr>'."\n";
+   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
    //date
    print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
-	print '<td>'.$form->selectDate(($myMovement->date_creation ? $myMovement->date_creation : -1), 'creation', '', '', 1, 'formsoc').'</td>'."\n";
+	print '<td>'.$form->selectDate(($object->date_creation ? $object->date_creation : -1), 'creation', '', '', 1, 'formsoc').'</td>'."\n";
 	print '</td></tr>'."\n";
 	// movement type
 
 	// description
    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
-   print '<td><textarea rows="4" cols="50" name="description"></textarea></td></tr>'."\n";
+   print '<td><textarea rows="4" cols="50" name="description" value=value="'.($object->desciption?$object->desciption:'').'"></textarea></td></tr>'."\n";
    print '</table>'."\n";	 
    //hidden info to store
-   print '<input type="hidden" name="ref" value="'.$id.'">'."\n";
+   print '<input type="hidden" name="ref" value="'.(GETPOST('description', 'alpha')?GETPOST('description', 'alpha'):$myMovement->description).'">'.$id.'">'."\n";
 	
 	dol_fiche_end();
 
