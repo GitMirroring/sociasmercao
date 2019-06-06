@@ -164,7 +164,7 @@ if (empty($reshook))
 		   }
 		   if (preg_match('/^integer:/i', $object->fields[$key]['type']) && $value == '-1') $value='';		// This is an implicit foreign key field
 		   if (! empty($object->fields[$key]['foreignkey']) && $value == '-1') $value='';					// This is an explicit foreign key field
-
+         print "value with key: ".$key." , value:".$value."<br/>";
 		   $object->$key=$value;
 		   if ($val['notnull'] > 0 && $object->$key == '' && ! is_null($val['default']) && $val['default'] == '(PROV)')
 		   {
