@@ -388,7 +388,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    
    // movement type
    print '<tr><td>'.$langs->trans("MovementType").'</td><td>';
-	print $form->selectarray("mov_type", $object->array_movement_type, $id = ($object->mov_type>0?$object->mov_type:($action == 'newDeposit'?10:20)));
+	print $form->selectarray("mov_type", ($action == 'newDeposit'?$object->array_DepositMovement_type:$object->array_PaymentMovement_type), $id = ($object->mov_type>0?$object->mov_type:($action == 'newDeposit'?10:20)));
 	print "</td></tr>";
       
    //date

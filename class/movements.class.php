@@ -118,7 +118,8 @@ class Movements extends CommonObject
 	public $mov_type;
 	// END MODULEBUILDER PROPERTIES
 	//quota type arrays!
-	public $array_movement_type;
+	public $array_DepositMovement_type;
+	public $array_PaymentMovement_type;
 	// If this object has a subtable with lines
 
 	/**
@@ -734,18 +735,21 @@ class Movements extends CommonObject
 	{
         global $langs;
         /**
-        * Defining Movement Type strings array
+        * Defining Movement Type strings arrays
         */
-        $this->array_movement_type = array(
+        $this->array_DepositMovement_type = array(
         0 => $langs->trans("Undefined"),
         //deposit movements
         10 => $langs->trans("NewDeposit"),
         11 => $langs->trans("ProductBack"),
-        12 => $langs->trans("BottlesBack"),
+        12 => $langs->trans("BottlesBack"),                
+        );
+        $this->array_PaymentMovement_type = array(
+        0 => $langs->trans("Undefined"),        
         //payment movements
         20 => $langs->trans("NewBuy"),
         21 => $langs->trans("OtherPayments"),        
-        );        
+        );                
 	}
 	
 /**
