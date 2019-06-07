@@ -192,7 +192,7 @@ if (empty($reshook))
 	   	//updating quotas and credits
 	   	$object->credit_prev = $myModAdherents->credit;
 	   	if($object->amount <= 0) $object->amount = 1;
-	   	($action == 'newPayment'?$myModAdherents->credit = $myModAdherents->credit - $object->amount:$myModAdherents->credit = $myModAdherents->credit + $object->amount);
+	   	($action == 'addPayment'?$myModAdherents->credit = $myModAdherents->credit - $object->amount:$myModAdherents->credit = $myModAdherents->credit + $object->amount);
 	   	$object->credit_final = $myModAdherents->credit;
 	   	//
 	   	
