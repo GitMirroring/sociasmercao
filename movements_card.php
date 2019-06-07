@@ -252,6 +252,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	if($action == 'newPayment') print load_fiche_titre($langs->trans("NewPaymentFromCredit"));
 	else print load_fiche_titre($langs->trans(NewDepositToCredit));
 	
+	$object->ref = $id; //memberId
+	
 	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
 	print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
 	if($action == 'newPayment') print '<input type="hidden" name="action" value="addPayment">';
