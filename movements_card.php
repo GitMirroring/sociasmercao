@@ -196,11 +196,11 @@ if (empty($reshook))
 	   	$object->credit_final = $myModAdherents->credit;
 	   	//
 	   	
-		   $result=$object->create($user);
+		   $result = $object->create($user);
 		   if ($result > 0)
 		   {
 		      // Creation OK
-		      $myModAdherent->update($user);
+		      $myModAdherents->update($user);
 			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_list.php',1);
 			   header("Location: ".$urltogo);
 			   exit;		
