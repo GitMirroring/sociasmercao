@@ -771,7 +771,7 @@ class Movements extends CommonObject
 			$value = $this->array_quota_freq[$value];
 		}	
 		*/
-      return parent::showOutputField($val, $key, $value);		
+      return parent::showOutputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss);		
    }
 /**
  * Class MyObjectLine. You can also remove this and generate a CRUD class for lines objects.
