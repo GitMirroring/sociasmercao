@@ -110,15 +110,6 @@ if (empty($action) && empty($id) && empty($ref)) $action='view';
  *
  * Put here all code to do according to value of "action" parameter
  */
-if($id)
-{
-	//adherent attributes
-	$myAdherent = new adherent($db);
-	$myAdherent->fetch($id,null);
-	$myModAdherents = new ModAdherents($db);
-	$myModAdherents->fetch(null,$id);  
-}
- 
 
 $parameters=array();
 $reshook=$hookmanager->executeHooks('doActions',$parameters,$object,$action);    // Note that $action and $object may have been modified by some hooks
@@ -196,6 +187,8 @@ if (empty($reshook))
 
 	   if (! $error)
 	   {
+	      $myModAdherents = new ModAdherents($db);
+	      $myModAdherents->fetch(null,$object->ref);  
 	   	//updating quotas and credits
 	   	$object->credit_prev = $myModAdherents->credit;
 	   	if($object->amount <= 0) $object->amount = 1;
