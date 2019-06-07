@@ -76,7 +76,6 @@ $cancel     = GETPOST('cancel', 'aZ09');
 $contextpage= GETPOST('contextpage','aZ')?GETPOST('contextpage','aZ'):'modadherentscard';   // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 
-print $action;
 // Initialize technical objects
 $object=new Movements($db);
 $extrafields = new ExtraFields($db);
@@ -111,6 +110,14 @@ if (empty($action) && empty($id) && empty($ref)) $action='view';
  *
  * Put here all code to do according to value of "action" parameter
  */
+if($id)
+{
+	//adherent attributes
+	$myAdherent = new adherent($db);
+	$myAdherent->fetch($id,null);
+	$myModAdherents = new ModAdherents($db);
+	$myModAdherents->fetch(null,$id);  
+}
  
 
 $parameters=array();
@@ -175,10 +182,25 @@ if (empty($reshook))
 			   $error++;
 			   setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentitiesnoconv($val['label'])), null, 'errors');
 		   }
+		   else 
+		   {		   	
+		      if($object->key == $object->amount)
+		      {
+				   if($object->amount <=0)
+				   {
+			         $error++;
+			         setEventMessages($langs->trans("ErrorFieldValuePositive", $langs->transnoentitiesnoconv($val['label'])), null, 'errors');                  				   
+				   }			   
+		      }
+		   }
 	   }
 
 	   if (! $error)
 	   {
+	   	//updating quotas and credits
+//	   	$object->credit_prev = $myModAdherents->credit;
+//	   	if($object->amount <= 0) $object->amount = 0
+	   	
 		   $result=$object->create($user);
 		   if ($result > 0)
 		   {
@@ -262,14 +284,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	dol_fiche_head(array(), '');
 	print '<table class="border centpercent">'."\n";
-	
-	//adherent attributes
-	$myAdherent = new adherent($db);
-	$myAdherent->fetch($id,null);
-	
-	$myModAdherents = new ModAdherents($db);
-	$myModAdherents->fetch(null,$id);
-	
+		
 	print '<tr><td>ID</td><td>'.$id.'</td></tr>';
 	print '<tr><td>'.$langs->trans('member').'</td><td>'.$myAdherent->lastname.', '.$myAdherent->firstname.'</td></tr>';
 	print '<tr><td>'.$langs->trans('Credit').'</td><td><bold>'.$myModAdherents->credit.'</bold></td></tr>';

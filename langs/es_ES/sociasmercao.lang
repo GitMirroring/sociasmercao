@@ -94,3 +94,6 @@ OtherPayments = Otros pagos
 NewDeposit = Nuevo depósito
 ProductBack = Devolución productos
 BottlesBack = Devolución envases
+
+# custom errors
+ErrorFieldValuePositive = Debe de tener valor positivo
