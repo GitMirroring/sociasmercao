@@ -737,8 +737,14 @@ class Movements extends CommonObject
         * Defining Movement Type strings array
         */
         $this->array_movement_type = array(
-        0 => $langs->trans("OutMovement"),
-        1 => $langs->trans("InMovement")
+        0 => $langs->trans("Undefined"),
+        //deposit movements
+        10 => $langs->trans("NewDeposit"),
+        11 => $langs->trans("ProductBack"),
+        12 => $langs->trans("BottlesBack"),
+        //payment movements
+        20 => $langs->trans("NewBuy"),
+        21 => $langs->trans("OtherPayments"),        
         );        
 	}
 	

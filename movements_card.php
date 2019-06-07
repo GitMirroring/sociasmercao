@@ -385,16 +385,22 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    print '<table class="border" width="100%">'."\n";
    //amount
    print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
+   
+   // movement type
+   print '<tr><td>'.$langs->trans("MovementType").'</td><td>';
+	print $form->selectarray("mov_type", $object->array_movement_type, $id = ($object->mov_type>0?$object->mov_type:($action == 'newDeposit'?10:20)));
+	print "</td></tr>";
+      
    //date
    print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
 	print '<td>'.$form->selectDate(($object->date_creation ? $object->date_creation : -1), 'date_creation', '', '', 1, 'formsoc').'</td>'."\n";
 	print '</td></tr>'."\n";
-	// movement type
 
 	// description
    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
    print '<td><textarea rows="4" cols="50" name="description">'.($object->description?$object->description:'').'</textarea></td></tr>'."\n";
-   print '</table>'."\n";	 
+   print '</table>'."\n";
+   	 
    //hidden info to store
    print '<input type="hidden" name="ref" value="'.$id.'">'."\n";
 	
