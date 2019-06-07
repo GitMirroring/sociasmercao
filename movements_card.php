@@ -197,14 +197,18 @@ if (empty($reshook))
 	   if (! $error)
 	   {
 	   	//updating quotas and credits
-//	   	$object->credit_prev = $myModAdherents->credit;
-//	   	if($object->amount <= 0) $object->amount = 0
+	   	$object->credit_prev = $myModAdherents->credit;
+	   	if($object->amount <= 0) $object->amount = 1
+	   	($action == 'newPayment'?$myModAdherents->credit = $myModAdherents->credit - $object->amount:$myModAdherents->credit = $myModAdherents->credit + $object->amount)
+	   	$object->credit_final = $myModAdherents->credit;
+	   	//
 	   	
 		   $result=$object->create($user);
 		   if ($result > 0)
 		   {
 		      // Creation OK
-			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_card.php',1).($object->rowid > 0 ? '?id='.$object->rowid : '');
+		      $myModAdherent->update($user);
+			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_list.php',1);
 			   header("Location: ".$urltogo);
 			   exit;		
 		   }
