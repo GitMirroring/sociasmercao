@@ -414,7 +414,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
    // last fields in form
    print '<table class="border" width="100%">'."\n";
    //amount
-   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
+   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" step="0.01" min="0.01" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
    
    // movement type
    print '<tr><td>'.$langs->trans("MovementType").'</td><td>';
