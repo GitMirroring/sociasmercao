@@ -183,7 +183,7 @@ if (empty($reshook))
 			   setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentitiesnoconv($val['label'])), null, 'errors');
 		   }
 	   	
-		   if($object->$key == $object->amount)
+		   if($key == 'amount')
 		   {
 		      if($object->amount <=0)
 			   {
