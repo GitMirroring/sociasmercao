@@ -248,6 +248,16 @@ if (empty($reshook))
 $form=new Form($db);
 $formfile=new FormFile($db);
 
+//we repeat
+if($id)
+{
+	//adherent attributes
+	$myAdherent = new adherent($db);
+	$myAdherent->fetch($id,null);
+	$myModAdherents = new ModAdherents($db);
+	$myModAdherents->fetch(null,$id);  
+}
+
 llxHeader('','Movements','');
 
 // Example : Adding jquery code
