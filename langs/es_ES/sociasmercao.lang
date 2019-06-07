@@ -87,3 +87,10 @@ link = enlace
 buy = a comprar!
 deposit = a depositar!
 
+# fields, in new movement forms
+MovementType = Tipo de movimiento
+NewBuy = Nueva compra
+OtherPayments = Otros pagos
+NewDeposit = Nuevo depósito
+ProductBack = Devolución productos
+BottlesBack = Devolución envases
