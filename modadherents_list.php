@@ -118,13 +118,22 @@ $search_all=trim(GETPOST("search_all",'alpha'));
 print $search_all;
 $search=array();
 foreach($object->fields as $key => $val)
-{
-	if (GETPOST('search_'.$key,'alpha'))
+{	
+	if (GETPOST('search_t.'.$key,'alpha'))
 	{ 
-		print GETPOST('search_'.$key,'alpha');
-		$search[$key]=GETPOST('search_'.$key,'alpha');
+		print GETPOST('search_t.'.$key,'alpha');
+		$search[$key]=GETPOST('search_t.'.$key,'alpha');
 	}
 }
+foreach($full_member->fields as $key => $val)
+{	
+	if (GETPOST('search_d.'.$key,'alpha'))
+	{ 
+		print GETPOST('search_d.'.$key,'alpha');
+		$search[$key]=GETPOST('search_d.'.$key,'alpha');
+	}
+}
+
 
 // List of fields to search into when doing a "search in all"
 $fieldstosearchall = array();
