@@ -119,18 +119,18 @@ print $search_all;
 $search=array();
 foreach($object->fields as $key => $val)
 {	
-	if (GETPOST('search_t.'.$key,'alpha'))
+	if (GETPOST('search_'.$key,'alpha'))
 	{ 
-		print GETPOST('search_t.'.$key,'alpha');
-		$search[$key]=GETPOST('search_t.'.$key,'alpha');
+		print GETPOST('search_'.$key,'alpha');
+		$search[$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
 foreach($full_member->fields as $key => $val)
 {	
-	if (GETPOST('search_d.'.$key,'alpha'))
+	if (GETPOST('search_'.$key,'alpha'))
 	{ 
-		print GETPOST('search_d.'.$key,'alpha');
-		$search[$key]=GETPOST('search_d.'.$key,'alpha');
+		print GETPOST('search_'.$key,'alpha');
+		$search[$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
 
@@ -440,15 +440,25 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 print '<tr class="liste_titre">';
 
 if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"></td>';
-// foreach($object->fields as $key => $val)
-foreach ($arrayfields as $key => $val)
+foreach($object->fields as $key => $val)
+//foreach ($arrayfields as $key => $val)
 {
 	$cssforfield='';
 	if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-	if (! empty($arrayfields[$key]['checked'])) print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
-	// if (! empty($arrayfields['t.'.$key]['checked'])) print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
+	// if (! empty($arrayfields[$key]['checked'])) print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
+	if (! empty($arrayfields['t.'.$key]['checked'])) print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
+}
+foreach($full_member->fields as $key => $val)
+//foreach ($arrayfields as $key => $val)
+{
+	//$cssforfield='';
+	//if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
+	//if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
+	//if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+	// if (! empty($arrayfields[$key]['checked'])) print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
+	if (! empty($arrayfields['d.'.$key]['checked'])) print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
 }
 // Extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_input.tpl.php';
