@@ -118,7 +118,6 @@ $search_all=trim(GETPOST("search_all",'alpha'));
 $search=array();
 foreach($object->fields as $key => $val)
 {	
-	print 'search_t.ref = '.GETPOST('search_t.ref','alpha');
 	if (GETPOST('search_t.'.$key,'alpha'))
 	{ 
 		print $key.', '.GETPOST('search_t.'.$key,'alpha');
@@ -129,10 +128,9 @@ foreach($object->fields as $key => $val)
 $my_adherents_fields = array('d.lastname', 'd.firstname', 'd.email');
 foreach ($my_adherents_fields as $key)
 {
-	print $key.', '; 	 
 	if (GETPOST('search_'.$key,'alpha'))
 	{ 
-		print GETPOST('search_'.$key,'alpha');
+		print $key.', '.GETPOST('search_'.$key,'alpha');
 		$search[$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
