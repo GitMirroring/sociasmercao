@@ -118,6 +118,7 @@ $search_all=trim(GETPOST("search_all",'alpha'));
 $search=array();
 foreach($object->fields as $key => $val)
 {	
+	print $key.', '; 
 	if (GETPOST('search_t.'.$key,'alpha'))
 	{ 
 		print $key.', '.GETPOST('search_t.'.$key,'alpha');
