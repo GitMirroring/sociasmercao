@@ -120,7 +120,7 @@ foreach($object->fields as $key => $val)
 {	
 	if (GETPOST('search_'.$key,'alpha'))
 	{ 
-		//print GETPOST('search_'.$key,'alpha');
+		print $key.', '.GETPOST('search_'.$key,'alpha');
 		$search[$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
@@ -128,7 +128,7 @@ foreach($full_member->fields as $key => $val)
 {	
 	if (GETPOST('search_'.$key,'alpha'))
 	{ 
-		print GETPOST('search_'.$key,'alpha');
+		//print GETPOST('search_'.$key,'alpha');
 		$search[$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
