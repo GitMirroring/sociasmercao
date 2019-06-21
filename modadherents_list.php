@@ -130,7 +130,7 @@ foreach($full_member->fields as $key => $val)
 	if (GETPOST('search_d.'.$key,'alpha'))
 	{ 
 		print GETPOST('search_d.'.$key,'alpha');
-		$search['d.'$key]=GETPOST('search_d.'.$key,'alpha');
+		$search['d.'.$key]=GETPOST('search_d.'.$key,'alpha');
 	}
 }
 
