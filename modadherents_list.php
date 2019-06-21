@@ -126,6 +126,7 @@ foreach($object->fields as $key => $val)
 }
 foreach($full_member->fields as $key => $val)
 {	
+	print $key.', '; 
 	if (GETPOST('search_d.'.$key,'alpha'))
 	{ 
 		print GETPOST('search_d.'.$key,'alpha');
