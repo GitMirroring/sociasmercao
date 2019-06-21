@@ -118,7 +118,7 @@ $search_all=trim(GETPOST("search_all",'alpha'));
 $search=array();
 foreach($object->fields as $key => $val)
 {	
-	print $key.', '; 
+
 	if (GETPOST('search_t.'.$key,'alpha'))
 	{ 
 		print $key.', '.GETPOST('search_t.'.$key,'alpha');
@@ -128,7 +128,8 @@ foreach($object->fields as $key => $val)
 //Adherents has no fields vector! damn!
 $my_adherents_fields = array('d.lastname', 'd.firstname', 'd.email');
 foreach ($my_adherents_fields as $key)
-{	 
+{
+	print $key.', '; 	 
 	if (GETPOST('search_'.$key,'alpha'))
 	{ 
 		print GETPOST('search_'.$key,'alpha');
