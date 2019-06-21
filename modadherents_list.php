@@ -121,7 +121,7 @@ foreach($object->fields as $key => $val)
 	if (GETPOST('search_t.'.$key,'alpha'))
 	{ 
 		print $key.', '.GETPOST('search_t.'.$key,'alpha');
-		$search[$key]=GETPOST('search_t.'.$key,'alpha');
+		$search['t'.$key]=GETPOST('search_t.'.$key,'alpha');
 	}
 }
 foreach($full_member->fields as $key => $val)
@@ -129,7 +129,7 @@ foreach($full_member->fields as $key => $val)
 	if (GETPOST('search_d.'.$key,'alpha'))
 	{ 
 		print GETPOST('search_d.'.$key,'alpha');
-		$search[$key]=GETPOST('search_d.'.$key,'alpha');
+		$search['d.'$key]=GETPOST('search_d.'.$key,'alpha');
 	}
 }
 
@@ -444,7 +444,7 @@ foreach ($arrayfields as $key => $val)
 	$cssforfield='';
 	if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
-	if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+	if ($key == 't.status') $cssforfield.=($cssforfield?' ':'').'center';
 	if (! empty($arrayfields[$key]['checked']))
 	{
 		print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
