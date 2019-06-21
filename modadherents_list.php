@@ -115,7 +115,6 @@ if ($user->societe_id > 0)	// Protection if external user
 
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all",'alpha'));
-print $search_all;
 $search=array();
 foreach($object->fields as $key => $val)
 {	
