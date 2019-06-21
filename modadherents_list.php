@@ -494,8 +494,9 @@ print '<td class="liste_titre" align="right">';
 $searchpicto=$form->showFilterButtons();
 print $searchpicto;
 print '</td>';
-print '</tr>'."\n";
 */
+print '</tr>'."\n";
+
 
 // Fields title label
 // --------------------------------------------------------------------
