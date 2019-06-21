@@ -125,13 +125,14 @@ foreach($object->fields as $key => $val)
 		$search['t'.$key]=GETPOST('search_t.'.$key,'alpha');
 	}
 }
-foreach($full_member->fields as $key => $val)
-{	
-	print $key.', '; 
-	if (GETPOST('search_d.'.$key,'alpha'))
+//Adherents has no fields vector! damn!
+$my_adherents_fields = array('d.lastname', 'd.firstname', 'd.email');
+foreach ($my_adherents_fields as $key)
+{	 
+	if (GETPOST('search_'.$key,'alpha'))
 	{ 
-		print GETPOST('search_d.'.$key,'alpha');
-		$search['d.'.$key]=GETPOST('search_d.'.$key,'alpha');
+		print GETPOST('search_'.$key,'alpha');
+		$search[$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
 
