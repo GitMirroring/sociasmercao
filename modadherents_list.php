@@ -118,20 +118,20 @@ $search_all=trim(GETPOST("search_all",'alpha'));
 $search=array();
 foreach($object->fields as $key => $val)
 {	
-	if (GETPOST('search_t.'.$key,'alpha'))
+	if (GETPOST('search_'.$key,'alpha'))
 	{ 
-		print $key.', '.GETPOST('search_t.'.$key,'alpha');
-		$search['t'.$key]=GETPOST('search_t.'.$key,'alpha');
+		print $key.', '.GETPOST('search_'.$key,'alpha');
+		$search['t'.$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
 //Adherents has no fields vector! damn!
-$my_adherents_fields = array('d.lastname', 'd.firstname', 'd.email');
+$my_adherents_fields = array('lastname', 'firstname', 'email');
 foreach ($my_adherents_fields as $key)
 {
 	if (GETPOST('search_'.$key,'alpha'))
 	{ 
 		print $key.', '.GETPOST('search_'.$key,'alpha');
-		$search[$key]=GETPOST('search_'.$key,'alpha');
+		$search['d'.$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
 
@@ -441,15 +441,19 @@ print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"")
 print '<tr class="liste_titre">';
 
 if($action == 'newPayment' || $action == 'newDeposit') print '<td class="liste_titre"></td>';
+
+
 foreach ($arrayfields as $key => $val)
 {
+	$pure_key = preg_split ("/\./", $key)[1];
+   $prefix = preg_split ("/\./", $key)[0];
 	$cssforfield='';
 	if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	if ($key == 't.status') $cssforfield.=($cssforfield?' ':'').'center';
 	if (! empty($arrayfields[$key]['checked']))
 	{
-		print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
+		print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$pure_key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
 	}
 	
 	/* if (! empty($arrayfields['t.'.$key]['checked']))
