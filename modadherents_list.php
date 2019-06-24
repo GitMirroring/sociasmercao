@@ -119,8 +119,7 @@ $search=array();
 foreach($object->fields as $key => $val)
 {	
 	if (GETPOST('search_'.$key,'alpha'))
-	{ 
-		print $key.', '.GETPOST('search_'.$key,'alpha');
+	{ 		
 		$search['t.'.$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
@@ -129,12 +128,10 @@ $my_adherents_fields = array('lastname', 'firstname', 'email');
 foreach ($my_adherents_fields as $key)
 {
 	if (GETPOST('search_'.$key,'alpha'))
-	{ 
-		print $key.', '.GETPOST('search_'.$key,'alpha');
+	{ 		
 		$search['d.'.$key]=GETPOST('search_'.$key,'alpha');
 	}
 }
-
 
 // List of fields to search into when doing a "search in all"
 $fieldstosearchall = array();

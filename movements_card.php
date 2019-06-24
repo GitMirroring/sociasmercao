@@ -271,8 +271,6 @@ jQuery(document).ready(function() {
 	});
 });
 </script>';
-print $action;
-print $id;
 //VIEW
 // Part to create, new_payment
 if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
