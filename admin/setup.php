@@ -54,8 +54,7 @@ $action = GETPOST('action', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
 
 $arrayofparameters=array(
-	'MYMODULE_MYPARAM1'=>array('css'=>'minwidth200','enabled'=>1),
-	'MYMODULE_MYPARAM2'=>array('css'=>'minwidth500','enabled'=>1)
+	'cronJobQuota'=>array('css'=>'minwidth200','enabled'=>1),
 );
 
 
@@ -72,7 +71,7 @@ if ((float) DOL_VERSION >= 6)
  * View
  */
 
-$page_name = "MyModuleSetup";
+$page_name = "SociasMercaoSetupPage";
 llxHeader('', $langs->trans($page_name));
 
 // Subheader
@@ -82,10 +81,10 @@ print load_fiche_titre($langs->trans($page_name), $linkback, 'object_mymodule@my
 
 // Configuration header
 $head = mymoduleAdminPrepareHead();
-dol_fiche_head($head, 'settings', '', -1, "mymodule@mymodule");
+dol_fiche_head($head, 'settings', '', -1, "sociasmercao@sociasmercao");
 
 // Setup page goes here
-echo $langs->trans("MyModuleSetupPage").'<br><br>';
+echo $langs->trans("SociasMercaoSetupPage").'<br><br>';
 
 
 if ($action == 'edit')
