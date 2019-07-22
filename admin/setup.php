@@ -40,7 +40,7 @@ global $langs, $user;
 
 // Libraries
 require_once DOL_DOCUMENT_ROOT . "/core/lib/admin.lib.php";
-require_once '../lib/mymodule.lib.php';
+require_once '../lib/sociasmercao_modadherents.lib.php';
 //require_once "../class/myclass.class.php";
 
 // Translations
@@ -71,7 +71,7 @@ if ((float) DOL_VERSION >= 6)
  * View
  */
 
-$page_name = "SociasMercaoSetupPage";
+$page_name = "MyModuleSetup";
 llxHeader('', $langs->trans($page_name));
 
 // Subheader
@@ -84,7 +84,7 @@ $head = mymoduleAdminPrepareHead();
 dol_fiche_head($head, 'settings', '', -1, "sociasmercao@sociasmercao");
 
 // Setup page goes here
-echo $langs->trans("SociasMercaoSetupPage").'<br><br>';
+echo $langs->trans("MyModuleSetupPage").'<br><br>';
 
 
 if ($action == 'edit')
