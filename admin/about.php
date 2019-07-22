@@ -78,7 +78,7 @@ $head = sociasmercaoAdminPrepareHead();
 dol_fiche_head($head, 'about', '', 0, 'sociasmercao@sociasmercao');
 
 dol_include_once('/sociasmercao/core/modules/modSociasMercao.class.php');
-$tmpmodule = new modSociasMercao$db);
+$tmpmodule = new modSociasMercao($db);
 print $tmpmodule->getDescLong();
 
 // Page end
