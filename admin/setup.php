@@ -40,7 +40,7 @@ global $langs, $user;
 
 // Libraries
 require_once DOL_DOCUMENT_ROOT . "/core/lib/admin.lib.php";
-require_once '../lib/sociasmercao_modadherents.lib.php';
+require_once '../lib/sociasmercao.lib.php';
 //require_once "../class/myclass.class.php";
 
 // Translations
@@ -80,7 +80,7 @@ $linkback = '<a href="'.($backtopage?$backtopage:DOL_URL_ROOT.'/admin/modules.ph
 print load_fiche_titre($langs->trans($page_name), $linkback, 'object_mymodule@mymodule');
 
 // Configuration header
-$head = mymoduleAdminPrepareHead();
+$head = sociasmercaoAdminPrepareHead();
 dol_fiche_head($head, 'settings', '', -1, "sociasmercao@sociasmercao");
 
 // Setup page goes here
