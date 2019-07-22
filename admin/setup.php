@@ -1,6 +1,6 @@
 <?php
 /* Copyright (C) 2004-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) ---Put here your own copyright and developer email---
+ * Copyright (C) 2019 Pixelada S. Coop. And. <info (at) pixelada (dot) org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,9 +17,9 @@
  */
 
 /**
- * \file    htdocs/modulebuilder/template/admin/setup.php
- * \ingroup mymodule
- * \brief   MyModule setup page.
+ * \file    htdocs/sociasmercao/admin/setup.php
+ * \ingroup sociasmercao
+ * \brief   Socias Mercao setup page.
  */
 
 // Load Dolibarr environment

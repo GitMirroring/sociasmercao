@@ -1,6 +1,6 @@
 <?php
 /* Copyright (C) 2004-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) ---Put here your own copyright and developer email---
+ * Copyright (C) 2019 Pixelada S. Coop. And. <info (at) pixelada (dot) org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,9 +17,9 @@
  */
 
 /**
- * \file    htdocs/modulebuilder/template/admin/about.php
- * \ingroup mymodule
- * \brief   About page of module MyModule.
+ * \file    htdocs/sociasmercao/admin/about.php
+ * \ingroup sociasmercao
+ * \brief   About page of module SociasMercao.
  */
 
 // Load Dolibarr environment
@@ -39,10 +39,10 @@ if (! $res) die("Include of main fails");
 // Libraries
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php';
-require_once '../lib/mymodule.lib.php';
+require_once '../lib/sociasmercao.lib.php';
 
 // Translations
-$langs->loadLangs(array("errors","admin","mymodule@mymodule"));
+$langs->loadLangs(array("errors","admin","sociasmercao@sociasmercao"));
 
 // Access control
 if (! $user->admin) accessforbidden();
@@ -74,11 +74,11 @@ $linkback = '<a href="'.($backtopage?$backtopage:DOL_URL_ROOT.'/admin/modules.ph
 print load_fiche_titre($langs->trans($page_name), $linkback, 'object_mymodule@mymodule');
 
 // Configuration header
-$head = mymoduleAdminPrepareHead();
-dol_fiche_head($head, 'about', '', 0, 'mymodule@mymodule');
+$head = sociasmercaoAdminPrepareHead();
+dol_fiche_head($head, 'about', '', 0, 'sociasmercao@sociasmercao');
 
-dol_include_once('/mymodule/core/modules/modMyModule.class.php');
-$tmpmodule = new modMyModule($db);
+dol_include_once('/sociasmercao/core/modules/modSociasMercao.class.php');
+$tmpmodule = new modSociasMercao$db);
 print $tmpmodule->getDescLong();
 
 // Page end
