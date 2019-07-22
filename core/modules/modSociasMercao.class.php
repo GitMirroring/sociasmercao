@@ -195,8 +195,8 @@ class modSociasMercao extends DolibarrModules
 		// Cronjobs (List of cron jobs entries to add when module is enabled)
 		// unit_frequency must be 60 for minute, 3600 for hour, 86400 for day, 604800 for week
 		$this->cronjobs = array();
-		// 0=>array('label'=>'MyJob label', 'jobtype'=>'method', 'class'=>'/sociasmercao/class/myobject.class.php', 'objectname'=>'MyObject', 'method'=>'doScheduledJob', 'parameters'=>'', 'comment'=>'Comment', 'frequency'=>2, 'unitfrequency'=>3600, 'status'=>0, 'test'=>'$conf->sociasmercao->enabled', 'priority'=>50)
-		// );
+		 0=>array('label'=>'Actualización estado cuotas', 'jobtype'=>'method', 'class'=>'/sociasmercao/class/modadherents.class.php', 'objectname'=>'ModAdherents', 'method'=>'doScheduledJob', 'parameters'=>'', 'comment'=>'Ningún comentario', 'frequency'=>24, 'unitfrequency'=>3600, 'status'=>0, 'test'=>'$conf->sociasmercao->enabled', 'priority'=>50)
+		 );
 		// Example: $this->cronjobs=array(0=>array('label'=>'My label', 'jobtype'=>'method', 'class'=>'/dir/class/file.class.php', 'objectname'=>'MyClass', 'method'=>'myMethod', 'parameters'=>'param1, param2', 'comment'=>'Comment', 'frequency'=>2, 'unitfrequency'=>3600, 'status'=>0, 'test'=>'$conf->mymodule->enabled', 'priority'=>50),
 		//                                1=>array('label'=>'My label', 'jobtype'=>'command', 'command'=>'', 'parameters'=>'param1, param2', 'comment'=>'Comment', 'frequency'=>1, 'unitfrequency'=>3600*24, 'status'=>0, 'test'=>'$conf->mymodule->enabled', 'priority'=>50)
 		// );

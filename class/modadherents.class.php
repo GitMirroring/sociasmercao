@@ -616,6 +616,7 @@ class ModAdherents extends CommonObject
 	//public function doScheduledJob($param1, $param2, ...)
 	public function doScheduledJob()
 	{
+		//executed every day
 		global $conf, $langs;
 
 		//$conf->global->SYSLOG_FILE = 'DOL_DATA_ROOT/dolibarr_mydedicatedlofile.log';
