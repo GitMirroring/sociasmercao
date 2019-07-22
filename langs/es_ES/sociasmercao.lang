@@ -25,14 +25,11 @@ ModuleMyModuleDesc = SociasMercao es un módulo para la gestión de cuotas de so
 #
 # Admin page
 #
-MyModuleSetup = MyModule setup
+MyModuleSetup = Configuración de Socias Mercao
 Settings = Settings
-MyModuleSetupPage = MyModule setup page
-MYMODULE_MYPARAM1 = My param 1
-MYMODULE_MYPARAM1Tooltip = My param 1 tooltip
-MYMODULE_MYPARAM2=My param 2
-MYMODULE_MYPARAM2Tooltip=My param 2 tooltip
-
+MyModuleSetupPage = Página de configuración de Socias Mercao
+cronJobQuota = Actualizar cuotas domiciliadas automáticamente
+cronJobQuotaTooltip = Si es distinto de 0, cada mes se dará por domiciliada la cuota de una socia con esa opción de pago. Si es 0, este procedimiento no es automático.
 
 #
 # About page
