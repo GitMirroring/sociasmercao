@@ -691,7 +691,7 @@ class ModAdherents extends CommonObject
         $this->array_quota_freq = array(
         0 => $langs->trans("monthly"),
         1 => $langs->trans("3monthly"),
-        2 => $langs->trans("6monthly")
+        2 => $langs->trans("6monthly"),
         3 => $langs->trans("yearly")
         );
          
