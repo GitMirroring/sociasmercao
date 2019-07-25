@@ -50,6 +50,7 @@ MyWidget = My widget
 MyWidgetDescription = My widget description
 
 #status labels
+Disabled = inhabilitado
 NoDelay = al día
 Delay = retraso
 LongDelay = retraso largo
@@ -74,6 +75,7 @@ PaymentByBank = por banco
 monthly = mensual
 3monthly = trimestral
 6monthly = semestral
+yearly = anual
 UserCreationExplanation = Para los datos de pago de cuota, cree primero la socia y luego editela
 Credit = saldo actual
 
