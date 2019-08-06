@@ -55,6 +55,7 @@ $backtopage = GETPOST('backtopage', 'alpha');
 
 $arrayofparameters=array(
 	'cronJobQuota'=>array('css'=>'minwidth200','enabled'=>1),
+	'cronJobQuotaLastDate'=>array('css'=>'minwidth200','enabled'=>1, 'type'=>'date'),
 );
 
 
@@ -100,7 +101,7 @@ if ($action == 'edit')
 	{
 		print '<tr class="oddeven"><td>';
 		print $form->textwithpicto($langs->trans($key),$langs->trans($key.'Tooltip'));
-		print '</td><td><input name="'.$key.'"  class="flat '.(empty($val['css'])?'minwidth200':$val['css']).'" value="' . $conf->global->$key . '"></td></tr>';
+		print '</td><td><input name="'.$key.'"  class="flat '.(empty($val['css'])?'minwidth200':$val['css']).'" value="' . $conf->global->$key . ''.($val['type']=='date'?.'type="date"'.:.''.'"></td></tr>';
 	}
 	print '</table>';
 
