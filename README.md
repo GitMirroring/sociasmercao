@@ -1,12 +1,12 @@
 # Socias Mercao module FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
 
 ## Features
-This module expand membership module, what we want:
+This module expand adherents module, what we want:
 * members paying quotas (manually, monthly, etc.)
 * members having with their quota a credit. (credit can be negative)
 * members are able to spend their credit for paying products.
 
-We must integrate it with the membership module and the TPV module.
+We must integrate it with the adherents module.
 
 
 ### Translations
