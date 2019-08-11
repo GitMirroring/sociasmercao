@@ -53,11 +53,8 @@ if (! $user->admin) accessforbidden();
 $action = GETPOST('action', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
 
-$arrayofparameters=array(
-	'cronJobQuota'=>array('css'=>'minwidth200','enabled'=>1),
-	'cronJobQuotaLastDate'=>array('css'=>'minwidth200','enabled'=>1, 'type'=>'date'),
-);
-
+//module_params from sociasmercao lib
+$arrayofparameters = module_params();
 
 /*
  * Actions

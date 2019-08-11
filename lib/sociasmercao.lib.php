@@ -56,3 +56,13 @@ function sociasmercaoAdminPrepareHead()
 
 	return $head;
 }
+
+function module_params()
+{
+	$arrayofparameters=array(
+		'cronJobQuota'=>array('css'=>'minwidth200','enabled'=>1),
+		'cronJobQuotaLastDate'=>array('css'=>'minwidth200','enabled'=>1, 'type'=>'date'),
+	);
+
+	return $arrayofparameters;
+}
