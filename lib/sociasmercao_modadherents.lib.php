@@ -16,7 +16,7 @@
  */
 
 /**
- * \file    htdocs/sociasmercao/lib/socaismercao_modadherents.lib.php
+ * \file    htdocs/sociasmercao/lib/sociasmercao_modadherents.lib.php
  * \ingroup sociasmercao
  * \brief   Library files with common functions for ModAdherents
  */

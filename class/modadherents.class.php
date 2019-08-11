@@ -621,9 +621,15 @@ class ModAdherents extends CommonObject
 	{
 		//executed every day
 		global $conf, $langs;
+		$error = 0;
 
-		//$conf->global->SYSLOG_FILE = 'DOL_DATA_ROOT/dolibarr_mydedicatedlofile.log';
-
+		if($conf->$cronJobQuota && $conf->$cronJobQuotaLastDate) //if configured
+		{
+			if(date('M') > date('M',strtotime($conf->$cronJobQuotaLastDate))) //if today is new month respect last
+			{
+				dol_syslog(__METHOD__, LOG_DEBUG);
+			}
+			/*
 		$error = 0;
 		$this->output = '';
 		$this->error='';
@@ -637,8 +643,10 @@ class ModAdherents extends CommonObject
 		// ...
 
 		$this->db->commit();
-
+		*/
+		}
 		return $error;
+		
 	}
 		/**
 	 * Check an object id/ref exists
