@@ -21,7 +21,7 @@
 ModuleMyModuleName = SociasMercao
 # Module description 'ModuleMyModuleDesc'
 ModuleMyModuleDesc = SociasMercao es un módulo para la gestión de cuotas de socias y su uso en el pago de productos. 
-
+SociasMercaoArea = ¡Bienvenida a Socias Mercao!
 #
 # Admin page
 #
