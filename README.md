@@ -1,17 +1,21 @@
 # Socias Mercao module FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
 
 ## Features
-This module expand adherents module, what we want:
-* members paying quotas (manually, monthly, etc.)
-* members having with their quota a credit. (credit can be negative)
-* members are able to spend their credit for paying products.
 
-We must integrate it with the adherents module.
+This module expand adherents module, what we want:
+
+* members paying quotas (manually, monthly, etc.)
+* member's credit usable for association shop payments. (credit can be negative)
+* automated tasks for managing quotas:
+    - quota status
+    - automatic quota refresh
+    - etc.
 
 
 ### Translations
 
-Translations can be define manually by editing files into directories *langs*. 
+Translations can be define manually by editing files into directories *langs*.
+Module is developed with the spanish translation in mind, but we are opened to incorporate french and english options if needed.
 
 <!--
 This module contains also a sample configuration for Transifex, under the hidden directory [.tx](.tx), so it is possible to manage translation using this service. 
@@ -78,6 +82,12 @@ From your browser:
 
 
 -->
+Copyright
+-----------------
+
+Copyright (C) 2019, the developers:
+
++  Pixelada S. Coop. And. <info(at)pixelada(dot)org>
 
 
 Licenses
