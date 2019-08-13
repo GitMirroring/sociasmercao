@@ -623,9 +623,9 @@ class ModAdherents extends CommonObject
 		global $conf, $langs;
 		$error = 0;
 		dol_syslog(__METHOD__, LOG_DEBUG);
-		if($conf->$cronJobQuota && $conf->$cronJobQuotaLastDate) //if configured
+		if($conf->global->cronJobQuota && $conf->global->cronJobQuotaLastDate) //if configured
 		{
-			if(date('M') > date('M',strtotime($conf->$cronJobQuotaLastDate))) //if today is new month respect last
+			if(date('M') > date('M',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month respect last
 			{
 				dol_syslog(__METHOD__, LOG_DEBUG);
 			}
