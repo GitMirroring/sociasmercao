@@ -625,8 +625,8 @@ class ModAdherents extends CommonObject
 		dol_syslog(__METHOD__, LOG_DEBUG);
 		if($conf->global->cronJobQuota && $conf->global->cronJobQuotaLastDate) //if configured
 		{
-			$error = date('M');
-			if(date('M') > date('M',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month respect last
+			$error = 1;
+			if(date('m') > date('m',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month respect last
 			{
 				dol_syslog(__METHOD__, LOG_DEBUG);
 				$error = 2;
