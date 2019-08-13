@@ -628,6 +628,7 @@ class ModAdherents extends CommonObject
 			if(date('M') > date('M',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month respect last
 			{
 				dol_syslog(__METHOD__, LOG_DEBUG);
+				$error = 1;
 			}
 			/*
 		$error = 0;
