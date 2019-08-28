@@ -781,9 +781,8 @@ class ModAdherents extends CommonObject
 	{
         $error = 1;
         $movements = new Movements($db);
-
+        $result = $movements->fetch(NULL,this->rowid);
         
-
         return $error;		
     }  
 /**
