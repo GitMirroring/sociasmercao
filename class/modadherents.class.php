@@ -622,15 +622,48 @@ class ModAdherents extends CommonObject
 		//executed every day
 		global $conf, $langs;
 		$error = 0;
-		dol_syslog(__METHOD__, LOG_DEBUG);
 		if($conf->global->cronJobQuota && $conf->global->cronJobQuotaLastDate) //if configured
 		{
 			$error = 1;
 			if(date('m') > date('m',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month respect last
 			{
-				dol_syslog(__METHOD__, LOG_DEBUG);
-				$error = 2;
-			}
+               	dol_syslog(__METHOD__, LOG_DEBUG);
+                // selecting all not disabled adherents ordered by quota type, from monthly to ahead
+                $sql = 'SELECT rowid, quota_type, status ';
+		        $sql.= ' FROM '.MAIN_DB_PREFIX.$this->table_element.' as t';
+		        $sql.= ' WHERE status >= 0 ORDER BY quota_type';
+                
+           		$result=$this->db->query($sql);
+                if ($result)
+                {
+                    $num = $this->db->num_rows($result);
+
+                    while ($obj = $this->db->fetch_object($result))
+                    {
+                        $record = new self($this->db);
+
+                        $record->id = $obj->rowid;
+                        $record->status = $obj->status;
+                        $record->quota_type = $obj->quota_type;
+                                                
+                        $records[$record->id] = $record;
+                    }
+                    $this->db->free($resql);
+                }
+                ////////////////////////////////////////////////////////////////////////////////////////
+                $sql = 'INSERT INTO '.MAIN_DB_PREFIX.$this->table_element.' as t ';
+                $sql.= ' (rowid,status) ';
+                //VALUES (1,1,1),(2,2,3),(3,9,3),(4,10,12)
+                //ON DUPLICATE KEY UPDATE Col1=VALUES(Col1),Col2=VALUES(Col2);INSERT INTO table (id,Col1,Col2) VALUES (1,1,1),(2,2,3),(3,9,3),(4,10,12)
+                //ON DUPLICATE KEY UPDATE Col1=VALUES(Col1),Col2=VALUES(Col2);
+                if($records)
+                {
+                    foreach ($records as $record)
+                    {
+                        $error = 2;
+                    }
+                }                
+            }
 			/*
 		$error = 0;
 		$this->output = '';
