@@ -293,6 +293,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	print '<tr><td>ID</td><td>'.$id.'</td></tr>';
 	print '<tr><td>'.$langs->trans('member').'</td><td>'.$myAdherent->lastname.', '.$myAdherent->firstname.'</td></tr>';
 	print '<tr><td>'.$langs->trans('Credit').'</td><td><bold>'.$myModAdherents->credit.'</bold></td></tr>';
+    print '<tr><td>'.$langs->trans('Status').'</td><td>'.print $myModAdherents->showOutputField($myModAdherents->fields['status'], 'status', $myModAdherents->credit).'</td></tr>';
 	print '</table>'."\n";
 	//last 5 movements
 	//$myMovement = new Movements($db);
