@@ -23,6 +23,7 @@
  */
 // Put here all includes required by your class file
 require_once DOL_DOCUMENT_ROOT . '/core/class/commonobject.class.php';
+require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/movements.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/societe/class/societe.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/product/class/product.class.php';
 
@@ -769,6 +770,22 @@ class ModAdherents extends CommonObject
 		}	
       return parent::showOutputField($val, $key, $value);		
    }
+    
+    /**
+	 * Refresh $this->status variable, checking all movements of adherent for quota payments
+     * Returns error value, 0 if ok, <> 0 if error.
+	 *
+	 * @return int 
+	 */
+	public function refreshStatus()
+	{
+        $error = 1;
+        $movements = new Movements($db);
+
+        
+
+        return $error;		
+    }  
 /**
  * Class MyObjectLine. You can also remove this and generate a CRUD class for lines objects.
  */

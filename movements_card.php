@@ -187,21 +187,25 @@ if (empty($reshook))
 
 	   if (! $error)
 	   {
-	      $myModAdherents = new ModAdherents($db);
-	      $myModAdherents->fetch(null,$object->ref);  
-	   	//updating quotas and credits
-	   	$object->credit_prev = $myModAdherents->credit;
-	   	if($object->amount <= 0) $object->amount = 1;
-	   	($action == 'addPayment'?$myModAdherents->credit = $myModAdherents->credit - $object->amount:$myModAdherents->credit = $myModAdherents->credit + $object->amount);        
-	   	$object->credit_final = $myModAdherents->credit;
-        $object->quota_type = $myModAdherents->quota_type;
-	   	//
-	   	
+           $myModAdherents = new ModAdherents($db);
+           $myModAdherents->fetch(null,$object->ref);  
+           //updating quotas and credits
+           $object->credit_prev = $myModAdherents->credit;
+           if($object->amount <= 0) $object->amount = 1;
+           ($action == 'addPayment'?$myModAdherents->credit = $myModAdherents->credit - $object->amount:$myModAdherents->credit = $myModAdherents->credit + $object->amount);        
+           $object->credit_final = $myModAdherents->credit;
+           $object->quota_type = $myModAdherents->quota_type;
+          	   	
 		   $result = $object->create($user);
 		   if ($result > 0)
 		   {
-		      // Creation OK
-		      $myModAdherents->update($user);
+               // Creation OK
+               //update status?
+               if($action == 'addDeposit' && $object->mov_type == 10) //if new quota deposit
+               {
+                   $myModAdherents->refreshStatus();                  
+               }
+               $myModAdherents->update($user);
 			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_list.php',1);
 			   header("Location: ".$urltogo);
 			   exit;		
