@@ -135,6 +135,7 @@ if (empty($reshook))
 	// Action to add record
    if(($action == 'addDeposit' || $action == 'addPayment') && ! empty($permissiontoadd))
    {
+       $error = 0;
 	   foreach ($object->fields as $key => $val)
 	   {
 		   if (in_array($key, array('rowid', 'entity', 'tms', 'fk_user_creat', 'fk_user_modif', 'import_key'))) continue;	// Ignore special fields
@@ -162,7 +163,7 @@ if (empty($reshook))
 		   }
 		   if (preg_match('/^integer:/i', $object->fields[$key]['type']) && $value == '-1') $value='';		// This is an implicit foreign key field
 		   if (! empty($object->fields[$key]['foreignkey']) && $value == '-1') $value='';					// This is an explicit foreign key field
-         print "value with key: ".$key." , value:".$value."<br/>";
+           //print "value with key: ".$key." , value:".$value."<br/>";
 		   $object->$key=$value;
 		   if ($val['notnull'] > 0 && $object->$key == '' && ! is_null($val['default']) && $val['default'] == '(PROV)')
 		   {
