@@ -32,5 +32,6 @@ CREATE TABLE llx_sociasmercao_movements(
 	-- ADDED
 	credit_prev double(10,2) DEFAULT 0 NOT NULL,
 	credit_final double(10,2) DEFAULT 0 NOT NULL,
-	mov_type integer DEFAULT 0 NOT NULL	
+	mov_type integer DEFAULT 0 NOT NULL,
+	quota_type INTEGER DEFAULT 0
 ) ENGINE=innodb;

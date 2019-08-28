@@ -93,9 +93,10 @@ class Movements extends CommonObject
 		'fk_user_modif' => array('type'=>'integer', 'label'=>'UserModif', 'enabled'=>1, 'visible'=>-2, 'position'=>511, 'notnull'=>-1,),
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>1, 'visible'=>-2, 'position'=>1000, 'notnull'=>-1,),
 		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>-1, 'position'=>1000, 'notnull'=>0, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Borrador', '1'=>'Activo', '-1'=>'Cancelado')),
-	   'credit_prev'        =>array('type'=>'double(10,2)',      'label'=>'CreditPrev', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>530),
-	   'credit_final'        =>array('type'=>'double(10,2)',      'label'=>'CreditFinal', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>540),
-	   'mov_type'        =>array('type'=>'integer', 'label'=>'MovementType', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1, 'index'=>1, 'position'=>520)
+	    'credit_prev'        =>array('type'=>'double(10,2)',      'label'=>'CreditPrev', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>530),
+	    'credit_final'        =>array('type'=>'double(10,2)',      'label'=>'CreditFinal', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>540),
+	    'mov_type'        =>array('type'=>'integer', 'label'=>'MovementType', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1, 'index'=>1, 'position'=>520),
+       	'quota_type'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>0,  'default'=>0, 'notnull'=>0,  'index'=>1, 'position'=>550),
 	);
 
 	public $rowid;
@@ -116,6 +117,7 @@ class Movements extends CommonObject
 	public $credit_prev;
 	public $credit_final;
 	public $mov_type;
+    public $quota_type;
 	// END MODULEBUILDER PROPERTIES
 	//quota type arrays!
 	public $array_DepositMovement_type;
