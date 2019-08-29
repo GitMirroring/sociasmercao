@@ -779,8 +779,9 @@ class ModAdherents extends CommonObject
 	 */
 	public function refreshStatus()
 	{
+        global $db,$conf;
         $error = 1;
-        $movements = new Movements($db);
+        $movements = new Movements(db);
         $result = $movements->fetch(NULL,$this->rowid);
         
         return $error;		
