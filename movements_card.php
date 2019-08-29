@@ -204,10 +204,10 @@ if (empty($reshook))
                //update status?
                if($action == 'addDeposit' && $object->mov_type == 10) //if new quota deposit
                {
-                   $myModAdherents->refreshStatus();                  
+                   //$myModAdherents->refreshStatus();                  
                }
                $myModAdherents->update($user);
-			   $urltogo=$backtopage = dol_buildpath('/sociasmercao/movements_list.php',1);
+			   $urltogo = $backtopage = dol_buildpath('/sociasmercao/movements_list.php',1);
 			   header("Location: ".$urltogo);
 			   exit;		
 		   }
