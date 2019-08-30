@@ -48,7 +48,6 @@ class QuotaManagement
 	{
 		global $conf, $langs, $user, $db;
 
-        $myQuotas = new quotas($db);
 	}
 
 
