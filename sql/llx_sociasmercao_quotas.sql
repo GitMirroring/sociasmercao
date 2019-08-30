@@ -32,5 +32,5 @@ CREATE TABLE llx_sociasmercao_quotas(
 	-- ADDED
 	quota_to_pay double(10,2) DEFAULT 0 NOT NULL,
 	quota_type INTEGER DEFAULT 0,
-	date_payment datetime NOT NULL,
+	date_payment datetime NOT NULL
 ) ENGINE=innodb;
