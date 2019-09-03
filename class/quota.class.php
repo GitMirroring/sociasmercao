@@ -35,12 +35,12 @@ class Quota extends CommonObject
 	/**
 	 * @var string ID to identify managed object
 	 */
-	public $element = 'myobject';
+	public $element = 'quota';
 
 	/**
 	 * @var string Name of table without prefix where object is stored
 	 */
-	public $table_element = 'mymodule_myobject';
+	public $table_element = 'sociasmercao_quotas';
 
 	/**
 	 * @var int  Does myobject support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
@@ -55,7 +55,7 @@ class Quota extends CommonObject
 	/**
 	 * @var string String with name of icon for myobject. Must be the part after the 'object_' into object_myobject.png
 	 */
-	public $picto = 'myobject@mymodule';
+	public $picto = 'quota@scoiasmercao';
 
 
 	/**
