@@ -65,14 +65,13 @@ class QuotaManagement
 
             if(!$result) //no found //adherent already has no quota, creating first
             {
-
                 if(!$myModAdherent->date_last_quota)
                 {
                     $this->date_last_quota = date("Y-m-d H:i:s");
                     $myModAdherent->date_last_quota = $this->date_last_quota;
                 }
                 $myQuota->date_payment = $myModAdherent->date_last_quota;
-                
+               
                 if($quota_freq)
                     $myQuota->quota_freq = $quota_freq;
                 else
@@ -82,6 +81,8 @@ class QuotaManagement
                     $myQuota->quota = $quota;
                 else
                     $myQuota->quota = $myModAdherent->quota;
+                //partial-payment if we are in inter-periods
+                $myQuota->quota = calculatePartialCuota($myQuota->quota, $quota_freq, $myQuota->date_payment);                          
                 //misc
                 $myQuota->ref = $myModAdherent->ref;
                 
@@ -96,6 +97,61 @@ class QuotaManagement
         
 		return $error;
 	}
+
+    /**
+	 * Function for calculating partial quota in itner-periods
+	 * @param quota, absolute quota value
+     * @param quota_freq, frequency of quota payments
+     * @param from_date, month as starting point of quota payment calculation
+	 *
+	 * @return	new_quota			
+	 */
+	public function calculatePartialCuota($quota, $quota_freq, $from_date)
+	{
+        $new_cuota = $cuota;
+        $month = date('m', $from_date);
+        //every three months payment
+        if($quota_freq == 2 &&  ($month == '2' || $month == '02' || $month == '5' || $month == '05' || $month == '8' || $month == '08' || $month == '11'))
+            $new_quota = $quota*2/3;
+        if($quota_freq == 2 &&  ($month == '3' || $month == '03' || $month == '6' || $month == '06' || $month == '9' || $month == '09' || $month == '12'))
+            $new_quota = $quota/3;
+        //every six months payment
+        if($quota_freq == 3 &&  ($month == '2' || $month == '02' || $month == '8' || $month == '08')) 
+            $new_quota = $quota*5/6;
+        if($quota_freq == 3 &&  ($month == '3' || $month == '03' || $month == '9' || $month == '09')) 
+            $new_quota = $quota*4/6;
+        if($quota_freq == 3 &&  ($month == '4' || $month == '04' || $month == '10')) 
+            $new_quota = $quota*3/6;
+        if($quota_freq == 3 &&  ($month == '5' || $month == '05' || $month == '11')) 
+            $new_quota = $quota*2/6;
+        if($quota_freq == 3 &&  ($month == '6' || $month == '06' || $month == '12')) 
+            $new_quota = $quota/6;
+        //every year payment
+        if($quota_freq == 4 &&  ($month == '2' || $month == '02'))
+            $new_quota = $quota*11/12;
+        if($quota_freq == 4 &&  ($month == '3' || $month == '03'))
+            $new_quota = $quota*10/12;
+        if($quota_freq == 4 &&  ($month == '4' || $month == '04'))
+            $new_quota = $quota*9/12;
+        if($quota_freq == 4 &&  ($month == '5' || $month == '05'))
+            $new_quota = $quota*8/12;
+        if($quota_freq == 4 &&  ($month == '6' || $month == '06'))
+            $new_quota = $quota*7/12;
+        if($quota_freq == 4 &&  ($month == '7' || $month == '07'))
+            $new_quota = $quota*6/12;
+        if($quota_freq == 4 &&  ($month == '8' || $month == '08'))
+            $new_quota = $quota*5/12;
+        if($quota_freq == 4 &&  ($month == '9' || $month == '09'))
+            $new_quota = $quota*4/12;
+        if($quota_freq == 4 &&  ($month == '10'))
+            $new_quota = $quota*3/12;
+        if($quota_freq == 4 &&  ($month == '11'))
+            $new_quota = $quota*2/12;
+        if($quota_freq == 4 &&  ($month == '12'))
+            $new_quota = $quota/12; 
+
+        return $new_cuota;
+    }
     
 	/**
 	 * Action executed by scheduler
