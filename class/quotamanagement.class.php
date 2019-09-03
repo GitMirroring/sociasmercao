@@ -44,8 +44,65 @@ class QuotaManagement
 		global $conf, $langs, $user, $db;
 
 	}
+    
+	/**
+	 * Function for upgrading quota type of adherent
+	 * @param int id of adherent
+     * @param int new type of quota to set, can be NULL
+     * @param float new quota amount to set, can be NULL
+	 *
+	 * @return	int			0 if OK, <>0 if KO (this function is used also by cron so only 0 is OK)
+	 */
+	public function upgradingQuota($id, $quota_type, $quota_amount)
+	{
+		global $conf, $langs, $user, $db;
+
+        if($id && ($quota_type || $quota_amount))
+        {
+            $myQuotas = new quota($db);
+
+            $result = $myQuotas->fetchLast(NULL, $id);
+
+            if(!$result) //no found //adherent already has no quota, creating first
+            {
+                //loading adherent in memory
+                $myAdherent = new modAdherent($db);
+                $myAdherent->fetch($id,NULL);
+                $do_we_have_to_update_adherent = 0;
+
+                if(!$myAdherent->date_last_quota)
+                {
+                    $myAdherent->date_last_quota = $myQuotas->date_payment =("Y-m-d H:i:s");
+                    $do_we_have_to_update_adherent = 1;
+                }                
+                $myQuotas->date_payment = $myAdherent->date_last_quota;
+                
+                if($quota_type && $quota_type != $myAdherent->quota_type)
+                {
+                    $myAdherent->quota_type = $quota_type;
+                    $do_we_have_to_update_adherent = 1;
+                }                    
+                $myQuotas->quota_type = $myAdherent->quota_type;
+
+                if($quota_amount && $quota_amount != $myAdherent->$quota)
+                {
+                    $myAdherent->quota = $quota_amount;
+                    $do_we_have_to_update_adherent = 1;
+                }                    
+                $myQuotas->quota_amount = $myAdherent->quota;
+
+                $myQuotas->create($user);
+            }
+            else //if last quota found //TODO
+            {
 
 
+            }
+        }
+        
+		return $error;
+	}
+    
 	/**
 	 * Action executed by scheduler
 	 * CAN BE A CRON TASK. In such a case, paramerts come from the schedule job setup field 'Parameters'
