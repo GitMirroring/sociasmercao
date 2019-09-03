@@ -26,6 +26,7 @@
  */
 
 dol_include_once('/sociasmercao/class/modadherents.class.php', 'ModAdherents');
+dol_include_once('/sociasmercao/class/quotamanagement.class.php', 'QuotaManagement');
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.form.class.php';
 
 /**
