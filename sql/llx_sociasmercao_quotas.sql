@@ -30,7 +30,7 @@ CREATE TABLE llx_sociasmercao_quotas(
         status integer NOT NULL,
         -- END MODULEBUILDER FIELDS
 	-- ADDED
-	quota_to_pay double(10,2) DEFAULT 0 NOT NULL,
-	quota_type INTEGER DEFAULT 0,
+	quota double(10,2) DEFAULT 0 NOT NULL,
+	quota_freq INTEGER DEFAULT 0,
 	date_payment datetime NOT NULL
 ) ENGINE=innodb;

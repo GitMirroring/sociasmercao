@@ -99,8 +99,8 @@ class Quotas extends CommonObject
 		//'fk_user_valid' =>array('type'=>'integer',      'label'=>'UserValidation',        'enabled'=>1, 'visible'=>-1, 'position'=>512),
 		'import_key'    =>array('type'=>'varchar(14)',  'label'=>'ImportId',         'enabled'=>1, 'visible'=>-2, 'notnull'=>-1, 'index'=>0,  'position'=>1000),
 	    'status'        =>array('type'=>'integer',      'label'=>'Status',           'enabled'=>1, 'visible'=>1,  'notnull'=>1, 'default'=>0, 'index'=>1,  'position'=>1000, 'arrayofkeyval'=>array(0=>'Draft', 1=>'Active', -1=>'Canceled')),
-	    'quota_to_pay'        =>array('type'=>'double(10,2)',      'label'=>'QuotaToPay', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>530),
-       	'quota_type'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>0,  'default'=>0, 'notnull'=>0,  'index'=>1, 'position'=>540),
+	    'quota'        =>array('type'=>'double(10,2)',      'label'=>'QuotaToPay', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>530),
+       	'quota_freq'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>0,  'default'=>0, 'notnull'=>0,  'index'=>1, 'position'=>540),
         'date_payment' =>array('type'=>'datetime',     'label'=>'DatePayment',     'enabled'=>1, 'visible'=>1, 'notnull'=>1,  'position'=>502),
 	);
 
@@ -147,8 +147,8 @@ class Quotas extends CommonObject
 	public $import_key;
     
     //personalized fields
-	public $quota_to_pay;
-	public $quota_type;
+	public $quota;
+	public $quota_freq;
 	public $date_payment;
 	// END MODULEBUILDER PROPERTIES
 
