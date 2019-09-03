@@ -34,7 +34,8 @@ require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/modadherents.class.php';
  */
 class QuotaManagement
 {
-    public date_last_quota;
+    public $date_last_quota;
+    
 	/**
 	 * Constructor
 	 *
