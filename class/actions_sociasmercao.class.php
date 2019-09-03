@@ -116,7 +116,17 @@ class ActionsSociasMercao
 
                if($ToModify->myIsExistingObject(null, $ToModify->ref))
                {
-               	 $ToModify->update($user);
+                   $OldAdherent = new ModAdherents($this->db);
+                   $OldAdherent->fetch($ToModify->ref);
+
+                   if($OldAdherent->quota_freq != $ToModify->quota_freq || $OldAdherent->quota != $ToModify->quota)
+                   {
+                       $myQuotaManager = new QuotaManagement();
+                       $myQuotaManager->upgradingQuota($ToModify);
+                       if($myQuotaManager->date_last_quota)
+                           $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
+                   }                                              
+                   $ToModify->update($user);
                } 
                else 
                {

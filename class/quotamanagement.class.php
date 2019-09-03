@@ -34,6 +34,7 @@ require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/modadherents.class.php';
  */
 class QuotaManagement
 {
+    public date_last_quota;
 	/**
 	 * Constructor
 	 *
@@ -42,22 +43,20 @@ class QuotaManagement
 	public function __construct()
 	{
 		global $conf, $langs, $user, $db;
-
+        this->date_last_quota = NULL;
 	}
     
 	/**
 	 * Function for upgrading quota type of adherent
-	 * @param int id of adherent
-     * @param int new type of quota frequency to set, can be NULL
-     * @param float new quota amount to set, can be NULL
+	 * @param modAdherent, my adherent modified class
 	 *
 	 * @return	int			0 if OK, <>0 if KO (this function is used also by cron so only 0 is OK)
 	 */
-	public function upgradingQuota($id, $quota_freq, $quota)
+	public function upgradingQuota($myModAdherent)
 	{
 		global $conf, $langs, $user, $db;
 
-        if($id && ($quota_freq || $quota))
+        if($myModAdherent->ref && ($myModAdherent->quota_freq || $myModAdherent->quota))
         {
             $myQuota = new quota($db);
 
@@ -65,31 +64,23 @@ class QuotaManagement
 
             if(!$result) //no found //adherent already has no quota, creating first
             {
-                //loading adherent in memory
-                $myAdherent = new modAdherent($db);
-                $myAdherent->fetch($id,NULL);
-                $do_we_have_to_update_adherent = 0;
 
-                if(!$myAdherent->date_last_quota)
+                if(!$myModAdherent->date_last_quota)
                 {
-                    $myAdherent->date_last_quota = date("Y-m-d H:i:s");
-                    $do_we_have_to_update_adherent = 1;
-                }                
-                $myQuota->date_payment = $myAdherent->date_last_quota;
+                    this->date_last_quota = date("Y-m-d H:i:s");
+                    $myModAdherent->date_last_quota = this->date_last_quota;
+                }
+                $myQuota->date_payment = $myModAdherent->date_last_quota;
                 
-                if($quota_freq && $quota_freq != $myAdherent->quota_freq)
-                {
-                    $myAdherent->quota_freq = $quota_freq;
-                    $do_we_have_to_update_adherent = 1;
-                }                    
-                $myQuota->quota_freq = $myAdherent->quota_freq;
+                if($quota_freq)
+                    $myQuota->quota_freq = $quota_freq;
+                else
+                    $myQuota->quota_freq = $myModAdherent->quota_freq;
 
-                if($quota && $quota != $myAdherent->$quota)
-                {
-                    $myAdherent->quota = $quota;
-                    $do_we_have_to_update_adherent = 1;
-                }                    
-                $myQuota->quota = $myAdherent->quota;
+                if($quota)
+                    $myQuota->quota = $quota;
+                else
+                    $myQuota->quota = $myModAdherent->quota;
 
                 $myQuota->create($user);
             }
