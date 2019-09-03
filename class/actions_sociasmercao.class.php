@@ -119,7 +119,23 @@ class ActionsSociasMercao
                {
                    $OldAdherent = new ModAdherents($this->db);
                    $OldAdherent->fetch(NULL,$ToModify->ref);
-
+                   //recovering original data
+                   $ToModify->id = $OldAdherent->id;
+                   $ToModify->label = $OldAdherent->label;
+                   $ToModify->amount = $OldAdherent->amount;
+                   $ToModify->fk_soc = $OldAdherent->fk_soc;
+                   $ToModify->description = $OldAdherent->description;
+                   $ToModify->note_public = $OldAdherent->note_public;
+                   $ToModify->note_private = $OldAdherent->note_private;
+                   $ToModify->date_creation = $OldAdherent->date_creation;
+                   //no tms needed
+                   $ToModify->fk_user_creat = $OldAdherent->fk_user_creat;
+                   $ToModify->fk_user_modif = $OldAdherent->fk_user_modif;
+                   $ToModify->import_key = $OldAdherent->import_key;
+                   $ToModify->status = $OldAdherent->status;
+                   $ToModify->credit = $OldAdherent->credit;
+                   $ToModify->date_last_quota = $OldAdherent->date_last_quota;
+                   
                    if($OldAdherent->quota_freq != $ToModify->quota_freq || $OldAdherent->quota != $ToModify->quota)
                    {
                        $myQuotaManager = new QuotaManagement();
@@ -127,7 +143,7 @@ class ActionsSociasMercao
                        if($myQuotaManager->date_last_quota)
                            $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
                    }
-                   $ToModify->id = $OldAdherent->id;
+
                    $ToModify->update($user);
                } 
                else 
