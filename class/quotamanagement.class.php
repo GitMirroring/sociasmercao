@@ -26,7 +26,7 @@
 //require_once DOL_DOCUMENT_ROOT . '/core/class/commonobject.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/societe/class/societe.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/product/class/product.class.php';
-require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/quotas.class.php';
+require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/quota.class.php';
 require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/modadherents.class.php';
 
 /**
@@ -48,20 +48,20 @@ class QuotaManagement
 	/**
 	 * Function for upgrading quota type of adherent
 	 * @param int id of adherent
-     * @param int new type of quota to set, can be NULL
+     * @param int new type of quota frequency to set, can be NULL
      * @param float new quota amount to set, can be NULL
 	 *
 	 * @return	int			0 if OK, <>0 if KO (this function is used also by cron so only 0 is OK)
 	 */
-	public function upgradingQuota($id, $quota_type, $quota_amount)
+	public function upgradingQuota($id, $quota_freq, $quota)
 	{
 		global $conf, $langs, $user, $db;
 
-        if($id && ($quota_type || $quota_amount))
+        if($id && ($quota_freq || $quota))
         {
-            $myQuotas = new quota($db);
+            $myQuota = new quota($db);
 
-            $result = $myQuotas->fetchLast(NULL, $id);
+            $result = $myQuota->fetchLast(NULL, $id);
 
             if(!$result) //no found //adherent already has no quota, creating first
             {
@@ -72,26 +72,26 @@ class QuotaManagement
 
                 if(!$myAdherent->date_last_quota)
                 {
-                    $myAdherent->date_last_quota = $myQuotas->date_payment =("Y-m-d H:i:s");
+                    $myAdherent->date_last_quota = date("Y-m-d H:i:s");
                     $do_we_have_to_update_adherent = 1;
                 }                
-                $myQuotas->date_payment = $myAdherent->date_last_quota;
+                $myQuota->date_payment = $myAdherent->date_last_quota;
                 
-                if($quota_type && $quota_type != $myAdherent->quota_type)
+                if($quota_freq && $quota_freq != $myAdherent->quota_freq)
                 {
-                    $myAdherent->quota_type = $quota_type;
+                    $myAdherent->quota_freq = $quota_freq;
                     $do_we_have_to_update_adherent = 1;
                 }                    
-                $myQuotas->quota_type = $myAdherent->quota_type;
+                $myQuota->quota_freq = $myAdherent->quota_freq;
 
-                if($quota_amount && $quota_amount != $myAdherent->$quota)
+                if($quota && $quota != $myAdherent->$quota)
                 {
-                    $myAdherent->quota = $quota_amount;
+                    $myAdherent->quota = $quota;
                     $do_we_have_to_update_adherent = 1;
                 }                    
-                $myQuotas->quota_amount = $myAdherent->quota;
+                $myQuota->quota = $myAdherent->quota;
 
-                $myQuotas->create($user);
+                $myQuota->create($user);
             }
             else //if last quota found //TODO
             {
