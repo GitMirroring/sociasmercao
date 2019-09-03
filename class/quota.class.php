@@ -28,9 +28,9 @@ require_once DOL_DOCUMENT_ROOT . '/core/class/commonobject.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/product/class/product.class.php';
 
 /**
- * Class for Quotas
+ * Class for Quota
  */
-class Quotas extends CommonObject
+class Quota extends CommonObject
 {
 	/**
 	 * @var string ID to identify managed object
