@@ -82,7 +82,9 @@ class QuotaManagement
                     $myQuota->quota = $quota;
                 else
                     $myQuota->quota = $myModAdherent->quota;
-
+                //misc
+                $myQuota->ref = $myModAdherent->ref;
+                
                 $myQuota->create($user);
             }
             else //if last quota found //TODO
