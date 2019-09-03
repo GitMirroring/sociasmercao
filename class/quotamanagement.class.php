@@ -44,7 +44,7 @@ class QuotaManagement
 	public function __construct()
 	{
 		global $conf, $langs, $user, $db;
-        this->date_last_quota = NULL;
+        $this->date_last_quota = NULL;
 	}
     
 	/**
@@ -68,8 +68,8 @@ class QuotaManagement
 
                 if(!$myModAdherent->date_last_quota)
                 {
-                    this->date_last_quota = date("Y-m-d H:i:s");
-                    $myModAdherent->date_last_quota = this->date_last_quota;
+                    $this->date_last_quota = date("Y-m-d H:i:s");
+                    $myModAdherent->date_last_quota = $this->date_last_quota;
                 }
                 $myQuota->date_payment = $myModAdherent->date_last_quota;
                 
