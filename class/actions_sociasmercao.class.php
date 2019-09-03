@@ -109,7 +109,7 @@ class ActionsSociasMercao
            if($action == 'update') //member creation
            {           	           	   
                $ToModify = new ModAdherents($this->db);
-               $ToModify->ref = $object->id;              
+               $ToModify->ref = $object->id;
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
                
                $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
@@ -118,7 +118,7 @@ class ActionsSociasMercao
                if($ToModify->myIsExistingObject(null, $ToModify->ref))
                {
                    $OldAdherent = new ModAdherents($this->db);
-                   $OldAdherent->fetch($ToModify->ref);
+                   $OldAdherent->fetch(NULL,$ToModify->ref);
 
                    if($OldAdherent->quota_freq != $ToModify->quota_freq || $OldAdherent->quota != $ToModify->quota)
                    {
@@ -126,7 +126,8 @@ class ActionsSociasMercao
                        $myQuotaManager->upgradingQuota($ToModify);
                        if($myQuotaManager->date_last_quota)
                            $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
-                   }                                              
+                   }
+                   $ToModify->id = $OldAdherent->id;
                    $ToModify->update($user);
                } 
                else 
