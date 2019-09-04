@@ -108,7 +108,7 @@ class QuotaManagement
 	{
         $new_cuota = $cuota;
         $month = date('m', $from_date);
-        echo $month
+        echo $month;
         //every three months payment
         if($quota_freq == 1 &&  ($month == '2' || $month == '02' || $month == '5' || $month == '05' || $month == '8' || $month == '08' || $month == '11'))
             $new_quota = (float)($quota * 2.0) / 3.0;
