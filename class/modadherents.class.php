@@ -679,7 +679,6 @@ class ModAdherents extends CommonObject
         2 => $langs->trans("6monthly"),
         3 => $langs->trans("yearly")
         );
-         
 	}
 	
 /**

@@ -61,36 +61,36 @@ class QuotaManagement
         {
             $myQuota = new quota($db);
 
-            $result = $myQuota->fetchLastNotPaid(NULL, $id);
+            $result = $myQuota->fetchLast(NULL, $id);
 
-            if(!$result) //no found //adherent already has no quota, creating first
+            if(!$result) //no found
             {
+                //adherent already has no quota, creating first
                 if(!$myModAdherent->date_last_quota)
                 {
                     $this->date_last_quota = date("Y-m-d H:i:s");
                     $myModAdherent->date_last_quota = $this->date_last_quota;
                 }
                 $myQuota->date_payment = $myModAdherent->date_last_quota;
-               
-                if($quota_freq)
-                    $myQuota->quota_freq = $quota_freq;
-                else
-                    $myQuota->quota_freq = $myModAdherent->quota_freq;
-
-                if($quota)
-                    $myQuota->quota = $quota;
-                else
-                    $myQuota->quota = $myModAdherent->quota;
+                $myQuota->quota_freq = $myModAdherent->quota_freq;
+                $myQuota->quota = $myModAdherent->quota;
                 //partial-payment if we are in inter-periods
-                $myQuota->quota = calculatePartialCuota($myQuota->quota, $quota_freq, $myQuota->date_payment);                          
+                $myQuota->quota = calculatePartialCuota($myQuota->quota, $myQuota->quota_freq, $myQuota->date_payment);
                 //misc
                 $myQuota->ref = $myModAdherent->ref;
-                
+
                 $myQuota->create($user);
             }
-            else //if last quota found //TODO
+            else //if last quota found
             {
-
+                if($myQuota->status != 1) //if not paid yet, we can change it
+                {
+                    $myQuota->quota_freq = $myModAdherent->quota_freq;
+                    $myQuota->quota = $myModAdherent->quota;
+                    $myQuota->quota = calculatePartialCuota($myQuota->quota, $myQuota->quota_freq, $myQuota->date_payment);
+                    
+                    $myQuota->update($user);
+                }
 
             }
         }
