@@ -106,8 +106,6 @@ class QuotaManagement
 	{
         $new_cuota = $quota;
         $month = date('m', $from_date);
-        echo strcmp($month,'07');
-         
         //every three months payment
         if($quota_freq == 1 &&  ($month === '2' || $month === '02' || $month === '5' || $month === '05' || $month === '8' || $month === '08' || $month === '11'))
             $new_quota = (float)($quota * 2.0) / 3.0;
@@ -136,7 +134,10 @@ class QuotaManagement
         if($quota_freq == 3 &&  ($month === '6' || $month === '06'))
             $new_quota = (float)($quota * 7.0) / 12.0;
         if($quota_freq == 3 &&  ($month === '7' || $month === '07'))
+        {
+            echo "entering";
             $new_quota = (float)($quota * 6.0) / 12.0;
+        }
         if($quota_freq == 3 &&  ($month === '8' || $month === '08'))
             $new_quota = (float)($quota * 5.0) / 12.0;
         if($quota_freq == 3 &&  ($month === '9' || $month === '09'))
