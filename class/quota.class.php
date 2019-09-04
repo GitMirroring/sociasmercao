@@ -323,6 +323,21 @@ class Quota extends CommonObject
 		return $result;
 	}
 
+    /**
+	 * Load last object in memory from the database that has not been paid yet
+	 *
+	 * @param int    $id   Id object
+	 * @param string $ref  Ref
+	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 */
+	public function fetchLastNotPaid($id, $ref = null)
+	{
+        
+		$result = $this->fetchCommon($id, $ref, " and status < 1 ORDER BY date_payment DESC ");
+		if ($result > 0 && ! empty($this->table_element_line)) $this->fetchLines();
+		return $result;
+	}
+
 	/**
 	 * Load object lines in memory from the database
 	 *

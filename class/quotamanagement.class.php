@@ -61,7 +61,7 @@ class QuotaManagement
         {
             $myQuota = new quota($db);
 
-            $result = $myQuota->fetchLast(NULL, $id);
+            $result = $myQuota->fetchLastNotPaid(NULL, $id);
 
             if(!$result) //no found //adherent already has no quota, creating first
             {
