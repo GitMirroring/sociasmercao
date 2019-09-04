@@ -86,8 +86,7 @@ class QuotaManagement
                 if($myQuota->status != 1) //if not paid yet, we can change it
                 {
                     $myQuota->quota_freq = $myModAdherent->quota_freq;
-                    $myQuota->quota = $myModAdherent->quota;
-                    $myQuota->quota = $this->calculatePartialCuota($myQuota->quota, $myQuota->quota_freq, $myQuota->date_payment);
+                    $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_payment);
 
                     $myQuota->update($user);
                 }
