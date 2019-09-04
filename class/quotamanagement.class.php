@@ -148,7 +148,8 @@ class QuotaManagement
         if($quota_freq == 3 &&  ($month == '12'))
             $new_quota = (float)($quota) / 12.0; 
         */
-        return $new_cuota;
+        //        return $new_cuota;
+        return 10.5;
     }
     
 	/**
