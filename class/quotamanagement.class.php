@@ -98,17 +98,17 @@ class QuotaManagement
 
     /**
 	 * Function for calculating partial quota in itner-periods
-	 * @param quota, absolute quota value
-     * @param quota_freq, frequency of quota payments
-     * @param from_date, month as starting point of quota payment calculation
+	 * @param float quota, absolute quota value
+     * @param float quota_freq, frequency of quota payments
+     * @param string from_date, month as starting point of quota payment calculation
 	 *
-	 * @return	new_quota			
+	 * @return	float new_quota			
 	 */
 	public function calculatePartialCuota($quota, $quota_freq, $from_date)
 	{
         $new_cuota = $cuota;
         $month = date('m', $from_date);
-        echo $month;
+        /*  
         //every three months payment
         if($quota_freq == 1 &&  ($month == '2' || $month == '02' || $month == '5' || $month == '05' || $month == '8' || $month == '08' || $month == '11'))
             $new_quota = (float)($quota * 2.0) / 3.0;
@@ -148,7 +148,7 @@ class QuotaManagement
             $new_quota = (float)($quota * 2.0) / 12.0;
         if($quota_freq == 3 &&  ($month == '12'))
             $new_quota = (float)($quota) / 12.0; 
-
+        */
         return $new_cuota;
     }
     
