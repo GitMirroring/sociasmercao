@@ -136,6 +136,7 @@ class QuotaManagement
         if($quota_freq == 3 &&  ($month === '7' || $month === '07'))
         {
             echo "entering";
+            echo (float)($quota * 6.0) / 12.0;
             $new_quota = (float)($quota * 6.0) / 12.0;
         }
         if($quota_freq == 3 &&  ($month === '8' || $month === '08'))
