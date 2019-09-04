@@ -73,9 +73,8 @@ class QuotaManagement
                 }
                 $myQuota->date_payment = $myModAdherent->date_last_quota;
                 $myQuota->quota_freq = $myModAdherent->quota_freq;
-                $myQuota->quota = $myModAdherent->quota;
                 //partial-payment if we are in inter-periods
-                $myQuota->quota = $this->calculatePartialCuota($myQuota->quota, $myQuota->quota_freq, $myQuota->date_payment);
+                $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_payment);
                 //misc
                 $myQuota->ref = $myModAdherent->ref;
 
@@ -107,6 +106,7 @@ class QuotaManagement
 	{
         $new_cuota = $quota;
         $month = date('m', $from_date);
+        echo stmcmp($month,'07');
          
         //every three months payment
         if($quota_freq == 1 &&  ($month === '2' || $month === '02' || $month === '5' || $month === '05' || $month === '8' || $month === '08' || $month === '11'))
