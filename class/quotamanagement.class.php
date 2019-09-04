@@ -109,43 +109,43 @@ class QuotaManagement
         $month = date('m', $from_date);
          
         //every three months payment
-        if($quota_freq == 1 &&  ($month == '2' || $month == '02' || $month == '5' || $month == '05' || $month == '8' || $month == '08' || $month == '11'))
+        if($quota_freq == 1 &&  ($month === '2' || $month === '02' || $month === '5' || $month === '05' || $month === '8' || $month === '08' || $month === '11'))
             $new_quota = (float)($quota * 2.0) / 3.0;
-        if($quota_freq == 1 &&  ($month == '3' || $month == '03' || $month == '6' || $month == '06' || $month == '9' || $month == '09' || $month == '12'))
+        if($quota_freq == 1 &&  ($month === '3' || $month === '03' || $month === '6' || $month === '06' || $month === '9' || $month === '09' || $month === '12'))
             $new_quota = (float)($quota) / 3.0;
         //every six months payment
-        if($quota_freq == 2 &&  ($month == '2' || $month == '02' || $month == '8' || $month == '08')) 
+        if($quota_freq == 2 &&  ($month === '2' || $month === '02' || $month === '8' || $month === '08')) 
             $new_quota = (float)($quota * 5.0) / 6.0;
-        if($quota_freq == 2 &&  ($month == '3' || $month == '03' || $month == '9' || $month == '09')) 
+        if($quota_freq == 2 &&  ($month === '3' || $month === '03' || $month === '9' || $month === '09')) 
             $new_quota = (float)($quota * 4.0) / 6.0;
-        if($quota_freq == 2 &&  ($month == '4' || $month == '04' || $month == '10')) 
+        if($quota_freq == 2 &&  ($month === '4' || $month === '04' || $month === '10')) 
             $new_quota = (float)($quota * 3.0) / 6.0;
-        if($quota_freq == 2 &&  ($month == '5' || $month == '05' || $month == '11')) 
+        if($quota_freq == 2 &&  ($month === '5' || $month === '05' || $month === '11')) 
             $new_quota = (float)($quota * 2.0) / 6.0;
-        if($quota_freq == 2 &&  ($month == '6' || $month == '06' || $month == '12')) 
+        if($quota_freq == 2 &&  ($month === '6' || $month === '06' || $month === '12')) 
             $new_quota = (float)($quota) / 6.0;
         //every year payment
-        if($quota_freq == 3 &&  ($month == '2' || $month == '02'))
+        if($quota_freq == 3 &&  ($month === '2' || $month === '02'))
             $new_quota = (float)($quota * 11.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '3' || $month == '03'))
+        if($quota_freq == 3 &&  ($month === '3' || $month === '03'))
             $new_quota = (float)($quota * 10.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '4' || $month == '04'))
+        if($quota_freq == 3 &&  ($month === '4' || $month === '04'))
             $new_quota = (float)($quota * 9.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '5' || $month == '05'))
+        if($quota_freq == 3 &&  ($month === '5' || $month === '05'))
             $new_quota = (float)($quota * 8.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '6' || $month == '06'))
+        if($quota_freq == 3 &&  ($month === '6' || $month === '06'))
             $new_quota = (float)($quota * 7.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '7' || $month == '07'))
+        if($quota_freq == 3 &&  ($month === '7' || $month === '07'))
             $new_quota = (float)($quota * 6.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '8' || $month == '08'))
+        if($quota_freq == 3 &&  ($month === '8' || $month === '08'))
             $new_quota = (float)($quota * 5.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '9' || $month == '09'))
+        if($quota_freq == 3 &&  ($month === '9' || $month === '09'))
             $new_quota = (float)($quota * 4.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '10'))
+        if($quota_freq == 3 &&  ($month === '10'))
             $new_quota = (float)($quota * 3.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '11'))
+        if($quota_freq == 3 &&  ($month === '11'))
             $new_quota = (float)($quota * 2.0) / 12.0;
-        if($quota_freq == 3 &&  ($month == '12'))
+        if($quota_freq == 3 &&  ($month === '12'))
             $new_quota = (float)($quota) / 12.0; 
         
         return $new_cuota;
