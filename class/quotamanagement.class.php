@@ -61,7 +61,7 @@ class QuotaManagement
         {
             $myQuota = new quota($db);
 
-            $result = $myQuota->fetchLast(NULL, $id);
+            $result = $myQuota->fetchLast(NULL, $myModAdherent->id);
 
             if(!$result) //no found
             {

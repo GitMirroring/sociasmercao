@@ -148,7 +148,12 @@ class ActionsSociasMercao
                } 
                else 
                {
-                   $ToModify->credit = 0;         	    
+                   $ToModify->credit = 0;
+                   $myQuotaManager = new QuotaManagement();
+                   $myQuotaManager->upgradingQuota($ToModify);
+                   if($myQuotaManager->date_last_quota)
+                       $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
+                   
                    $ToModify->create($user);
                } 
            } 
