@@ -163,6 +163,7 @@ class ActionsSociasMercao
                $ToModify = new ModAdherents($this->db);
                $ToModify->fetch(NULL,$object->id);
                $result = $ToModify->delete($user);
+               //TODO: and what to do with it's quotas???
            }		
        }
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
