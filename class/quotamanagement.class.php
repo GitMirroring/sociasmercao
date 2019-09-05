@@ -104,7 +104,7 @@ class QuotaManagement
 	 */
 	public function calculatePartialCuota($quota, $quota_freq, $from_date)
 	{
-        $new_cuota = $quota;
+        $new_quota = $quota;
         $month = date('m', $from_date);
         //every three months payment
         if($quota_freq == 1 &&  ($month === '2' || $month === '02' || $month === '5' || $month === '05' || $month === '8' || $month === '08' || $month === '11'))
@@ -134,11 +134,7 @@ class QuotaManagement
         if($quota_freq == 3 &&  ($month === '6' || $month === '06'))
             $new_quota = (float)($quota * 7.0) / 12.0;
         if($quota_freq == 3 &&  ($month === '7' || $month === '07'))
-        {
-            echo "entering";
-            echo (float)($quota * 6.0) / 12.0;
             $new_quota = (float)($quota * 6.0) / 12.0;
-        }
         if($quota_freq == 3 &&  ($month === '8' || $month === '08'))
             $new_quota = (float)($quota * 5.0) / 12.0;
         if($quota_freq == 3 &&  ($month === '9' || $month === '09'))
@@ -150,7 +146,7 @@ class QuotaManagement
         if($quota_freq == 3 &&  ($month === '12'))
             $new_quota = (float)($quota) / 12.0; 
         
-        return $new_cuota;
+        return $new_quota;
     }
     
 	/**
