@@ -726,7 +726,7 @@ class Quota extends CommonObject
             if($adherent_month > 11)
             {
                 $adherent_month = 1;
-                $adherent_year++:
+                $adherent_year++;
             }
             if($quota_freq == 0) //monthly
                 $to_create = 1;            
