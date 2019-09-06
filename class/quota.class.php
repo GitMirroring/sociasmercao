@@ -747,7 +747,7 @@ class Quota extends CommonObject
                 }
                 else
                     $sql .= " ,(";
-                sql .= "$ref, $quota, $quota_freq, $from_date)";
+                $sql .= "$ref, $quota, $quota_freq, $from_date)";
                 $num_quotas++;
                 
             }
