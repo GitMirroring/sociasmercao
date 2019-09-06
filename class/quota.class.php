@@ -24,7 +24,7 @@
 
 // Put here all includes required by your class file
 require_once DOL_DOCUMENT_ROOT . '/core/class/commonobject.class.php';
-//require_once DOL_DOCUMENT_ROOT . '/societe/class/societe.class.php';
+require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/modadherents.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/product/class/product.class.php';
 
 /**
@@ -100,6 +100,7 @@ class Quota extends CommonObject
 	    'quota'        =>array('type'=>'double(10,2)',      'label'=>'QuotaToPay', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>530),
        	'quota_freq'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>0,  'default'=>0, 'notnull'=>0,  'index'=>1, 'position'=>540),
         'date_payment' =>array('type'=>'datetime',     'label'=>'DatePayment',     'enabled'=>1, 'visible'=>1, 'notnull'=>1,  'position'=>502),
+        'date_quota' =>array('type'=>'datetime',     'label'=>'DateQuota',     'enabled'=>1, 'visible'=>1, 'notnull'=>1,  'position'=>502),
 	);
 
 	/**
@@ -148,6 +149,7 @@ class Quota extends CommonObject
 	public $quota;
 	public $quota_freq;
 	public $date_payment;
+ 	public $date_quota;   
 	// END MODULEBUILDER PROPERTIES
 
 
@@ -686,6 +688,75 @@ class Quota extends CommonObject
 		$this->db->commit();
 
 		return $error;
+	}
+    /**
+	 * Function for creating all quotas from modadherent instance
+	 * @param reference datetime    datetime variable from wich we have tu create quotas, passed by reference
+	 * @param int  quota frequency (from modadherent)
+	 * @param float quota value (from modadherent)
+	 * @param int ref (from modadherent)
+	 *
+	 * @return	int			0 if OK, <>0 if KO (this function is used also by cron so only 0 is OK)
+	 */
+	public function createQuotas(&$from_date, $quota_freq, $quota, $ref)
+	{
+		global $conf, $langs, $db, $user;
+        $num_quotas = 0;
+        $3month_array = array(1,4,7,10);
+        $6month_array = array(1,7);
+
+        $now_month = (int)date("m");
+        $now_year = (int)date("Y");
+        $now_day = date("d");
+        $now_hour = date("h");
+        $now_min = date("m");
+        $now_sec = date("s");
+        
+        $adherent_month = (int)date('m', $from_date);
+        $adherent_year =  (int)date('Y', $from_date);
+
+        $sql = 'INSERT IGNORE INTO '. MAIN_DB_PREFIX . $this->table_element. ' as t';
+        $sql .=' (t.ref, t.quota, t.quota_freq, t.date_payment) VALUES';
+        $first_values = 1;
+        $done = 0;
+         do
+        {
+            $adherent_month++;
+            $to_create = 0;
+            if($adherent_month > 11)
+            {
+                $adherent_month = 1;
+                $adherent_year++:
+            }
+            if($quota_freq == 0) //monthly
+                $to_create = 1;            
+            if(($quota_freq == 1) && in_array($adherent_month, $3month_array)) //3monthly
+                $to_create = 1;
+            if(($quota_freq == 2) && in_array($adherent_month, $6month_array))  //6monthly
+                $to_create = 1;
+            if(($quota_freq == 3) && ($adherent_month == 1))  //yearly
+                $to_create = 1;
+
+            if($to_create)
+            {                
+                $from_date = strtotime("$adherent_year-$adherent_month-$now_day $now_hour:$now_min:$now_sec");
+                if($first_values)
+                {
+                    $first_values = 0;
+                    $sql .= " (";
+                }
+                else
+                    $sql .= " ,(";
+                sql .= "$ref, $quota, $quota_freq, $from_date)";
+                $num_quotas++;
+                
+            }
+            
+        }
+         while(($now_month > $adherent_month && $now_year > $adherent_year));
+         if($num_quotas)
+             $this->db->query($sql);
+         return $num_quotas;
 	}
 }
 
