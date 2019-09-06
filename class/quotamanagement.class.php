@@ -176,7 +176,7 @@ class QuotaManagement
 			{
                	dol_syslog(__METHOD__, LOG_DEBUG);
                 //select all adherents ordered by quota_freq
-                $tmpAdherent = new modAdherent($db);
+                $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', 0, 0, array('status' => '>=0'));
                 //monthly quotas upgrade
                 $error = upgradeMonthly($my_adherents);
