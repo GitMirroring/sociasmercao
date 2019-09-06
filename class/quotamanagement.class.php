@@ -179,7 +179,7 @@ class QuotaManagement
                 $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', 0, 0, array('status' => '>=0'));
                 //monthly quotas upgrade
-                $error = upgradeMonthly($my_adherents);
+                $error = $this->upgradeMonthly($my_adherents);
                 //every trhee months quotas?
                 if(in_array($month, $trimonth_array))
                 {
