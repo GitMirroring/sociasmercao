@@ -165,8 +165,8 @@ class QuotaManagement
 		//to be executed every day
 		global $conf, $langs, $db;
 		$error = -1;
-        $3month_array = array(1,4,7,10);
-        $6month_array = array(1,7);
+        $trimonth_array = array(1,4,7,10);
+        $sexmonth_array = array(1,7);
         
 		if($conf->global->cronJobQuota && $conf->global->cronJobQuotaLastDate) //if configured
 		{
@@ -181,11 +181,11 @@ class QuotaManagement
                 //monthly quotas upgrade
                 $error = upgradeMonthly($my_adherents);
                 //every trhee months quotas?
-                if(in_array($month, $3month_array))
+                if(in_array($month, $trimonth_array))
                 {
                     //$error = upgrade3Monthly($my_adherents);
                     //every six months quotas?
-                    if(in_array($month, $6month_array))
+                    if(in_array($month, $sexmonth_array))
                     {
                         //$error = upgrade6Monthly($my_adherents);
                         //every year quotas?

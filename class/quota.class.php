@@ -702,8 +702,8 @@ class Quota extends CommonObject
 	{
 		global $conf, $langs, $db, $user;
         $num_quotas = 0;
-        $3month_array = array(1,4,7,10);
-        $6month_array = array(1,7);
+        $trimonth_array = array(1,4,7,10);
+        $sexmonth_array = array(1,7);
 
         $now_month = (int)date("m");
         $now_year = (int)date("Y");
@@ -730,9 +730,9 @@ class Quota extends CommonObject
             }
             if($quota_freq == 0) //monthly
                 $to_create = 1;            
-            if(($quota_freq == 1) && in_array($adherent_month, $3month_array)) //3monthly
+            if(($quota_freq == 1) && in_array($adherent_month, $trimonth_array)) //3monthly
                 $to_create = 1;
-            if(($quota_freq == 2) && in_array($adherent_month, $6month_array))  //6monthly
+            if(($quota_freq == 2) && in_array($adherent_month, $sexmonth_array))  //6monthly
                 $to_create = 1;
             if(($quota_freq == 3) && ($adherent_month == 1))  //yearly
                 $to_create = 1;
