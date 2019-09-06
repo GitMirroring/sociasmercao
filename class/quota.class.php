@@ -716,7 +716,7 @@ class Quota extends CommonObject
         $adherent_year =  (int)date('Y', $from_date);
 
         $sql = 'INSERT IGNORE INTO '. MAIN_DB_PREFIX . $this->table_element. ' as t';
-        $sql .=' (t.ref, t.quota, t.quota_freq, t.date_payment) VALUES';
+        $sql .=' (t.ref, t.quota, t.quota_freq, t.date_quota) VALUES';
         $first_values = 1;
         $done = 0;
          do

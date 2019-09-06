@@ -56,6 +56,7 @@ class QuotaManagement
 	public function upgradingQuota($myModAdherent)
 	{
 		global $conf, $langs, $user, $db;
+        $error = 1;
 
         if($myModAdherent->ref && ($myModAdherent->quota_freq || $myModAdherent->quota))
         {
@@ -71,23 +72,25 @@ class QuotaManagement
                     $this->date_last_quota = date("Y-m-d H:i:s");
                     $myModAdherent->date_last_quota = $this->date_last_quota;
                 }
-                $myQuota->date_payment = $myModAdherent->date_last_quota;
+                $myQuota->date_quota = $myModAdherent->date_last_quota;
                 $myQuota->quota_freq = $myModAdherent->quota_freq;
                 //partial-payment if we are in inter-periods
-                $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_payment);
+                $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_quota);
                 //misc
                 $myQuota->ref = $myModAdherent->ref;
 
                 $myQuota->create($user);
+                $error = 0;
             }
             else //if last quota found
             {
                 if($myQuota->status != 1) //if not paid yet, we can change it
                 {
                     $myQuota->quota_freq = $myModAdherent->quota_freq;
-                    $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_payment);
+                    $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_quota);
 
                     $myQuota->update($user);
+                    $error = 0;
                 }
             }
         }
@@ -106,6 +109,7 @@ class QuotaManagement
 	{
         $new_quota = $quota;
         $month = date('m', $from_date);
+        
         //every three months payment
         if($quota_freq == 1 &&  ($month === '2' || $month === '02' || $month === '5' || $month === '05' || $month === '8' || $month === '08' || $month === '11'))
             $new_quota = (float)($quota * 2.0) / 3.0;
@@ -158,19 +162,102 @@ class QuotaManagement
 	//public function doScheduledJob($param1, $param2, ...)
 	public function doScheduledJob()
 	{
-		//executed every day
-		global $conf, $langs;
-		$error = 0;
+		//to be executed every day
+		global $conf, $langs, $db;
+		$error = -1;
 		if($conf->global->cronJobQuota && $conf->global->cronJobQuotaLastDate) //if configured
 		{
 			$error = 1;
-			if(date('m') > date('m',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month respect last
+			if(date('m') > date('m',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month:
 			{
                	dol_syslog(__METHOD__, LOG_DEBUG);
-     
-                $error = 2;
+                //select all adherents ordered by quota_freq
+                tmpAdherent = new modAdherent($db);
+                $my_adherents = tmpAdherent->fetchAll('ASC', 'quota_freq', 0, 0, array('status' => '>=0'));
+                //monthly quotas upgrade
+                $error = upgradeMonthly($my_adherents);
+                //every trhee months quotas?
+                //$my_adherents = upgrade3Monthly($my_adherents);
+                //every six months quotas?
+                //$my_adherents = upgrade6Monthly($my_adherents);
+                //every year quotas?              
+                //$my_adherents = upgradeYearly($my_adherents);    
+                $error = 0;
             }                
         }
 		return $error;
 	}
+
+    /**
+	 * Function for upgrading monthly quotas
+	 * @param array(modAdherent) array with all adherents to process, passed by reference as we modify it and cut it with all already procesed adherents removed.
+	 *
+	 * @return  int error  0 ok,  <> 0 if error.
+	 */
+	public function upgradeMonthly(&$my_adherents)
+	{
+		//to be executed every day
+		global $conf, $langs, $db, $user;
+        $error = 0;
+        
+        $new_my_adherents = $my_adherents;
+
+        //go throw all modadherents
+        foreach ($my_adherents as $index => $adherent)
+        {
+            if($adherent->quota_freq != 0)
+            {
+                $new_my_adherents = array_slice($my_adherents, $index);
+                break 1;
+            }
+            //getting las quota of adherent
+            $myQuota = new quota($db);
+            $result = $myQuota->fetchLast(NULL, $adherent->ref);
+            if(!$result) //no found, modadherents has no quotas in database
+            {
+                //adherent already has no quota, creating list
+                if(!$adherent->date_last_quota)
+                {
+                    if(!$adherent->date_creation)
+                    {
+                        $adherent->date_creation = date("Y-m-d H:i:s");                        
+                    }
+                    $adherent->date_last_quota = $adherent->date_creation;
+                }               
+                $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);
+                //$adherent->upgradeStatus($num_quotas); TODO
+                $adherent->update($user); //TODO: in one sql transaction would be nicer               
+            }
+            else //if last quota found
+            {
+                if($myQuota->isActualPeriod()) //TODO
+                {
+                    if(($myQuota->quota_freq != $adherent->quota_freq) || ($myQuota->quota != $adherent->quota)) //if it has been changed
+                    {
+                        if(!$myQuota->status) //if not paid at all
+                        {
+                            $myQuota->quota_freq = $adherent->quota_freq;
+                            $myQuota->quota = $adherent->quota;
+                            $myQuota->update($user);
+                        }                        
+                    }
+                    $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_payment);
+
+                    $myQuota->update($user);
+                }
+                else
+                {
+                    $adherent->date_last_quota = $myQuota->$date_quota;
+                    if($myQuota->createQuotas($adherent))
+                        $adherent->date_last_quota = date("Y-m-d H:i:s");
+                    $adherent->update($user); //TODO: in one sql transaction would be nicer
+                }
+            }
+        }
+        $my_adherents = $new_my_adherents;
+        return $error;
+	}
 }
+
+
+
