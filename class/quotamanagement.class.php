@@ -165,10 +165,14 @@ class QuotaManagement
 		//to be executed every day
 		global $conf, $langs, $db;
 		$error = -1;
+        $3month_array = array(1,4,7,10);
+        $6month_array = array(1,7);
+        
 		if($conf->global->cronJobQuota && $conf->global->cronJobQuotaLastDate) //if configured
 		{
 			$error = 1;
-			if(date('m') > date('m',strtotime($conf->global->cronJobQuotaLastDate))) //if today is new month:
+            $month = (int)date('m',strtotime($conf->global->cronJobQuotaLastDate));
+			if((int)date('m') != $month) //if today is new month:
 			{
                	dol_syslog(__METHOD__, LOG_DEBUG);
                 //select all adherents ordered by quota_freq
@@ -177,12 +181,22 @@ class QuotaManagement
                 //monthly quotas upgrade
                 $error = upgradeMonthly($my_adherents);
                 //every trhee months quotas?
-                //$my_adherents = upgrade3Monthly($my_adherents);
-                //every six months quotas?
-                //$my_adherents = upgrade6Monthly($my_adherents);
-                //every year quotas?              
-                //$my_adherents = upgradeYearly($my_adherents);    
+                if(in_array($month, $3month_array))
+                {
+                    //$error = upgrade3Monthly($my_adherents);
+                    //every six months quotas?
+                    if(in_array($month, $6month_array))
+                    {
+                        //$error = upgrade6Monthly($my_adherents);
+                        //every year quotas?
+                        if($month == 1)
+                        {                     
+                            //$error = upgradeYearly($my_adherents);
+                        }
+                    }
+                }
                 $error = 0;
+                $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
             }                
         }
 		return $error;
