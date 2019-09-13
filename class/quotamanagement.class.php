@@ -217,6 +217,7 @@ class QuotaManagement
         //go throw all modadherents
         foreach ($my_adherents as $index => $adherent)
         {
+            dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id, LOG_DEBUG);
             if($adherent->quota_freq != 0)
             {
                 $new_my_adherents = array_slice($my_adherents, $index);
