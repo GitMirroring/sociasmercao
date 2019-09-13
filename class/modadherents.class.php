@@ -374,6 +374,7 @@ class ModAdherents extends CommonObject
 
 				$record->id = $obj->rowid;
 				// Get other fields
+                $record->ref = $obj->ref;
  				$record->status = $obj->status;
                 $record->quota_type = $obj->quota_type;
                 $record->quota = $obj->quota;
