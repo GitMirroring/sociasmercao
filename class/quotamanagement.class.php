@@ -177,7 +177,7 @@ class QuotaManagement
                	dol_syslog(__METHOD__, LOG_DEBUG);
                 //select all adherents ordered by quota_freq
                 $tmpAdherent = new modAdherents($db);
-                $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', 0, 0, array('status' => '>=0'));
+                $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
                 //monthly quotas upgrade
                 $error = $this->upgradeMonthly($my_adherents);
                 //every trhee months quotas?
@@ -214,8 +214,6 @@ class QuotaManagement
 		global $conf, $langs, $db, $user;
         $error = 0;
         
-        $new_my_adherents = $my_adherents;
-
         //go throw all modadherents
         foreach ($my_adherents as $index => $adherent)
         {
@@ -244,7 +242,7 @@ class QuotaManagement
             }
             else //if last quota found
             {
-                if($myQuota->isActualPeriod()) //TODO
+                if($myQuota->isActualPeriod())
                 {
                     if(($myQuota->quota_freq != $adherent->quota_freq) || ($myQuota->quota != $adherent->quota)) //if it has been changed
                     {
@@ -252,11 +250,10 @@ class QuotaManagement
                         {
                             $myQuota->quota_freq = $adherent->quota_freq;
                             $myQuota->quota = $adherent->quota;
-                            $myQuota->update($user);
+                            // $myQuota->update($user);
                         }                        
                     }
-                    $myQuota->quota = $this->calculatePartialCuota($myModAdherent->quota, $myQuota->quota_freq, $myQuota->date_payment);
-
+                    $myQuota->quota = $this->calculatePartialCuota($adherent->quota, $myQuota->quota_freq, $myQuota->date_payment);
                     $myQuota->update($user);
                 }
                 else
@@ -267,6 +264,7 @@ class QuotaManagement
                     $adherent->update($user); //TODO: in one sql transaction would be nicer
                 }
             }
+            $result = NULL;
         }
         $my_adherents = $new_my_adherents;
         return $error;
