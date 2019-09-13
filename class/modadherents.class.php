@@ -317,7 +317,12 @@ class ModAdherents extends CommonObject
 
 		$sql = 'SELECT';
 		$sql .= ' t.rowid';
-		// TODO Get all fields
+        $sql .= ', t.ref';
+        $sql .= ', t.status';
+        $sql .= ', t.quota_type';
+        $sql .= ', t.quota';
+        $sql .= ', t.quota_freq';
+        $sql .= ', t.date_last_quota';
 		$sql .= ' FROM ' . MAIN_DB_PREFIX . $this->table_element. ' as t';
 		$sql .= ' WHERE t.rowid >= 0 ';
 		// Manage filter
@@ -368,7 +373,12 @@ class ModAdherents extends CommonObject
 				$record = new self($this->db);
 
 				$record->id = $obj->rowid;
-				// TODO Get other fields
+				// Get other fields
+ 				$record->status = $obj->status;
+                $record->quota_type = $obj->quota_type;
+                $record->quota = $obj->quota;
+                $record->quota_freq = $obj->quota_freq;
+                $record->date_last_quota = $obj->date_last_quota;
 
 				//var_dump($record->id);
 				$records[$record->id] = $record;
