@@ -715,8 +715,8 @@ class Quota extends CommonObject
         $adherent_month = (int)date('m', $from_date);
         $adherent_year =  (int)date('Y', $from_date);
 
-        $sql = 'INSERT IGNORE INTO '. MAIN_DB_PREFIX . $this->table_element. ' as t';
-        $sql .=' (t.ref, t.quota, t.quota_freq, t.date_quota) VALUES';
+        $sql = 'INSERT IGNORE INTO '. $this->table_element.;
+        $sql .=' (ref, quota, quota_freq, date_quota) VALUES';
         $first_values = 1;
         $done = 0;
          do
@@ -739,7 +739,7 @@ class Quota extends CommonObject
 
             if($to_create)
             {                
-                $from_date = strtotime("$adherent_year-$adherent_month-$now_day $now_hour:$now_min:$now_sec");
+                $from_date = date('Y-m-d H:i:s',strtotime($adherent_year.'-'.$adherent_month.'-'.$now_day.' '.$now_hour.':'.$now_min.':'.$now_sec));
                 if($first_values)
                 {
                     $first_values = 0;
