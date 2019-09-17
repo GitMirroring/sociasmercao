@@ -323,6 +323,7 @@ class ModAdherents extends CommonObject
         $sql .= ', t.quota';
         $sql .= ', t.quota_freq';
         $sql .= ', t.date_last_quota';
+        $sql .= ', t.date_creation';
 		$sql .= ' FROM ' . MAIN_DB_PREFIX . $this->table_element. ' as t';
 		$sql .= ' WHERE t.rowid >= 0 ';
 		// Manage filter
@@ -380,6 +381,7 @@ class ModAdherents extends CommonObject
                 $record->quota = $obj->quota;
                 $record->quota_freq = $obj->quota_freq;
                 $record->date_last_quota = $obj->date_last_quota;
+                $record->date_creation = $obj->date_creation;
 
 				//var_dump($record->id);
 				$records[$record->id] = $record;

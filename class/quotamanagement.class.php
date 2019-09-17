@@ -233,7 +233,7 @@ class QuotaManagement
                 {
                     if(!$adherent->date_creation)
                     {
-                        $adherent->date_creation = date("Y-m-d H:i:s");                        
+                        $adherent->date_creation = "2016-12-12 01:01:01"; //TODO: what to do with a non creation date user?                        
                     }
                     $adherent->date_last_quota = $adherent->date_creation;
                 }               
