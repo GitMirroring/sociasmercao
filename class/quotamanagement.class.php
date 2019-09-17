@@ -236,7 +236,8 @@ class QuotaManagement
                         $adherent->date_creation = "2016-12-12 01:01:01"; //TODO: what to do with a non creation date user?                        
                     }
                     $adherent->date_last_quota = $adherent->date_creation;
-                }               
+                }
+                dol_syslog('adherent last quota:'.$adherent->date_last_quota, LOG_DEBUG);
                 $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);
                 //$adherent->upgradeStatus($num_quotas); TODO
                 $adherent->update($user); //TODO: in one sql transaction would be nicer               
