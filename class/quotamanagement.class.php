@@ -260,8 +260,7 @@ class QuotaManagement
                 else
                 {
                     $adherent->date_last_quota = $myQuota->$date_quota;
-                    if($myQuota->createQuotas($adherent))
-                        $adherent->date_last_quota = date("Y-m-d H:i:s");
+                    $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);                       
                     $adherent->update($user); //TODO: in one sql transaction would be nicer
                 }
             }
