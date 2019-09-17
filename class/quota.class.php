@@ -709,7 +709,7 @@ class Quota extends CommonObject
         $now_year = (int)date("Y");
         $now_day = date("d");
         $now_hour = date("h");
-        $now_min = date("m");
+        $now_min = date("i");
         $now_sec = date("s");
         
         $adherent_month = (int)date('m', $from_date);
@@ -739,7 +739,7 @@ class Quota extends CommonObject
 
             if($to_create)
             {                
-                $from_date = date('Y-m-d H:i:s',strtotime($adherent_year.'-'.$adherent_month.'-'.$now_day.' '.$now_hour.':'.$now_min.':'.$now_sec));
+                $from_date = $adherent_year.'-'.$adherent_month.'-'.$now_day.' '.$now_hour.':'.$now_min.':'.$now_sec;
                 if($first_values)
                 {
                     $first_values = 0;
