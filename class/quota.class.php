@@ -712,8 +712,8 @@ class Quota extends CommonObject
         $now_min = date("i");
         $now_sec = date("s");
         
-        $adherent_month = (int)date('m', $from_date);
-        $adherent_year =  (int)date('Y', $from_date);
+        $adherent_month = (int)date('m', strtotime($from_date));
+        $adherent_year =  (int)date('Y', strtotime($from_date));
 
         $sql = 'INSERT IGNORE INTO '. $this->table_element;
         $sql .=' (ref, quota, quota_freq, date_quota) VALUES';
@@ -753,7 +753,7 @@ class Quota extends CommonObject
             }
             
         }
-         while(($now_month > $adherent_month && $now_year > $adherent_year));
+         while(strtotime($now_year.'-'.$now_month.'-01') > strtotime($adherent_year.'-'.$adherent_month.'-01'));
          if($num_quotas)
              $this->db->query($sql);
          return $num_quotas;
