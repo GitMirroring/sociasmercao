@@ -180,25 +180,25 @@ class QuotaManagement
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
                 
                 //define wich quotas to upgrade
-                if(in_array($month, $trimonth_array)):
+                if(in_array($month, $trimonth_array))
                     $update_3monthly_quotas = TRUE;
-                else:
+                else
                     $update_3monthly_quotas = FALSE;
                 
-                if(in_array($month, $sexmonth_array)):
+                if(in_array($month, $sexmonth_array))
                     $update_6monthly_quotas = TRUE;
-                else:
+                else
                     $update_6monthly_quotas = FALSE;
                 
-                if($month == 1):
+                if($month == 1)
                     $update_yearly_quotas = TRUE;
-                else:
+                else
                     $update_yearly_quotas = FALSE;                  
                 
                 //quotas upgrading
                 $error = $this->upgradeQuotas($my_adherents, $update_3monthly_quotas, $update_6monthly_quotas, $update_yearly_quotas);
 
-                if ($error == 0):
+                if ($error == 0)
                     $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
             }                
         }
