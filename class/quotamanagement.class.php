@@ -178,20 +178,18 @@ class QuotaManagement
                 //select all adherents ordered by quota_freq
                 $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
-                dol_syslog('preparing month evaluation: $month ='.$month, LOG_DEBUG);
-                //define wich quotas to upgrade
-                if(in_array($month, $trimonth_array))
+                 
+                //define wich quotas to upgrade                
+                if(in_array((int)date('m'), $trimonth_array))
                 {
                     $update_3monthly_quotas = TRUE;
-                    
                 }
                 else
                 {
                     $update_3monthly_quotas = FALSE;
                 }
-                dol_syslog('$3month = '.($update_3monthly_quotas?TRUE:FALSE), LOG_DEBUG);
                 
-                if(in_array($month, $sexmonth_array))
+                if(in_array((int)date('m'), $sexmonth_array))
                 {
                     $update_6monthly_quotas = TRUE;
                 }
@@ -199,9 +197,8 @@ class QuotaManagement
                 {
                     $update_6monthly_quotas = FALSE;
                 }
-                dol_syslog('$6month = '.($update_6monthly_quotas?TRUE:FALSE), LOG_DEBUG);
                                 
-                if($month == 1)
+                if((int)date('m') == 1)
                 {
                     $update_yearly_quotas = TRUE;
                 }
@@ -209,7 +206,6 @@ class QuotaManagement
                 {
                     $update_yearly_quotas = FALSE;
                 }
-                dol_syslog('$yearlymonth = '.($update_yearly_quotas?TRUE:FALSE), LOG_DEBUG);
                 
                 //quotas upgrading
                 $error = $this->upgradeQuotas($my_adherents, $update_3monthly_quotas, $update_6monthly_quotas, $update_yearly_quotas);
