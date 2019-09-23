@@ -719,26 +719,28 @@ class Quota extends CommonObject
         $sql .=' (ref, quota, quota_freq, date_quota) VALUES';
         $first_values = 1;
         $done = 0;
-         do
+        do
         {
-            $adherent_month++;
-            $to_create = 0;
-            if($adherent_month > 11)
+            if($quota_freq == 0):
+                $adherent_month++;
+            if($quota_freq == 1):
+                $adherent_month = $adherent_month+3;
+            if($quota_freq == 2):
+                $adherent_month = $adherent_month+6;
+            if($quota_freq == 3)
             {
                 $adherent_month = 1;
                 $adherent_year++;
             }
-            if($quota_freq == 0) //monthly
-                $to_create = 1;            
-            if(($quota_freq == 1) && in_array($adherent_month, $trimonth_array)) //3monthly
-                $to_create = 1;
-            if(($quota_freq == 2) && in_array($adherent_month, $sexmonth_array))  //6monthly
-                $to_create = 1;
-            if(($quota_freq == 3) && ($adherent_month == 1))  //yearly
-                $to_create = 1;
-
+            $to_create = 1;
+            if($adherent_month > 12)
+            {
+                $adherent_month = 1;
+                $adherent_year++;
+            }
+ 
             if($to_create)
-            {                
+            {
                 $from_date = $adherent_year.'-'.$adherent_month.'-'.$now_day.' '.$now_hour.':'.$now_min.':'.$now_sec;
                 if($first_values)
                 {
@@ -753,10 +755,10 @@ class Quota extends CommonObject
             }
             
         }
-         while(strtotime($now_year.'-'.$now_month.'-01') > strtotime($adherent_year.'-'.$adherent_month.'-01'));
-         if($num_quotas)
-             $this->db->query($sql);
-         return $num_quotas;
+        while(strtotime($now_year.'-'.$now_month.'-01') > strtotime($adherent_year.'-'.$adherent_month.'-01'));
+        if($num_quotas):
+            $this->db->query($sql);
+        return $num_quotas;
 	}
        /**
 	 * Function for returning true if quota is in the last period of quoting

@@ -178,25 +178,28 @@ class QuotaManagement
                 //select all adherents ordered by quota_freq
                 $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
-                //monthly quotas upgrade
-                $error = $this->upgradeMonthly($my_adherents);
-                //every trhee months quotas?
-                if(in_array($month, $trimonth_array))
-                {
-                    //$error = upgrade3Monthly($my_adherents);
-                    //every six months quotas?
-                    if(in_array($month, $sexmonth_array))
-                    {
-                        //$error = upgrade6Monthly($my_adherents);
-                        //every year quotas?
-                        if($month == 1)
-                        {                     
-                            //$error = upgradeYearly($my_adherents);
-                        }
-                    }
-                }
-                $error = 0;
-                $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
+                
+                //define wich quotas to upgrade
+                if(in_array($month, $trimonth_array)):
+                    $update_3monthly_quotas = TRUE;
+                else:
+                    $update_3monthly_quotas = FALSE;
+                
+                if(in_array($month, $sexmonth_array)):
+                    $update_6monthly_quotas = TRUE;
+                else:
+                    $update_6monthly_quotas = FALSE;
+                
+                if($month == 1):
+                    $update_yearly_quotas = TRUE;
+                else:
+                    $update_yearly_quotas = FALSE;                  
+                
+                //quotas upgrading
+                $error = $this->upgradeQuotas($my_adherents, $update_3monthly_quotas, $update_6monthly_quotas, $update_yearly_quotas);
+
+                if ($error == 0):
+                    $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
             }                
         }
 		return $error;
@@ -205,10 +208,13 @@ class QuotaManagement
     /**
 	 * Function for upgrading monthly quotas
 	 * @param array(modAdherent) array with all adherents to process, passed by reference as we modify it and cut it with all already procesed adherents removed.
+     * @param bool upgrade 3 monthly quotas
+     * @param bool upgrade 6 monthly quotas
+     * @param bool upgrade yearly quotas
 	 *
 	 * @return  int error  0 ok,  <> 0 if error.
 	 */
-	public function upgradeMonthly(&$my_adherents)
+	public function upgradeMonthly(&$my_adherents, $updt3monthly, $updt6monthly, $updtyearly)
 	{
 		//to be executed every day
 		global $conf, $langs, $db, $user;
@@ -218,11 +224,14 @@ class QuotaManagement
         foreach ($my_adherents as $index => $adherent)
         {
             dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id, LOG_DEBUG);
-            if($adherent->quota_freq != 0)
-            {
-                $new_my_adherents = array_slice($my_adherents, $index);
+            //checking if we are upgrading monthly quotas or also 3monthly, 6monthly or yearly quotas
+            if($adherent->quota_freq == 1 && $updt3monthly == FALSE)
                 break 1;
-            }
+            if($adherent->quota_freq == 2 && $updt6monthly == FALSE)
+                break 1;
+            if($adherent->quota_freq == 3 && $updtyearly == FALSE)
+                break 1;
+
             //getting las quota of adherent
             $myQuota = new quota($db);
             $result = $myQuota->fetchLast(NULL, $adherent->ref);
@@ -239,8 +248,12 @@ class QuotaManagement
                 }
                 dol_syslog('adherent last quota:'.$adherent->date_last_quota, LOG_DEBUG);
                 $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);
-                //$adherent->upgradeStatus($num_quotas); TODO
-                $adherent->update($user); //TODO: in one sql transaction would be nicer               
+
+                if($num_quotas <>0)
+                {
+                    //$adherent->upgradeStatus($num_quotas); TODO                  
+                    $adherent->update($user); //TODO: in one sql transaction would be nicer
+                }
             }
             else //if last quota found
             {
@@ -261,8 +274,13 @@ class QuotaManagement
                 else
                 {
                     $adherent->date_last_quota = $myQuota->$date_quota;
-                    $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);                       
-                    $adherent->update($user); //TODO: in one sql transaction would be nicer
+                    $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);                       
+
+                    if($num_quotas <>0)
+                    {
+                        //$adherent->upgradeStatus($num_quotas); TODO                  
+                        $adherent->update($user); //TODO: in one sql transaction would be nicer
+                    }
                 }
             }
             $result = NULL;
@@ -271,6 +289,3 @@ class QuotaManagement
         return $error;
 	}
 }
-
-
-
