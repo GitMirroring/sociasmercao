@@ -721,12 +721,18 @@ class Quota extends CommonObject
         $done = 0;
         do
         {
-            if($quota_freq == 0):
+            if($quota_freq == 0)
+            {
                 $adherent_month++;
-            if($quota_freq == 1):
+            }
+            if($quota_freq == 1)
+            {
                 $adherent_month = $adherent_month+3;
-            if($quota_freq == 2):
+            }
+            if($quota_freq == 2)
+            {
                 $adherent_month = $adherent_month+6;
+            }
             if($quota_freq == 3)
             {
                 $adherent_month = 1;
@@ -756,8 +762,10 @@ class Quota extends CommonObject
             
         }
         while(strtotime($now_year.'-'.$now_month.'-01') > strtotime($adherent_year.'-'.$adherent_month.'-01'));
-        if($num_quotas):
+        if($num_quotas)
+        {
             $this->db->query($sql);
+        }
         return $num_quotas;
 	}
        /**
