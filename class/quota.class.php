@@ -738,12 +738,15 @@ class Quota extends CommonObject
                 $adherent_month = 1;
                 $adherent_year++;
             }
-            $to_create = 1;
+
             if($adherent_month > 12)
             {
                 $adherent_month = 1;
                 $adherent_year++;
             }
+            $to_create = 1;
+            if(strtotime($now_year.'-'.$now_month.'-01') < strtotime($adherent_year.'-'.$adherent_month.'-01'))
+                $to_create = 0;
  
             if($to_create)
             {

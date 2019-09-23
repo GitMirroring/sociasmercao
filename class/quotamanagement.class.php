@@ -280,7 +280,17 @@ class QuotaManagement
 
                 if($num_quotas <>0)
                 {
-                    //$adherent->upgradeStatus($num_quotas); TODO                  
+                    if($adherent->status <> -1)
+                    {
+                        if($num_quotas == 1)
+                        {
+                            $adherent->status = 0;
+                        }
+                        if($num_quotas > 1)
+                        {
+                            $adherent->status = 2;
+                        }
+                    }
                     $adherent->update($user); //TODO: in one sql transaction would be nicer
                 }
             }
@@ -307,7 +317,17 @@ class QuotaManagement
 
                     if($num_quotas <>0)
                     {
-                        //$adherent->upgradeStatus($num_quotas); TODO                  
+                        if($adherent->status <> -1)
+                        {
+                            if($num_quotas == 1)
+                            {
+                                $adherent->status = 0;
+                            }
+                            if($num_quotas > 1)
+                            {
+                                $adherent->status = 2;
+                            }
+                        }
                         $adherent->update($user); //TODO: in one sql transaction would be nicer
                     }
                 }
