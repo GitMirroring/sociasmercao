@@ -244,19 +244,19 @@ class QuotaManagement
             //checking if we are upgrading monthly quotas or also 3monthly, 6monthly or yearly quotas
             if($adherent->quota_freq == 1)
             {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updt3monthly?'TRUE!':'FALSE!'), LOG_DEBUG);
+                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updt3monthly == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
                 if($updt3monthly == FALSE)
                     break 1;
             }
             if($adherent->quota_freq == 2)
             {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updt6monthly?'TRUE!':'FALSE!'), LOG_DEBUG);
+                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updt6monthly == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
                 if($updt6monthly == FALSE)
                     break 1;
             }
             if($adherent->quota_freq == 3)
             {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updtyearly?'TRUE!':'FALSE!'), LOG_DEBUG);
+                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updtyearly == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
                 if($updtyearly == FALSE)
                     break 1;
             }
