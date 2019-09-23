@@ -220,7 +220,7 @@ class QuotaManagement
 	}
 
     /**
-	 * Function for upgrading monthly quotas
+	 * Function for upgrading adherents quotas
 	 * @param array(modAdherent) array with all adherents to process, passed by reference as we modify it and cut it with all already procesed adherents removed.
      * @param bool upgrade 3 monthly quotas
      * @param bool upgrade 6 monthly quotas
@@ -228,7 +228,7 @@ class QuotaManagement
 	 *
 	 * @return  int error  0 ok,  <> 0 if error.
 	 */
-	public function upgradeMonthly(&$my_adherents, $updt3monthly, $updt6monthly, $updtyearly)
+	public function upgradeQuotas(&$my_adherents, $updt3monthly, $updt6monthly, $updtyearly)
 	{
 		//to be executed every day
 		global $conf, $langs, $db, $user;
