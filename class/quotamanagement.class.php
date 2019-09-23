@@ -181,25 +181,39 @@ class QuotaManagement
                 
                 //define wich quotas to upgrade
                 if(in_array($month, $trimonth_array))
+                {
                     $update_3monthly_quotas = TRUE;
+                }
                 else
+                {
                     $update_3monthly_quotas = FALSE;
+                }
                 
                 if(in_array($month, $sexmonth_array))
+                {
                     $update_6monthly_quotas = TRUE;
+                }
                 else
+                {
                     $update_6monthly_quotas = FALSE;
+                }
                 
                 if($month == 1)
+                {
                     $update_yearly_quotas = TRUE;
+                }
                 else
-                    $update_yearly_quotas = FALSE;                  
+                {
+                    $update_yearly_quotas = FALSE;
+                }
                 
                 //quotas upgrading
                 $error = $this->upgradeQuotas($my_adherents, $update_3monthly_quotas, $update_6monthly_quotas, $update_yearly_quotas);
 
-                if ($error == 0)
+                if($error == 0)
+                {
                     $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
+                }
             }                
         }
 		return $error;
