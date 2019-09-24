@@ -715,7 +715,7 @@ class Quota extends CommonObject
         $adherent_month = (int)date('m', strtotime($from_date));
         $adherent_year =  (int)date('Y', strtotime($from_date));
 
-        $sql = 'INSERT IGNORE INTO '. $this->table_element;
+        $sql = 'INSERT IGNORE INTO llx_'. $this->table_element;
         $sql .=' (ref, quota, quota_freq, date_quota) VALUES';
         $first_values = 1;
         $done = 0;
