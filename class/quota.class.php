@@ -783,7 +783,7 @@ class Quota extends CommonObject
 
         if($this->date_quota)
         {
-            $interval = date_diff($this->date_quota, date('Y-m-d h:i:s'));
+            $interval = date_diff(date('Y-m-d h:i:s',strtotime($this->date_quota)), date('Y-m-d h:i:s'));
             $interval_months = $interval->m + $interval->y*12;
 
             if($this->quota_freq == 0 &&  $interval_months == 0)                          
