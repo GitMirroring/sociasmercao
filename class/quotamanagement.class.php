@@ -178,9 +178,11 @@ class QuotaManagement
                 //select all adherents ordered by quota_freq
                 $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
+                //debug tag for forcing quota upgrading
+                $force_updating = NULL;
                  
                 //define wich quotas to upgrade                
-                if(in_array((int)date('m'), $trimonth_array))
+                if(in_array((int)date('m'), $trimonth_array)|| $force_updating)
                 {
                     $update_3monthly_quotas = TRUE;
                 }
@@ -189,7 +191,7 @@ class QuotaManagement
                     $update_3monthly_quotas = FALSE;
                 }
                 
-                if(in_array((int)date('m'), $sexmonth_array))
+                if(in_array((int)date('m'), $sexmonth_array)|| $force_updating)
                 {
                     $update_6monthly_quotas = TRUE;
                 }
@@ -198,7 +200,7 @@ class QuotaManagement
                     $update_6monthly_quotas = FALSE;
                 }
                                 
-                if((int)date('m') == 1)
+                if((int)date('m') == 1 || $force_updating)
                 {
                     $update_yearly_quotas = TRUE;
                 }
@@ -209,7 +211,7 @@ class QuotaManagement
                 
                 //quotas upgrading
                 $error = $this->upgradeQuotas($my_adherents, $update_3monthly_quotas, $update_6monthly_quotas, $update_yearly_quotas);
-
+                
                 if($error == 0)
                 {
                     $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
