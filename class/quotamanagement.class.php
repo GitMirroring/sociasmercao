@@ -179,7 +179,7 @@ class QuotaManagement
                 $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
                 //debug tag for forcing quota upgrading
-                $force_updating = NULL;
+                $force_updating = TRUE;
                  
                 //define wich quotas to upgrade                
                 if(in_array((int)date('m'), $trimonth_array)|| $force_updating)
