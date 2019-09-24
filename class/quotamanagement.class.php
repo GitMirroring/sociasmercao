@@ -28,6 +28,7 @@
 //require_once DOL_DOCUMENT_ROOT . '/product/class/product.class.php';
 require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/quota.class.php';
 require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/modadherents.class.php';
+require_once DOL_DOCUMENT_ROOT . "/core/lib/admin.lib.php";
 
 /**
  * Class for Quotas
@@ -215,6 +216,7 @@ class QuotaManagement
                 if($error == 0)
                 {
                     $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
+                    dolibarr_set_const($db, 'cronJobQuotaLastDate', $conf->global->cronJobQuotaLastDate);
                 }
             }                
         }
