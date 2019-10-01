@@ -204,7 +204,7 @@ $now=dol_now();
 
 //$help_url="EN:Module_MyObject|FR:Module_MyObject_FR|ES:Módulo_MyObject";
 $help_url='';
-$title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("Movements"));
+$title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("Quotas"));
 
 
 // Build and execute select
