@@ -71,6 +71,7 @@ NewPaymentFromCredit = Nueva compra en tienda
 NewDepositToCredit = Nuevo depósito en cuenta
 ##quotaManagement
 QuotaManagement = Gestión de cuotas
+ListQuotas = Listado de cuotas
 QuotaToPay = Cuota a pagar
 DateQuota = Fecha de cuota
 
