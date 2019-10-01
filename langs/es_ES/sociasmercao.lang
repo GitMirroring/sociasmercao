@@ -74,6 +74,7 @@ QuotaManagement = Gestión de cuotas
 ListQuotas = Listado de cuotas
 QuotaToPay = Cuota a pagar
 DateQuota = Fecha de cuota
+Quotas = Cuotas
 
 # new fields, in members forms
 
