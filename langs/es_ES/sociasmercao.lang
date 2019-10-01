@@ -52,10 +52,13 @@ MyWidget = My widget
 MyWidgetDescription = My widget description
 
 #status labels
-Disabled = inhabilitado
+Disabled = inhabilitada
 NoDelay = al día
 Delay = retraso
 LongDelay = retraso largo
+Paid = pagada
+ParciallyPaid = parcialmente pagada
+Unpaid = sin pagar
 
 # TABS
 ##list adherents
