@@ -419,12 +419,12 @@ class ModAdherents extends CommonObject
         $my_adherent = new adherent($this->db);
       
 		$sql = 'SELECT ';
-        $sql .= ' rowid';
-		$sql .= ', firstname';
-        $sql .= ', lastname';
-		$sql .= ' FROM ' . MAIN_DB_PREFIX . $my_adherent->table_element;
+        $sql .= ' t.rowid';
+		$sql .= ', t.firstname';
+        $sql .= ', t.lastname';
+		$sql .= ' FROM ' . MAIN_DB_PREFIX . $my_adherent->table_element . ' as t';
         $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . $this->table_element;
-        $sql .= ' ON ' .  MAIN_DB_PREFIX . $my_adherent->table_element . '.rowid = CAST(' . MAIN_DB_PREFIX . $this->table_element . 'ref AS INT)';
+        $sql .= ' ON ' .  MAIN_DB_PREFIX . $my_adherent->table_element . '.rowid = CAST(' . MAIN_DB_PREFIX . $this->table_element . '.ref AS INT)';
 		$sql .= ' WHERE '. MAIN_DB_PREFIX . $this->table_element . '.status  >= 0 ';
        
 		// Manage filter
