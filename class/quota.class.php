@@ -476,11 +476,11 @@ class Quota extends CommonObject
 
         $result = '';
 
-        $label = '<u>' . $langs->trans("MyObject") . '</u>';
+        $label = '<u>' . $langs->trans("Adherent") . '</u>';
         $label.= '<br>';
         $label.= '<b>' . $langs->trans('Ref') . ':</b> ' . $this->ref;
 
-        $url = dol_buildpath('/mymodule/myobject_card.php',1).'?id='.$this->id;
+        $url = dol_buildpath('/adherents/card.php',1).'?id='.$this->id;
 
         if ($option != 'nolink')
         {
