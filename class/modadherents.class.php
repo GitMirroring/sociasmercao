@@ -424,7 +424,7 @@ class ModAdherents extends CommonObject
         $sql .= ', t.lastname';
 		$sql .= ' FROM ' . MAIN_DB_PREFIX . $my_adherent->table_element . ' as t';
         $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . $this->table_element;
-        $sql .= ' ON ' .  MAIN_DB_PREFIX . $my_adherent->table_element . '.rowid = CAST(' . MAIN_DB_PREFIX . $this->table_element . '.ref AS INT)';
+        $sql .= ' ON t.rowid = CAST(' . MAIN_DB_PREFIX . $this->table_element . '.ref AS INT)';
 		$sql .= ' WHERE '. MAIN_DB_PREFIX . $this->table_element . '.status  >= 0 ';
        
 		// Manage filter
