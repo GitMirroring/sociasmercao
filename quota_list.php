@@ -98,7 +98,7 @@ $pagenext = $page + 1;
 $object = new Quota($db);
 $extrafields = new ExtraFields($db);
 $other_object = new ModAdherents($db);
-$my_adherents = $other_object->fetchAllAdherentsNames('ASC','firstname');
+$my_adherents = $other_object->fetchAllAdherentsNames('ASC','lastname');
 $diroutputmassaction = $conf->movements->dir_output . '/temp/massgeneration/'.$user->id;
 $hookmanager->initHooks(array('myobjectlist'));     // Note that conf->hooks_modules contains array
 // Fetch optionals attributes and labels
@@ -210,7 +210,23 @@ $help_url='';
 $title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("Quotas"));
 
 // adherent selection menu
+if($id)
+{
+   
+}
 
+print '<table class="border" width="100%">'."\n";
+//search by member number
+print '<tr><td>'.$langs->trans("Number").'</td><td><input type="number" name="id" size="10" step="1" min="1" value="'.$id.'"></td>';
+print '<td><input type="submit" class="button" name="search_num" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
+print '</tr>'."\n";
+print '</table>'."\n";
+// search by member lastname, firstname
+print '<tr><td>'.$langs->trans("Member").'</td><td>';
+print $form->selectarray("member_name", $my_adherents, ($id?$my_adherents[$id]:$my_adherents[1])) . '</td>';
+print '<td><input type="submit" class="button" name="search_member" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
+print "</tr> \n";
+print '</table>'."\n";
 
 // Build and execute select
 // --------------------------------------------------------------------
