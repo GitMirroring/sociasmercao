@@ -202,7 +202,7 @@ if (empty($reshook))
 /*
  * View
  */
-if( $search_member == 'search_by_name')
+if( $search_member == 'Load')
 {
     print $search_member . "\n";
     print $member_name . "\n";
