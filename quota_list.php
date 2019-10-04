@@ -557,13 +557,12 @@ while ($i < min($num, $limit))
 			elseif (in_array($val['type'], array('date','datetime','timestamp'))) print $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
 			else
             {
+                $field_value = $obj->$key;
                 if($key == 'ref')
                 {
-                    print $val . "\n";
-                    $val = $my_adherents[$val]->id . ' - ' . $my_adherents[$val]->lastname . ' ' . $my_adherents[$val]->firstname;
-                    print $val;
+                    $field_value = $my_adherents[$obj->$key]->id . ' - ' . $my_adherents[$obj->$key]->lastname . ' ' . $my_adherents[$obj->$key]->firstname;
                 }
-                print $object->showOutputField($val, $key, $obj->$key, '');
+                print $object->showOutputField($val, $key, $field_value, '');
             }
 			print '</td>';
 			if (! $i) $totalarray['nbfield']++;
