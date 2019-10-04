@@ -206,6 +206,7 @@ if (empty($reshook))
 if( $search_member == $langs->trans("Load"))
 {
     $id = (int)$search_member;
+    print $search_member . "\n";
 }
 print $id . "\n";
 
