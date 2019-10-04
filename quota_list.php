@@ -245,7 +245,7 @@ foreach($search as $key => $val)
 //$id member filtering
 if($id)
 {
-    $sql .= ' AND t.ref == '.$id';
+    $sql .= ' AND t.ref == '.$id;
 }
 if ($search_all) $sql.= natural_search(array_keys($fieldstosearchall), $search_all);
 // Add where from extra fields
