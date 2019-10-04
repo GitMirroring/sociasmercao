@@ -97,8 +97,8 @@ $pagenext = $page + 1;
 // Initialize technical objects
 $object = new Quota($db);
 $extrafields = new ExtraFields($db);
-$object = new ModAdherents($db);
-$my_adherents = $object->fetchAllAdherentsNames('ASC','firstname');
+$other_object = new ModAdherents($db);
+$my_adherents = $other_object->fetchAllAdherentsNames('ASC','firstname');
 $diroutputmassaction = $conf->movements->dir_output . '/temp/massgeneration/'.$user->id;
 $hookmanager->initHooks(array('myobjectlist'));     // Note that conf->hooks_modules contains array
 // Fetch optionals attributes and labels
