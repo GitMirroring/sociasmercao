@@ -321,20 +321,6 @@ jQuery(document).ready(function() {
 });
 </script>';
 
-// adherent selection menu
-print '<table class="border" width="100%">'."\n";
-//search by member number
-print '<tr><td>'.$langs->trans("Number").'</td><td><input type="number" name="id" size="10" step="1" min="1" value="'.$id.'"></td>';
-print '<td><input type="submit" class="button" name="search_num" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
-print '</tr>'."\n";
-print '</table>'."\n";
-// search by member lastname, firstname
-print '<tr><td>'.$langs->trans("Member").'</td><td>';
-print $form->selectarray("member_name", $my_adherents, ($id?$my_adherents[$id]:$my_adherents[1])) . '</td>';
-print '<td><input type="submit" class="button" name="search_member" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
-print "</tr> \n";
-print '</table>'."\n";
-
 $arrayofselected=is_array($toselect)?$toselect:array();
 
 $param='';
@@ -367,6 +353,20 @@ print '<input type="hidden" name="sortfield" value="'.$sortfield.'">';
 print '<input type="hidden" name="sortorder" value="'.$sortorder.'">';
 print '<input type="hidden" name="page" value="'.$page.'">';
 print '<input type="hidden" name="contextpage" value="'.$contextpage.'">';
+
+// adherent selection menu
+print '<table class="border" width="100%">'."\n";
+//search by member number
+print '<tr><td>'.$langs->trans("Number").'</td><td><input type="number" name="id" size="10" step="1" min="1" value="'.$id.'"></td>';
+print '<td><input type="submit" class="button" name="search_num" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
+print '</tr>'."\n";
+print '</table>'."\n";
+// search by member lastname, firstname
+print '<tr><td>'.$langs->trans("Member").'</td><td>';
+print $form->selectarray("member_name", $my_adherents, ($id?$my_adherents[$id]:$my_adherents[1])) . '</td>';
+print '<td><input type="submit" class="button" name="search_member" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
+print "</tr> \n";
+print '</table>'."\n";
 
 $newcardbutton='';
 //if ($user->rights->mymodule->creer)
