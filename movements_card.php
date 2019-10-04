@@ -59,10 +59,11 @@ if (! $res) die("Include of main fails");
 
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formcompany.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
-dol_include_once('/sociasmercao/class/movements.class.php');
-dol_include_once('/sociasmercao/class/modadherents.class.php');
-dol_include_once('/adherents/class/adherent.class.php');
-//dol_include_once('/sociasmercao/lib/sociasmercao_modadherents.lib.php');
+require_once DOL_DOCUMENT_ROOT.'/adherents/class/adherent.class.php';
+
+// load mymodule libraries
+require_once __DIR__ . '/class/modadherent.class.php';
+require_once __DIR__ . '/class/movements.class.php';
 
 // Load translation files required by the page
 $langs->loadLangs(array("sociasmercao@sociasmercao","other"));
