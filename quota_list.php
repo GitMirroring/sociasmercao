@@ -357,11 +357,10 @@ print '<input type="hidden" name="contextpage" value="'.$contextpage.'">';
 // adherent selection menu
 print '<table class="border" width="100%">'."\n";
 //search by member number
-print '<tr><td>'.$langs->trans("Number").'</td><td><input type="number" name="id" size="10" step="1" min="1" value="'.($id?$id:1).'"></td>';
+print '<tr><td>'.$langs->trans("Number").'</td><td><';
+print 'input type="number" name="id" size="10" step="1" min="1" value="'.($id?$id:1).'"></td>';
 print '<td><input type="submit" class="button" name="search_num" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
 print '</tr>'."\n";
-print '</table>'."\n";
-
 
 function adherent_info($n)
 {
