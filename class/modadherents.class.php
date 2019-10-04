@@ -27,7 +27,7 @@ require_once DOL_DOCUMENT_ROOT . '/adherents/class/adherent.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/societe/class/societe.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/product/class/product.class.php';
 
-require_once __DIR__ . '/class/movements.class.php';
+require_once __DIR__ . '/movements.class.php';
 /**
  * Class for modadherents
  */
