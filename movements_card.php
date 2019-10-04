@@ -62,7 +62,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
 require_once DOL_DOCUMENT_ROOT.'/adherents/class/adherent.class.php';
 
 // load mymodule libraries
-require_once __DIR__ . '/class/modadherent.class.php';
+require_once __DIR__ . '/class/modadherents.class.php';
 require_once __DIR__ . '/class/movements.class.php';
 
 // Load translation files required by the page
