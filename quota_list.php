@@ -357,13 +357,22 @@ print '<input type="hidden" name="contextpage" value="'.$contextpage.'">';
 // adherent selection menu
 print '<table class="border" width="100%">'."\n";
 //search by member number
-print '<tr><td>'.$langs->trans("Number").'</td><td><input type="number" name="id" size="10" step="1" min="1" value="'.$id.'"></td>';
+print '<tr><td>'.$langs->trans("Number").'</td><td><input type="number" name="id" size="10" step="1" min="1" value="'.($id?$id:1).'"></td>';
 print '<td><input type="submit" class="button" name="search_num" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
 print '</tr>'."\n";
 print '</table>'."\n";
+
+
+function adherent_info($n)
+{
+    return ($n->lastname. ' '. $n->firstname . ' - ' . $n->id);
+}
+
+$form_adherents = array_map('adherent_info', $my_adherents);
+
 // search by member lastname, firstname
 print '<tr><td>'.$langs->trans("Member").'</td><td>';
-print $form->selectarray("member_name", $my_adherents, ($id?$my_adherents[$id]:$my_adherents[1])) . '</td>';
+print $form->selectarray("member_name", $form_adherents, $form_adherents[1]) . '</td>';
 print '<td><input type="submit" class="button" name="search_member" value="'.dol_escape_htmltag($langs->trans("Carga")).'"> </td>';
 print "</tr> \n";
 print '</table>'."\n";
