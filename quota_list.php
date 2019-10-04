@@ -559,6 +559,7 @@ while ($i < min($num, $limit))
             {
                 if($key == 'ref')
                 {
+                    print $val . "\n";
                     $val = $my_adherents[$val]->id . ' - ' . $my_adherents[$val]->lastname . ' ' . $my_adherents[$val]->firstname;
                     print $val;
                 }
