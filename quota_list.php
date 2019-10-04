@@ -382,7 +382,7 @@ $form_adherents = array_map('adherent_info', $my_adherents);
 
 // search by member lastname, firstname
 print '<tr><td>'.$langs->trans("Member").'</td><td>';
-print $form->selectarray("member_name", $form_adherents, ($id:$form_adherents[$id]:$form_Adherents[1])) . '</td>';
+print $form->selectarray("member_name", $form_adherents, ($id?$form_adherents[$id]:$form_Adherents[1])) . '</td>';
 print '<td><input type="submit" class="button" name="search_member" value="'.$langs->trans("Load").'"> </td>';
 print "</tr> \n";
 print '</table>'."\n";
