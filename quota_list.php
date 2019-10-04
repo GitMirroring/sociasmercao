@@ -558,7 +558,10 @@ while ($i < min($num, $limit))
 			else
             {
                 if($key == 'ref')
+                {
                     $val = $my_adherents[$val]->id . ' - ' . $my_adherents[$val]->lastname . ' ' . $my_adherents[$val]->firstname;
+                    print $val;
+                }
                 print $object->showOutputField($val, $key, $obj->$key, '');
             }
 			print '</td>';
