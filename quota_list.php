@@ -561,6 +561,7 @@ while ($i < min($num, $limit))
                 if($key == 'ref')
                 {
                     $field_value = $my_adherents[$obj->$key]->id . ' - ' . $my_adherents[$obj->$key]->lastname . ' ' . $my_adherents[$obj->$key]->firstname;
+                    print $field_value;
                 }
                 print $object->showOutputField($val, $key, $field_value, '');
             }
