@@ -366,7 +366,7 @@ print '<table class="border" width="100%">'."\n";
 //search by member number
 print '<tr><td>'.$langs->trans("Number").'</td><td><';
 print 'input type="number" name="id" size="10" step="1" min="1" value="'.($id?$id:1).'"></td>';
-print '<td><input type="submit" class="button" name="search_num" value="search_by_num"> </td>';
+print '<td><input type="submit" class="button" name="search_num" value="'.$langs->trans("Load").'"> </td>';
 print '</tr>'."\n";
 
 function adherent_info($n)
@@ -379,7 +379,7 @@ $form_adherents = array_map('adherent_info', $my_adherents);
 // search by member lastname, firstname
 print '<tr><td>'.$langs->trans("Member").'</td><td>';
 print $form->selectarray("member_name", $form_adherents, $form_adherents[1]) . '</td>';
-print '<td><input type="submit" class="button" name="search_member" value="search_by_name"> </td>';
+print '<td><input type="submit" class="button" name="search_member" value="'.$langs->trans("Load").'"> </td>';
 print "</tr> \n";
 print '</table>'."\n";
 
