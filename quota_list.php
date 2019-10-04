@@ -205,12 +205,9 @@ if (empty($reshook))
  */
 if( $search_member == $langs->trans("Load"))
 {
-    $id = $search_member;
+    $id = (int)$search_member;
 }
-if( $search_num == $langs->trans("Load"))
-{
-    print $id . "\n";
-}
+print $id . "\n";
 
 $form=new Form($db);
 
