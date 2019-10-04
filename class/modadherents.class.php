@@ -417,26 +417,7 @@ class ModAdherents extends CommonObject
 		$records=array();
 
         $my_adherent = new adherent($this->db);
-        
-        /**
-         * @var string The name
-         */
-        public $name;
-
-        /**
-         * @var string The lastname
-         */
-        public $lastname;
-
-        /**
-         * @var string The firstname
-         */
-        public $firstname;
-        
-
-        firstname = ".($this->firstname?"'".$this->db->escape($this->firstname)."'":"null");
-		$sql.= ", lastname =
-
+      
 		$sql = 'SELECT ';
         $sql .= ' rowid';
 		$sql .= ', firstname';
