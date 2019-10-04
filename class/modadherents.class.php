@@ -23,10 +23,11 @@
  */
 // Put here all includes required by your class file
 require_once DOL_DOCUMENT_ROOT . '/core/class/commonobject.class.php';
-require_once DOL_DOCUMENT_ROOT . '/sociasmercao/class/movements.class.php';
+require_once DOL_DOCUMENT_ROOT . '/adherents/class/adherent.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/societe/class/societe.class.php';
 //require_once DOL_DOCUMENT_ROOT . '/product/class/product.class.php';
 
+require_once __DIR__ . '/class/movements.class.php';
 /**
  * Class for modadherents
  */
@@ -382,6 +383,120 @@ class ModAdherents extends CommonObject
                 $record->quota_freq = $obj->quota_freq;
                 $record->date_last_quota = $obj->date_last_quota;
                 $record->date_creation = $obj->date_creation;
+
+				//var_dump($record->id);
+				$records[$record->id] = $record;
+			}
+			$this->db->free($resql);
+
+			return $records;
+		} else {
+			$this->errors[] = 'Error ' . $this->db->lasterror();
+			dol_syslog(__METHOD__ . ' ' . join(',', $this->errors), LOG_ERR);
+
+			return -1;
+		}
+	}
+    /**
+	 * Load list of adherent's Name, Surname in memory from the database, from id.
+	 *
+	 * @param  string      $sortorder    Sort Order
+	 * @param  string      $sortfield    Sort field
+	 * @param  int         $limit        limit
+	 * @param  int         $offset       Offset
+	 * @param  array       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
+	 * @param  string      $filtermode   Filter mode (AND or OR)
+	 * @return array|int                 int <0 if KO, array of pages if OK
+	 */
+	public function fetchAllAdherentsNames($sortorder='', $sortfield='', $limit=0, $offset=0, array $filter=array(), $filtermode='AND')
+	{
+		global $conf;
+
+		dol_syslog(__METHOD__, LOG_DEBUG);
+
+		$records=array();
+
+        $my_adherent = new adherent($this->db);
+        
+        /**
+         * @var string The name
+         */
+        public $name;
+
+        /**
+         * @var string The lastname
+         */
+        public $lastname;
+
+        /**
+         * @var string The firstname
+         */
+        public $firstname;
+        
+
+        firstname = ".($this->firstname?"'".$this->db->escape($this->firstname)."'":"null");
+		$sql.= ", lastname =
+
+		$sql = 'SELECT ';
+        $sql .= ' rowid';
+		$sql .= ', firstname';
+        $sql .= ', lastname';
+		$sql .= ' FROM ' . MAIN_DB_PREFIX . $my_adherent->table_element;
+        $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . $this->table_element;
+        $sql .= ' ON ' .  MAIN_DB_PREFIX . $my_adherent->table_element . '.rowid = CAST(' . MAIN_DB_PREFIX . $this->table_element . 'ref AS INT)';
+		$sql .= ' WHERE '. MAIN_DB_PREFIX . $this->table_element . '.status  >= 0 ';
+       
+		// Manage filter
+		$sqlwhere = array();
+		if (count($filter) > 0)
+        {
+			foreach ($filter as $key => $value)
+            {
+				if ($key=='t.rowid')
+                {
+					$sqlwhere[] = $key . '='. $value;
+				}
+				elseif (strpos($key,'date') !== false)
+                {
+					$sqlwhere[] = $key.' = \''.$this->db->idate($value).'\'';
+				}
+				elseif ($key=='customsql')
+                {
+					$sqlwhere[] = $value;
+				}
+                elseif($key == 'status')
+                {
+                    $sqlwhere[] = $key.' '.$value.' ';
+                }
+				else
+                {
+					$sqlwhere[] = $key . ' LIKE \'%' . $this->db->escape($value) . '%\'';
+				}
+			}
+		}
+		if (count($sqlwhere) > 0) {
+			$sql .= ' AND (' . implode(' '.$filtermode.' ', $sqlwhere).')';
+		}
+
+		if (!empty($sortfield)) {
+			$sql .= $this->db->order($sortfield, $sortorder);
+		}
+		if (!empty($limit)) {
+			$sql .=  ' ' . $this->db->plimit($limit, $offset);
+		}
+
+		$resql = $this->db->query($sql);
+		if ($resql) {
+			$num = $this->db->num_rows($resql);
+
+			while ($obj = $this->db->fetch_object($resql))
+			{
+				$record = new self($this->db);
+
+				$record->id = $obj->rowid;
+				// Get other fields
+                $record->firstname = $obj->firstname;
+ 				$record->lastname = $obj->lastname;
 
 				//var_dump($record->id);
 				$records[$record->id] = $record;

@@ -59,10 +59,10 @@ if (! $res) die("Include of main fails");
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formcompany.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/date.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php';
-require_once DOL_DOCUMENT_ROOT.'/adherents/class/adherent.class.php';
 
 // load mymodule libraries
 require_once __DIR__ . '/class/quota.class.php';
+require_once __DIR__ . '/class/modadherents.class.php';
 
 // for other modules
 //dol_include_once('/othermodule/class/otherobject.class.php');
@@ -97,6 +97,8 @@ $pagenext = $page + 1;
 // Initialize technical objects
 $object = new Quota($db);
 $extrafields = new ExtraFields($db);
+$object = new ModAdherent($db);
+$my_adherents = $object->fetchAllAdherentsNames('ASC','firstname');
 $diroutputmassaction = $conf->movements->dir_output . '/temp/massgeneration/'.$user->id;
 $hookmanager->initHooks(array('myobjectlist'));     // Note that conf->hooks_modules contains array
 // Fetch optionals attributes and labels
@@ -206,6 +208,8 @@ $now=dol_now();
 //$help_url="EN:Module_MyObject|FR:Module_MyObject_FR|ES:Módulo_MyObject";
 $help_url='';
 $title = $langs->trans('ListOf', $langs->transnoentitiesnoconv("Quotas"));
+
+// adherent selection menu
 
 
 // Build and execute select
