@@ -205,7 +205,7 @@ if (empty($reshook))
 if( $search_member == 'search_by_name')
 {
     print $search_member . "\n";
-    print $
+    print $member_name . "\n";
 }
 
 $form=new Form($db);
