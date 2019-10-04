@@ -555,7 +555,12 @@ while ($i < min($num, $limit))
 			print '>';
 			if ($key == 'status') print $object->getLibStatut(5);
 			elseif (in_array($val['type'], array('date','datetime','timestamp'))) print $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
-			else print $object->showOutputField($val, $key, $obj->$key, '');
+			else
+            {
+                if($key == 'ref')
+                    $val = $my_adherents['id'] . ' - ' . $my_adherents['lastname'] . ' ' . $my_adherents['firstname'];
+                print $object->showOutputField($val, $key, $obj->$key, '');
+            }
 			print '</td>';
 			if (! $i) $totalarray['nbfield']++;
 			if (! empty($val['isameasure']))
