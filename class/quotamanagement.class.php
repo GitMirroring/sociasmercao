@@ -414,8 +414,6 @@ class QuotaManagement
                 $my_adherent->status = 0;
             else
                 $my_adherent->status = 2;
-            $my_adherent->credit += $amount;
-            $my_adherent->update($user);
         }
 
         return $error;
