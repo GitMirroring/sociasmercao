@@ -341,4 +341,83 @@ class QuotaManagement
         $my_adherents = $new_my_adherents;
         return $error;
 	}
+    /**
+	 * Function for paying adherents quotas
+	 * @param modadherent, adherent instance 
+     * @param float payment
+     * @param datetime payment_date
+	 *
+	 * @return  int error  0 ok,  <> 0 if error.
+	 */
+	public function payQuota(&$my_adherent, $amount, $date_payment)
+	{
+        global $user, $db;
+        $error = -1;
+        $amount_to_pay = $amount;
+
+        do
+        {
+            //getting first unpaid quota of adherent
+            $my_quota = new quota($db);
+            $result = $my_quota->fetchFirstUnpaid(NULL, $my_adherent->ref);
+        
+            if($result)
+            {
+                // we pay it
+                // whole quota payment
+                if(($my_quota->amount + $amount_to_pay) >=  $my_quota->quota)
+                {
+                    $my_quota->amount = $my_quota->quota;
+                    $my_quota->status = 2; // paid                    
+                }
+                // we almost pay it
+                //partial quota payment
+                else
+                {
+                    $my_quota->amount +=  $amount_to_pay;
+                    $my_quota->status = 1;
+                    $amount_to_pay = 0;
+                }
+                $my_quota->date_payment = $date_payment;
+                $amount_to_pay = $my_quota->amount + $amount_to_pay - $my_quota->quota;
+                if($my_quota->update($user))
+                    $error = 0;
+                
+            }
+            else
+            {
+                // extra?
+
+                $my_quota->quota_freq = 10; //extra quota
+                $my_quota->date_quota = $date_payment;
+                $my_quota->date_payment = $date_payment;
+                $my_quota->status = 2;
+                $my_quota->amount = $my_quota->quota = $amount_to_pay;
+                $my_quota->ref = $my_adherent->ref;
+                $amount_to_pay = 0;
+                if($my_quota->create($user))
+                    $error = 0;
+
+            }
+        
+        }
+        while($amount_to_pay > 0);
+        // if no error, and adherent not disabled
+        if(!$error && $my_adherent->status >= 0)
+        {
+            $result = $my_quota->fetchFirstUnpaid(NULL, $my_adherent->ref);
+            if(!$result)
+            {
+                $my_adherent->status = 1;
+            }
+            else if($result == 1)
+                $my_adherent->status = 0;
+            else
+                $my_adherent->status = 2;
+            $my_adherent->credit += $amount;
+            $my_adherent->update($user);
+        }
+
+        return $error;
+    }
 }
