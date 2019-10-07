@@ -324,6 +324,20 @@ class Quota extends CommonObject
 		if ($result > 0 && ! empty($this->table_element_line)) $this->fetchLines();
 		return $result;
 	}
+    /**
+	 * Load first unpaid object in memory from the database
+	 *
+	 * @param int    $id   Id object
+	 * @param string $ref  Ref
+	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 */
+	public function fetchFirstUnpaid($id, $ref = null)
+	{
+        
+		$result = $this->fetchCommon($id, $ref, " ORDER BY date_quota DESC ");
+		if ($result > 0 && ! empty($this->table_element_line)) $this->fetchLines();
+		return $result;
+	}
 
     /**
 	 * Load last object in memory from the database that has not been paid yet
@@ -783,7 +797,7 @@ class Quota extends CommonObject
         }
         return $num_quotas;
 	}
-       /**
+     /**
 	 * Function for returning true if quota is in the last period of quoting
 	 *
 	 * @return	int			0 if OK, <>0 if KO 
