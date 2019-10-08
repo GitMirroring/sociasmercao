@@ -347,7 +347,7 @@ class Quota extends CommonObject
 	 */
 	public function fetchLastUnPaid($id, $ref = null)
 	{
-		$result = $this->fetchCommon($id, $ref, " AND status >= 0 AND status < 2 ORDER BY date_payment DESC ");
+		$result = $this->fetchCommon($id, $ref, " AND status >= 0 AND status < 1 ORDER BY date_payment DESC ");
 		if ($result > 0 && ! empty($this->table_element_line)) $this->fetchLines();
 		return $result;
 	}
@@ -821,6 +821,29 @@ class Quota extends CommonObject
                 $is_actual = 1;             
         }         
         return $is_actual;
+	}
+    
+    /**
+	 * Function for returning a count of rows found with condition
+     * @conditions string sql conditions for searching, NULL if no condition
+	 * 
+	 * @return	int			0 if none, >0 if number , <0 if error
+	 */
+	public function count($conditions)
+	{
+		global $db;
+
+        $sql = 'SELECT id ';
+        $sql .= 'FROM llx_' . $this->table_element;
+        if($conditions)
+            $sql .= ' WHERE ' . $conditions;
+        $result = $this->db->query($sql);
+        if($result)
+            $num = $this->db->num_rows($result);       
+        else
+            $num = -1;
+                
+        return $num;
 	}
 }
 
