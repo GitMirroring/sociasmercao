@@ -406,11 +406,9 @@ class QuotaManagement
         if(!$error && $my_adherent->status >= 0)
         {
             $result = $my_quota->count('ref = '. $my_adherent->ref . ' AND status >=0 AND status < 2');
-            dol_syslog('DEBUG: number of registers counted: ' . $result, LOG_DEBUG);
-            if(!$result)
-            {
+            //dol_syslog('DEBUG: number of registers counted: ' . $result, LOG_DEBUG);
+            if($result == 0)            
                 $my_adherent->status = 1;
-            }
             else if($result == 1)
                 $my_adherent->status = 0;
             else
