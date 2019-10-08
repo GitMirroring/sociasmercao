@@ -855,7 +855,6 @@ class Movements extends CommonObject
                 $value = $this->array_DepositMovement_type[$value];
             else
                 $value = $langs->trans("Undefined");
-			$value = $this->array_quota_type[$value];
             dol_syslog('output of mov_type, final value: ' . $value . ' of type: ' . $val['type'], LOG_DEBUG);
 		}
 		
