@@ -310,134 +310,134 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 	//last 5 movements
 	//$myMovement = new Movements($db);
 	$records = $object->fetchLastRecords($id);
-   // Definition of fields for list
-   $arrayfields=array();
-   foreach($object->fields as $key => $val)
-   {
-	   // If $val['visible']==0, then we never show the field
-	   if (! empty($val['visible'])) $arrayfields['t.'.$key]=array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position']);
-   }
+    // Definition of fields for list
+    $arrayfields=array();
+    foreach($object->fields as $key => $val)
+    {
+        // If $val['visible']==0, then we never show the field
+        if (! empty($val['visible'])) $arrayfields['t.'.$key]=array('label'=>$val['label'], 'checked'=>(($val['visible']<0)?0:1), 'enabled'=>$val['enabled'], 'position'=>$val['position']);
+    }
  	//insert table of last 5 movements of member
-   print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
-   print '<table class="tagtable liste">';
+    print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
+    print '<table class="tagtable liste">';
 
-   $param = '';
-   // Fields title label
-   // --------------------------------------------------------------------
-   print '<tr class="liste_titre">'; 
-   foreach($object->fields as $key => $val)
-   {
-	   $cssforfield='';
-	   if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
-	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
-	   if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-	   if (!empty($arrayfields['t.'.$key]['checked']))
-	   {
-		   print getTitleFieldOfList($object->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
-	   }	
-   }
-   // Extra fields
-   include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_title.tpl.php';
-   // Hook fields
-   $parameters=array('arrayfields'=>$arrayfields,'param'=>$param,'sortfield'=>$sortfield,'sortorder'=>$sortorder);
-   $reshook=$hookmanager->executeHooks('printFieldListTitle', $parameters, $object);    // Note that $action and $object may have been modified by hook
-   print $hookmanager->resPrint;
-   //print getTitleFieldOfList($selectedfields, 0, $_SERVER["PHP_SELF"],'','','','align="center"',$sortfield,$sortorder,'maxwidthsearch ')."\n";
-   print '</tr>'."\n";
-   // Detect if we need a fetch on each output line
-   $needToFetchEachLine=0;
-   if (is_array($extrafields->attributes[$object->table_element]['computed']) && count($extrafields->attributes[$object->table_element]['computed']) > 0)
-   {
-	   foreach ($extrafields->attributes[$object->table_element]['computed'] as $key => $val)
-	   {
-		   if (preg_match('/\$object/',$val)) $needToFetchEachLine++;  // There is at least one compute field that use $object
-	   }
-   }
+    $param = '';
+    // Fields title label
+    // --------------------------------------------------------------------
+    print '<tr class="liste_titre">'; 
+    foreach($object->fields as $key => $val)
+    {
+        $cssforfield='';
+        if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
+        if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
+        if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+        if (!empty($arrayfields['t.'.$key]['checked']))
+        {
+            print getTitleFieldOfList($object->fields[$key]['label'], 0, $_SERVER['PHP_SELF'], $key, '', $param, '', '', '', '')."\n";
+        }	
+    }
+    // Extra fields
+    include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_title.tpl.php';
+    // Hook fields
+    $parameters=array('arrayfields'=>$arrayfields,'param'=>$param,'sortfield'=>$sortfield,'sortorder'=>$sortorder);
+    $reshook=$hookmanager->executeHooks('printFieldListTitle', $parameters, $object);    // Note that $action and $object may have been modified by hook
+    print $hookmanager->resPrint;
+    //print getTitleFieldOfList($selectedfields, 0, $_SERVER["PHP_SELF"],'','','','align="center"',$sortfield,$sortorder,'maxwidthsearch ')."\n";
+    print '</tr>'."\n";
+    // Detect if we need a fetch on each output line
+    $needToFetchEachLine=0;
+    if (is_array($extrafields->attributes[$object->table_element]['computed']) && count($extrafields->attributes[$object->table_element]['computed']) > 0)
+    {
+        foreach ($extrafields->attributes[$object->table_element]['computed'] as $key => $val)
+        {
+            if (preg_match('/\$object/',$val)) $needToFetchEachLine++;  // There is at least one compute field that use $object
+        }
+    }
 
-   // Loop on() record
-   // --------------------------------------------------------------------
-   $totalarray=array();
-   if($records !== -1)
-   {
-      foreach($records as $obj)
-	   {
-	      if (empty($obj)) break;		// Should not happen
+    // Loop on() record
+    // --------------------------------------------------------------------
+    $totalarray=array();
+    if($records !== -1)
+    {
+        foreach($records as $obj)
+        {
+            if (empty($obj)) break;		// Should not happen
 	
-	      // Show here line of result
-	      print '<tr class="oddeven">';         
-	      foreach($obj->fields as $key => $val)
-	      {
-            $cssforfield='';
-	         if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
-	         elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-	    	   if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
-	         elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
-	         if (! empty($arrayfields['t.'.$key]['checked']))
-		      {
-			      print '<td';
-			      if ($cssforfield || $val['css']) print ' class="';
-			      print $cssforfield;
-			      if ($cssforfield && $val['css']) print ' ';
-			      print $val['css'];
-			      if ($cssforfield || $val['css']) print '"';
-			      print '>';				      		
-			      print $object->showOutputField($val, $key, $obj->$key);						
-			      print '</td>';
-			      if (! $i) $totalarray['nbfield']++;
+            // Show here line of result
+            print '<tr class="oddeven">';         
+            foreach($obj->fields as $key => $val)
+            {
+                $cssforfield='';
+                if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
+                elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+                if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
+                elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
+                if (! empty($arrayfields['t.'.$key]['checked']))
+                {
+                    print '<td';
+                    if ($cssforfield || $val['css']) print ' class="';
+                    print $cssforfield;
+                    if ($cssforfield && $val['css']) print ' ';
+                    print $val['css'];
+                    if ($cssforfield || $val['css']) print '"';
+                    print '>';				      		
+                    print $object->showOutputField($val, $key, $obj->$key);						
+                    print '</td>';
+                    if (! $i) $totalarray['nbfield']++;
 			      
-			      if (! empty($val['isameasure'])) 
-			      {
-				      if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$key;
-				      $totalarray['val'][$key] += $obj->$key;
-			      }
-		      }
-	      }
-	      // Extra fields
-	      include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_print_fields.tpl.php';
-	      // Fields from hook
-	      $parameters=array('arrayfields'=>$arrayfields, 'obj'=>$object);
-	      $reshook=$hookmanager->executeHooks('printFieldListValue', $parameters, $object);    // Note that $action and $object may have been modified by hook
-	      print $hookmanager->resPrint;	      
-	      print '</td>';
-	      print '</tr>';
-      }
-   }
-   else
-   {
-	   $colspan=1;
-	   foreach($arrayfields as $key => $val) { if (! empty($val['checked'])) $colspan++; }
-	   print '<tr><td colspan="'.$colspan.'" class="opacitymedium">'.$langs->trans("NoRecordFound").'</td></tr>';
-   }
+                    if (! empty($val['isameasure'])) 
+                    {
+                        if (! $i) $totalarray['pos'][$totalarray['nbfield']]=$key;
+                        $totalarray['val'][$key] += $obj->$key;
+                    }
+                }
+            }
+            // Extra fields
+            include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_print_fields.tpl.php';
+            // Fields from hook
+            $parameters=array('arrayfields'=>$arrayfields, 'obj'=>$object);
+            $reshook=$hookmanager->executeHooks('printFieldListValue', $parameters, $object);    // Note that $action and $object may have been modified by hook
+            print $hookmanager->resPrint;	      
+            print '</td>';
+            print '</tr>';
+        }
+    }
+    else
+    {
+        $colspan=1;
+        foreach($arrayfields as $key => $val) { if (! empty($val['checked'])) $colspan++; }
+        print '<tr><td colspan="'.$colspan.'" class="opacitymedium">'.$langs->trans("NoRecordFound").'</td></tr>';
+    }
    
-   $parameters=array('arrayfields'=>$arrayfields, 'sql'=>$sql);
-   $reshook=$hookmanager->executeHooks('printFieldListFooter', $parameters, $object);    // Note that $action and $object may have been modified by hook
-   print $hookmanager->resPrint;
+    $parameters=array('arrayfields'=>$arrayfields, 'sql'=>$sql);
+    $reshook=$hookmanager->executeHooks('printFieldListFooter', $parameters, $object);    // Note that $action and $object may have been modified by hook
+    print $hookmanager->resPrint;
 
-   print '</table>'."\n";
-   print '</div>'."\n";
-   // end print last 5 movements of user table
-   // last fields in form
-   print '<table class="border" width="100%">'."\n";
-   //amount
-   print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" step="0.01" min="0.01" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
+    print '</table>'."\n";
+    print '</div>'."\n";
+    // end print last 5 movements of user table
+    // last fields in form
+    print '<table class="border" width="100%">'."\n";
+    //amount
+    print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" step="0.01" min="0.01" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
    
-   // movement type
-   print '<tr><td>'.$langs->trans("MovementType").'</td><td>';
+    // movement type
+    print '<tr><td>'.$langs->trans("MovementType").'</td><td>';
 	print $form->selectarray("mov_type", ($action == 'newDeposit'?$object->array_DepositMovement_type:$object->array_PaymentMovement_type), ($object->mov_type>0?$object->mov_type:($action == 'newDeposit'?10:20)));
 	print "</td></tr>";
       
-   //date
-   print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
+    //date
+    print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
 	print '<td>'.$form->selectDate(($object->date_creation ? $object->date_creation : -1), 'date_creation', '', '', 1, 'formsoc').'</td>'."\n";
 	print '</td></tr>'."\n";
 
 	// description
-   print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
-   print '<td><textarea rows="4" cols="50" name="description">'.($object->description?$object->description:'').'</textarea></td></tr>'."\n";
-   print '</table>'."\n";
+    print '<tr><td class="fieldrequired">'.$langs->trans("Description").'</td>'."\n";
+    print '<td><textarea rows="4" cols="50" name="description">'.($object->description?$object->description:'').'</textarea></td></tr>'."\n";
+    print '</table>'."\n";
    	 
-   //hidden info to store
-   print '<input type="hidden" name="ref" value="'.$id.'">'."\n";
+    //hidden info to store
+    print '<input type="hidden" name="ref" value="'.$id.'">'."\n";
 	
 	dol_fiche_end();
 
@@ -453,43 +453,43 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 // Part to edit record
 /* there is no edition in movements!
-if (($id || $ref) && $action == 'edit')
-{
-	print load_fiche_titre($langs->trans("ModAdherents"));
+   if (($id || $ref) && $action == 'edit')
+   {
+   print load_fiche_titre($langs->trans("ModAdherents"));
 
-	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
-    print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
-	print '<input type="hidden" name="action" value="update">';
-	print '<input type="hidden" name="backtopage" value="'.$backtopage.'">';
-	print '<input type="hidden" name="id" value="'.$object->id.'">';
+   print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
+   print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
+   print '<input type="hidden" name="action" value="update">';
+   print '<input type="hidden" name="backtopage" value="'.$backtopage.'">';
+   print '<input type="hidden" name="id" value="'.$object->id.'">';
 
-	dol_fiche_head();
+   dol_fiche_head();
 
-	print '<table class="border centpercent">'."\n";
+   print '<table class="border centpercent">'."\n";
 
-	// Common attributes
-	include DOL_DOCUMENT_ROOT . '/core/tpl/commonfields_edit.tpl.php';
+   // Common attributes
+   include DOL_DOCUMENT_ROOT . '/core/tpl/commonfields_edit.tpl.php';
 
-	// Other attributes
-	include DOL_DOCUMENT_ROOT . '/core/tpl/extrafields_edit.tpl.php';
+   // Other attributes
+   include DOL_DOCUMENT_ROOT . '/core/tpl/extrafields_edit.tpl.php';
 
-	print '</table>';
+   print '</table>';
 
-	dol_fiche_end();
+   dol_fiche_end();
 
-	print '<div class="center"><input type="submit" class="button" name="save" value="'.$langs->trans("Save").'">';
-	print ' &nbsp; <input type="submit" class="button" name="cancel" value="'.$langs->trans("Cancel").'">';
-	print '</div>';
+   print '<div class="center"><input type="submit" class="button" name="save" value="'.$langs->trans("Save").'">';
+   print ' &nbsp; <input type="submit" class="button" name="cancel" value="'.$langs->trans("Cancel").'">';
+   print '</div>';
 
-	print '</form>';
-}
+   print '</form>';
+   }
 */
 // Part to show record
 if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action != 'newPayment')))
 {
-   $res = $object->fetch_optionals();
+    $res = $object->fetch_optionals();
 
-   print 'ESTAMOS AQUÍ!!';
+    print 'ESTAMOS AQUÍ!!';
 	//$head = modadherentsPrepareHead($object);
 	//dol_fiche_head($head, 'card', $langs->trans("modadherents"), -1, 'ModAdherents@sociasmercao');
 
@@ -513,14 +513,14 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 	{
 		$formquestion=array();
 	    /*
-		$forcecombo=0;
-		if ($conf->browser->name == 'ie') $forcecombo = 1;	// There is a bug in IE10 that make combo inside popup crazy
-	    $formquestion = array(
-	        // 'text' => $langs->trans("ConfirmClone"),
-	        // array('type' => 'checkbox', 'name' => 'clone_content', 'label' => $langs->trans("CloneMainAttributes"), 'value' => 1),
-	        // array('type' => 'checkbox', 'name' => 'update_prices', 'label' => $langs->trans("PuttingPricesUpToDate"), 'value' => 1),
-	        // array('type' => 'other',    'name' => 'idwarehouse',   'label' => $langs->trans("SelectWarehouseForStockDecrease"), 'value' => $formproduct->selectWarehouses(GETPOST('idwarehouse')?GETPOST('idwarehouse'):'ifone', 'idwarehouse', '', 1, 0, 0, '', 0, $forcecombo))
-        );
+          $forcecombo=0;
+          if ($conf->browser->name == 'ie') $forcecombo = 1;	// There is a bug in IE10 that make combo inside popup crazy
+          $formquestion = array(
+          // 'text' => $langs->trans("ConfirmClone"),
+          // array('type' => 'checkbox', 'name' => 'clone_content', 'label' => $langs->trans("CloneMainAttributes"), 'value' => 1),
+          // array('type' => 'checkbox', 'name' => 'update_prices', 'label' => $langs->trans("PuttingPricesUpToDate"), 'value' => 1),
+          // array('type' => 'other',    'name' => 'idwarehouse',   'label' => $langs->trans("SelectWarehouseForStockDecrease"), 'value' => $formproduct->selectWarehouses(GETPOST('idwarehouse')?GETPOST('idwarehouse'):'ifone', 'idwarehouse', '', 1, 0, 0, '', 0, $forcecombo))
+          );
 	    */
 	    $formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('XXX'), $text, 'confirm_xxx', $formquestion, 0, 1, 220);
 	}
@@ -549,32 +549,32 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 	// Project
 	if (! empty($conf->projet->enabled))
 	{
-	    $langs->load("projects");
-	    $morehtmlref.='<br>'.$langs->trans('Project') . ' ';
-	    if ($user->rights->sociasmercao->write)
-	    {
-	        if ($action != 'classify')
-	            $morehtmlref.='<a href="' . $_SERVER['PHP_SELF'] . '?action=classify&amp;id=' . $object->id . '">' . img_edit($langs->transnoentitiesnoconv('SetProject')) . '</a> : ';
-            if ($action == 'classify') {
-                //$morehtmlref.=$form->form_project($_SERVER['PHP_SELF'] . '?id=' . $object->id, $object->socid, $object->fk_project, 'projectid', 0, 0, 1, 1);
-                $morehtmlref.='<form method="post" action="'.$_SERVER['PHP_SELF'].'?id='.$object->id.'">';
-                $morehtmlref.='<input type="hidden" name="action" value="classin">';
-                $morehtmlref.='<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
-                $morehtmlref.=$formproject->select_projects($object->socid, $object->fk_project, 'projectid', 0, 0, 1, 0, 1, 0, 0, '', 1);
-                $morehtmlref.='<input type="submit" class="button valignmiddle" value="'.$langs->trans("Modify").'">';
-                $morehtmlref.='</form>';
-            } else {
-                $morehtmlref.=$form->form_project($_SERVER['PHP_SELF'] . '?id=' . $object->id, $object->socid, $object->fk_project, 'none', 0, 0, 0, 1);
-	        }
-	    } else {
-	        if (! empty($object->fk_project)) {
-	            $proj = new Project($db);
-	            $proj->fetch($object->fk_project);
-	            $morehtmlref.=$proj->getNomUrl();
-	        } else {
-	            $morehtmlref.='';
-	        }
-	    }
+    $langs->load("projects");
+    $morehtmlref.='<br>'.$langs->trans('Project') . ' ';
+    if ($user->rights->sociasmercao->write)
+    {
+    if ($action != 'classify')
+    $morehtmlref.='<a href="' . $_SERVER['PHP_SELF'] . '?action=classify&amp;id=' . $object->id . '">' . img_edit($langs->transnoentitiesnoconv('SetProject')) . '</a> : ';
+    if ($action == 'classify') {
+    //$morehtmlref.=$form->form_project($_SERVER['PHP_SELF'] . '?id=' . $object->id, $object->socid, $object->fk_project, 'projectid', 0, 0, 1, 1);
+    $morehtmlref.='<form method="post" action="'.$_SERVER['PHP_SELF'].'?id='.$object->id.'">';
+    $morehtmlref.='<input type="hidden" name="action" value="classin">';
+    $morehtmlref.='<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
+    $morehtmlref.=$formproject->select_projects($object->socid, $object->fk_project, 'projectid', 0, 0, 1, 0, 1, 0, 0, '', 1);
+    $morehtmlref.='<input type="submit" class="button valignmiddle" value="'.$langs->trans("Modify").'">';
+    $morehtmlref.='</form>';
+    } else {
+    $morehtmlref.=$form->form_project($_SERVER['PHP_SELF'] . '?id=' . $object->id, $object->socid, $object->fk_project, 'none', 0, 0, 0, 1);
+    }
+    } else {
+    if (! empty($object->fk_project)) {
+    $proj = new Project($db);
+    $proj->fetch($object->fk_project);
+    $morehtmlref.=$proj->getNomUrl();
+    } else {
+    $morehtmlref.='';
+    }
+    }
 	}
 	*/
 	$morehtmlref.='</div>';
@@ -633,17 +633,17 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
     		}
 
     		/*
-    		if ($user->rights->sociasmercao->write)
-    		{
-    			if ($object->status == 1)
-    		 	{
-    		 		print '<a class="butActionDelete" href="'.$_SERVER["PHP_SELF"].'?id='.$object->id.'&amp;action=disable">'.$langs->trans("Disable").'</a>'."\n";
-    		 	}
-    		 	else
-    		 	{
-    		 		print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?id='.$object->id.'&amp;action=enable">'.$langs->trans("Enable").'</a>'."\n";
-    		 	}
-    		}
+              if ($user->rights->sociasmercao->write)
+              {
+              if ($object->status == 1)
+              {
+              print '<a class="butActionDelete" href="'.$_SERVER["PHP_SELF"].'?id='.$object->id.'&amp;action=disable">'.$langs->trans("Disable").'</a>'."\n";
+              }
+              else
+              {
+              print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?id='.$object->id.'&amp;action=enable">'.$langs->trans("Enable").'</a>'."\n";
+              }
+              }
     		*/
 
     		if ($user->rights->sociasmercao->delete)
@@ -669,15 +669,15 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 	{
 	    print '<div class="fichecenter"><div class="fichehalfleft">';
 	    print '<a name="builddoc"></a>'; // ancre
-		 print 'DISTINTO A PRESEND!';
-		 // Documents
+        print 'DISTINTO A PRESEND!';
+        // Documents
 	    /*$objref = dol_sanitizeFileName($object->ref);
-	    $relativepath = $comref . '/' . $comref . '.pdf';
-	    $filedir = $conf->sociasmercao->dir_output . '/' . $objref;
-	    $urlsource = $_SERVER["PHP_SELF"] . "?id=" . $object->id;
-	    $genallowed = $user->rights->sociasmercao->read;	// If you can read, you can build the PDF to read content
-	    $delallowed = $user->rights->sociasmercao->create;	// If you can create/edit, you can remove a file on card
-	    print $formfile->showdocuments('sociasmercao', $objref, $filedir, $urlsource, $genallowed, $delallowed, $object->modelpdf, 1, 0, 0, 28, 0, '', '', '', $soc->default_lang);
+          $relativepath = $comref . '/' . $comref . '.pdf';
+          $filedir = $conf->sociasmercao->dir_output . '/' . $objref;
+          $urlsource = $_SERVER["PHP_SELF"] . "?id=" . $object->id;
+          $genallowed = $user->rights->sociasmercao->read;	// If you can read, you can build the PDF to read content
+          $delallowed = $user->rights->sociasmercao->create;	// If you can create/edit, you can remove a file on card
+          print $formfile->showdocuments('sociasmercao', $objref, $filedir, $urlsource, $genallowed, $delallowed, $object->modelpdf, 1, 0, 0, 28, 0, '', '', '', $soc->default_lang);
 		*/
 
 	    // Show links to link elements
@@ -703,16 +703,16 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 
 	//Select mail models is same action as presend
 	/*
-	 if (GETPOST('modelselected')) $action = 'presend';
+      if (GETPOST('modelselected')) $action = 'presend';
 
-	 // Presend form
-	 $modelmail='inventory';
-	 $defaulttopic='InformationMessage';
-	 $diroutput = $conf->product->dir_output.'/inventory';
-	 $trackid = 'stockinv'.$object->id;
+      // Presend form
+      $modelmail='inventory';
+      $defaulttopic='InformationMessage';
+      $diroutput = $conf->product->dir_output.'/inventory';
+      $trackid = 'stockinv'.$object->id;
 
-	 include DOL_DOCUMENT_ROOT.'/core/tpl/card_presend.tpl.php';
-	 */
+      include DOL_DOCUMENT_ROOT.'/core/tpl/card_presend.tpl.php';
+    */
 }
 
 // End of page
