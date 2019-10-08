@@ -305,8 +305,9 @@ class Movements extends CommonObject
 		$sql .= ' FROM ' . MAIN_DB_PREFIX . $this->table_element. ' as t';
 		$sql .= ' WHERE t.ref = '.$ref;
 
-      $sortfield = 't.date_creation';
-      $limit = 5;
+        $sortfield = 't.date_creation';
+        $sortorder = 'DESC';
+        $limit = 5;
 
 		if (!empty($sortfield)) 
 		{
@@ -325,15 +326,15 @@ class Movements extends CommonObject
 			while ($obj = $this->db->fetch_object($resql))
 			{
 				$record = new self($this->db);
-            //TODO fields by visible value
+                //TODO fields by visible value
 				$record->id = $obj->rowid;
 				$record->amount = $obj->amount;
-            $record->description = $obj->description;
-            $record->date_creation = $obj->date_creation;
-            $record->fk_user_creat = $obj->fk_user_creat;
-            $record->credit_prev = $obj->credit_prev;
-            $record->credit_final = $obj->credit_final;
-            $record->mov_type = $obj->mov_type;
+                $record->description = $obj->description;
+                $record->date_creation = $obj->date_creation;
+                $record->fk_user_creat = $obj->fk_user_creat;
+                $record->credit_prev = $obj->credit_prev;
+                $record->credit_final = $obj->credit_final;
+                $record->mov_type = $obj->mov_type;
 
 				//var_dump($record->id);
 				$records[$record->id] = $record;
