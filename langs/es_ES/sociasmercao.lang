@@ -65,10 +65,13 @@ Unpaid = sin pagar
 Members = Miembros del Mercao
 ListMembers = Listado de miembros
 NewMember = Nuevo miembro
+DateLastQuota = Fecha última cuota
 Movements = Movimientos
 ListMovements = Listado de movimientos
 NewPaymentFromCredit = Nueva compra en tienda
 NewDepositToCredit = Nuevo depósito en cuenta
+CreditPrev = Crédito previo
+CreditFinal = Crédito final
 ##quotaManagement
 QuotaManagement = Gestión de cuotas
 ListQuotas = Listado de cuotas
