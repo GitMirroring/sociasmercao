@@ -843,7 +843,7 @@ class Movements extends CommonObject
 	 */
 	public function showOutputField($val, $key, $value, $moreparam = '', $keysuffix = '', $keyprefix = '', $morecss = '')
 	{
-		/*
+		
 		//quota type personalization
 		if ($key == quota_type)
 		{
@@ -856,7 +856,7 @@ class Movements extends CommonObject
 			$val['type'] = 'varchar(255)';
 			$value = $this->array_quota_freq[$value];
 		}	
-		*/
+		
 		if ($key == 'fk_user_creat' && method_exists($this, 'getUserUrl')) $value=$this->getUserUrl(1, '', 0, '', 1);
         return parent::showOutputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss);		
    }
