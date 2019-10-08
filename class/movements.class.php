@@ -847,6 +847,7 @@ class Movements extends CommonObject
 		//movement type personalization
 		if ($key == mov_type)
 		{
+            dol_syslog('output of mov_type, original value: ' . $value . ' of type: ' . $val['type'], LOG_DEBUG);
 			$val['type'] = 'varchar(255)';
             if(array_key_exists($value, $this->array_PaymentMovement_type))
                 $value = $this->array_PaymentMovement_type[$value];
@@ -855,6 +856,7 @@ class Movements extends CommonObject
             else
                 $value = $langs->trans("Undefined");
 			$value = $this->array_quota_type[$value];
+            dol_syslog('output of mov_type, final value: ' . $value . ' of type: ' . $val['type'], LOG_DEBUG);
 		}
 		
 		if ($key == 'fk_user_creat' && method_exists($this, 'getUserUrl')) $value=$this->getUserUrl(1, '', 0, '', 1);
