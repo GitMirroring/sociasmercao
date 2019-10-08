@@ -601,7 +601,7 @@ class Movements extends CommonObject
 
 		$result .= $linkstart;
 		if ($withpicto) $result.=img_object(($notooltip?'':$label), ($this->picto?$this->picto:'generic'), ($notooltip?(($withpicto != 2) ? 'class="paddingright"' : ''):'class="'.(($withpicto != 2) ? 'paddingright ' : '').'classfortooltip"'), 0, 0, $notooltip?0:1);
-		if ($withpicto != 2) $result.= $this->ref;
+		if ($withpicto != 2) $result.= $this->fk_user_creat;
 		$result .= $linkend;
 		//if ($withpicto != 2) $result.=(($addlabel && $this->label) ? $sep . dol_trunc($this->label, ($addlabel > 1 ? $addlabel : 0)) : '');
 
@@ -858,7 +858,7 @@ class Movements extends CommonObject
 		}	
 		*/
 		if ($key == 'fk_user_creat' && method_exists($this, 'getUserUrl')) $value=$this->getUserUrl(1, '', 0, '', 1);
-      return parent::showOutputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss);		
+        return parent::showOutputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss);		
    }
 /**
  * Class MyObjectLine. You can also remove this and generate a CRUD class for lines objects.
