@@ -833,7 +833,7 @@ class Quota extends CommonObject
 	{
 		global $db;
 
-        $sql = 'SELECT id ';
+        $sql = 'SELECT rowid ';
         $sql .= 'FROM llx_' . $this->table_element;
         if($conditions)
             $sql .= ' WHERE ' . $conditions;
