@@ -844,18 +844,18 @@ class Movements extends CommonObject
 	public function showOutputField($val, $key, $value, $moreparam = '', $keysuffix = '', $keyprefix = '', $morecss = '')
 	{
 		
-		//quota type personalization
-		if ($key == quota_type)
+		//movement type personalization
+		if ($key == mov_type)
 		{
 			$val['type'] = 'varchar(255)';
+            if(array_key_exists($value, $this->array_PaymentMovement_type))
+                $value = $this->array_PaymentMovement_type[$value];
+            else if(array_key_exists($value, $this->array_DepositMovement_type))
+                $value = $this->array_DepositMovement_type[$value];
+            else
+                $value = $langs->trans("Undefined");
 			$value = $this->array_quota_type[$value];
 		}
-		//quota freq personalization
-		elseif ($key == quota_freq)
-		{
-			$val['type'] = 'varchar(255)';
-			$value = $this->array_quota_freq[$value];
-		}	
 		
 		if ($key == 'fk_user_creat' && method_exists($this, 'getUserUrl')) $value=$this->getUserUrl(1, '', 0, '', 1);
         return parent::showOutputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss);		
