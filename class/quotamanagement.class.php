@@ -376,10 +376,10 @@ class QuotaManagement
                 {
                     $my_quota->amount +=  $amount_to_pay;
                     $my_quota->status = 1;
-                    $amount_to_pay = 0;
+                    $amount_to_pay = -1;
                 }
                 $my_quota->date_payment = $date_payment;
-                $amount_to_pay = $amount_to_pay - $my_quota->quota;
+                $amount_to_pay = $amount_to_pay - (real)$my_quota->quota;
                 if($my_quota->update($user))
                     $error = 0;
                 
@@ -394,7 +394,7 @@ class QuotaManagement
                 $my_quota->status = 2;
                 $my_quota->amount = $my_quota->quota = $amount_to_pay;
                 $my_quota->ref = $my_adherent->ref;
-                $amount_to_pay = 0;
+                $amount_to_pay = -1;
                 if($my_quota->create($user))
                     $error = 0;
 
