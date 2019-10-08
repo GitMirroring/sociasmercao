@@ -333,7 +333,7 @@ class Quota extends CommonObject
 	public function fetchFirstUnpaid($id, $ref = null)
 	{
         
-		$result = $this->fetchCommon($id, $ref, " and (status >= 0 OR status < 2) ORDER BY date_quota DESC ");
+		$result = $this->fetchCommon($id, $ref, " AND status >= 0 AND status < 2 ORDER BY date_quota DESC ");
 		if ($result > 0 && ! empty($this->table_element_line)) $this->fetchLines();
 		return $result;
 	}
@@ -347,7 +347,7 @@ class Quota extends CommonObject
 	 */
 	public function fetchLastUnPaid($id, $ref = null)
 	{
-		$result = $this->fetchCommon($id, $ref, " and (status >= 0 OR status < 2) ORDER BY date_payment DESC ");
+		$result = $this->fetchCommon($id, $ref, " AND status >= 0 AND status < 2 ORDER BY date_payment DESC ");
 		if ($result > 0 && ! empty($this->table_element_line)) $this->fetchLines();
 		return $result;
 	}
