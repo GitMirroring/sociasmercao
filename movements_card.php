@@ -202,10 +202,16 @@ if (empty($reshook))
 		   if ($result > 0)
 		   {
                // Creation OK
-               //update status?
+               //TODO
+               //in new deposit
+               //take, adherent, user, and amount, and fill pending quota or quotas
+               //afterwards we can upgrade modadherent status
+               dol_syslog('$action == '.$action.' $$ $object->mov_type == '.$object->mov_type, LOG_DEBUG);
                if($action == 'addDeposit' && $object->mov_type == 10) //if new quota deposit
                {
-                   $myModAdherents->refreshStatus();                  
+                   dol_syslog('we are in', LOG_DEBUG);
+                   $my_quota_management_system = new QuotaManagement($db);
+                   $my_quota_management_system->payQuota($myModAdherents, $object->amount, $object->date_creation);
                }
                $myModAdherents->update($user);
 			   $urltogo = $backtopage = dol_buildpath('/sociasmercao/movements_list.php',1);
