@@ -405,7 +405,7 @@ class QuotaManagement
         // if no error, and adherent not disabled
         if(!$error && $my_adherent->status >= 0)
         {
-            $result = $my_quota->fetchFirstUnpaid(NULL, $my_adherent->ref);
+            $result = $my_quota->count('status >=0 AND status < 2');
             if(!$result)
             {
                 $my_adherent->status = 1;
