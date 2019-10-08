@@ -64,6 +64,7 @@ require_once DOL_DOCUMENT_ROOT.'/adherents/class/adherent.class.php';
 // load mymodule libraries
 require_once __DIR__ . '/class/modadherents.class.php';
 require_once __DIR__ . '/class/movements.class.php';
+require_once __DIR__ . '/class/quotamanagement.class.php';
 
 // Load translation files required by the page
 $langs->loadLangs(array("sociasmercao@sociasmercao","other"));
