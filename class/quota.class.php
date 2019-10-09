@@ -736,12 +736,14 @@ class Quota extends CommonObject
         $now_hour = date("h");
         $now_min = date("i");
         $now_sec = date("s");
+
+        $now_date = date('Y-m-d h:i:s');
         
         $adherent_month = (int)date('m', strtotime($from_date));
         $adherent_year =  (int)date('Y', strtotime($from_date));
 
         $sql = 'INSERT IGNORE INTO llx_'. $this->table_element;
-        $sql .=' (ref, quota, quota_freq, date_quota) VALUES';
+        $sql .=' (ref, quota, quota_freq, date_quota, date_creation) VALUES';
         $first_values = 1;
         $done = 0;
         do
@@ -783,7 +785,7 @@ class Quota extends CommonObject
                 }
                 else
                     $sql .= " ,(";
-                $sql .= $ref.', '.$quota.', '.$quota_freq.',"'.$from_date.'")';
+                $sql .= $ref.', ' . $quota . ', ' . $quota_freq . ', "' . $from_date . '", "' . $now_date . '")';
                 $num_quotas++;
                 
             }
