@@ -591,6 +591,7 @@ class ModAdherents extends CommonObject
 		else $result .= $hookmanager->resPrint;
         */
 		return $result;
+        print $result;
 	}
 
 	/**
