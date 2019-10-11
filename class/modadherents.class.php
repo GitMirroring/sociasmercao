@@ -828,8 +828,9 @@ class ModAdherents extends CommonObject
 		{
 			$val['type'] = 'varchar(255)';
 			$value = $this->array_quota_freq[$value];
-		}	
-      return parent::showOutputField($val, $key, $value);		
+		}
+        print ' tipo:' . $val['type'];
+        return parent::showOutputField($val, $key, $value);		
    }
     
     /**
