@@ -539,6 +539,8 @@ class Movements extends CommonObject
 		if ($reshook > 0) $result = $hookmanager->resPrint;
 		else $result .= $hookmanager->resPrint;
 
+        print 'resultado = '.$result;
+            
 		return $result;
 	}
 	/**

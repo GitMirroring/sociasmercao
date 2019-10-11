@@ -581,16 +581,14 @@ class ModAdherents extends CommonObject
 		if ($withpicto != 2) $result.= $this->ref;
 		$result .= $linkend;
 		//if ($withpicto != 2) $result.=(($addlabel && $this->label) ? $sep . dol_trunc($this->label, ($addlabel > 1 ? $addlabel : 0)) : '');
-        /* NO HOOKS HERE FOR NOW */
+        
 		global $action,$hookmanager;
 		$hookmanager->initHooks(array('modadherents'));
 		$parameters=array('id'=>$this->id, 'getnomurl'=>$result);
 		$reshook=$hookmanager->executeHooks('getNomUrl',$parameters,$this,$action);    // Note that $action and $object may have been modified by some hooks
-        print ' reshook:'.$reshook;
 		if ($reshook > 0) $result = $hookmanager->resPrint;
 		else $result .= $hookmanager->resPrint;
-        print $result;
-		return $result;
+ 		return $result;
 	}
 
 	/**
@@ -829,7 +827,6 @@ class ModAdherents extends CommonObject
 			$val['type'] = 'varchar(255)';
 			$value = $this->array_quota_freq[$value];
 		}
-        print ' tipo:' . $val['type'];
         return parent::showOutputField($val, $key, $value);		
    }
     
