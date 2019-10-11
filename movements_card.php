@@ -301,7 +301,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
 
 	dol_fiche_head(array(), '');
 	print '<table class="border centpercent">'."\n";
-		
+
 	print '<tr><td>ID</td><td>'.$id.'</td></tr>';
 	print '<tr><td>'.$langs->trans('member').'</td><td>'.$myAdherent->lastname.', '.$myAdherent->firstname.'</td></tr>';
 	print '<tr><td>'.$langs->trans('Credit').'</td><td><bold>'.$myModAdherents->credit.'</bold></td></tr>';
@@ -382,10 +382,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
                     if ($cssforfield || $val['css']) print '"';
                     print '>';
                     if ($key == 'ref')
-                    {
-                        print $obj->$key;
-                        $myModAdherents->showOutputField($myModAdherents->fields['ref'], 'ref', $obj->$key);
-                    }
+                        $myModAdherents->showOutputField($myModAdherents->fields['ref'], 'ref', $myModAdherents->$id);
                     else
                         print $obj->showOutputField($val, $key, $obj->$key);						
                     print '</td>';
