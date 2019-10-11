@@ -612,6 +612,9 @@ class Movements extends CommonObject
 		if ($reshook > 0) $result = $hookmanager->resPrint;
 		else $result .= $hookmanager->resPrint;
 
+        //DEBUG
+        print 'here: ' . $this->fk_user_creat;
+
 		return $result;
 	}
 
