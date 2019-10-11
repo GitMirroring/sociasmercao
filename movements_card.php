@@ -381,8 +381,10 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
                     print $val['css'];
                     if ($cssforfield || $val['css']) print '"';
                     print '>';
-                    print $key;
-                    print $obj->showOutputField($val, $key, $obj->$key);						
+                    if ($key == 'ref')
+                        $myModAdherents->showOutputField($myModAdherents->fields['id'], 'id', $obj->$key);
+                    else
+                        print $obj->showOutputField($val, $key, $obj->$key);						
                     print '</td>';
                     if (! $i) $totalarray['nbfield']++;
 			      
