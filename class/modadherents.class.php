@@ -534,6 +534,8 @@ class ModAdherents extends CommonObject
         global $dolibarr_main_authentication, $dolibarr_main_demo;
         global $menumanager;
 
+        print ' here! - $this->ref:' . $this->ref;
+
         if (! empty($conf->dol_no_mouse_hover)) $notooltip=1;   // Force disable tooltips
 
         $result = '';
