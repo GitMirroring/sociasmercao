@@ -383,8 +383,8 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
                     print '>';
                     if ($key == 'ref')
                     {
-                        print $myModAdherents->$id;
-                        $myModAdherents->showOutputField($myModAdherents->fields['ref'], 'ref', $myModAdherents->$id);
+                        print $myModAdherents->$key;
+                        $myModAdherents->showOutputField($myModAdherents->fields['ref'], 'ref', $myModAdherents->$key);
                     }
                     else
                         print $obj->showOutputField($val, $key, $obj->$key);						
