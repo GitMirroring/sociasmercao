@@ -587,6 +587,7 @@ class ModAdherents extends CommonObject
 		$hookmanager->initHooks(array('modadherents'));
 		$parameters=array('id'=>$this->id, 'getnomurl'=>$result);
 		$reshook=$hookmanager->executeHooks('getNomUrl',$parameters,$this,$action);    // Note that $action and $object may have been modified by some hooks
+        print ' reshook:'.$reshook;
 		if ($reshook > 0) $result = $hookmanager->resPrint;
 		else $result .= $hookmanager->resPrint;
         
