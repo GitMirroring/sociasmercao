@@ -382,8 +382,11 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
                     if ($cssforfield || $val['css']) print '"';
                     print '>';
                     print $key .' - '. $obj->$key;
-                    if ($key == 'ref')                        
-                        $myModAdherents->showOutputField($val, $key, $myModAdherents->id);
+                    if ($key == 'ref')
+                    {
+                        print ' - '. $myModAdherents->$key;
+                        $myModAdherents->showOutputField($val, $key, $myModAdherents->$key);
+                    }
                     else
                         print $obj->showOutputField($val, $key, $obj->$key);						
                     print '</td>';
