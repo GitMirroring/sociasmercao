@@ -382,7 +382,6 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
                     if ($cssforfield || $val['css']) print '"';
                     print '>';
 
-                    print 'value = '. $obj->$key . ' ';
                     print $obj->showOutputField($val, $key, $obj->$key);
                     
                     print '</td>';

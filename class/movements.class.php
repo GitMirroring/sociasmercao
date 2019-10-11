@@ -539,8 +539,6 @@ class Movements extends CommonObject
 		$reshook=$hookmanager->executeHooks('getNomUrl',$parameters,$this,$action);    // Note that $action and $object may have been modified by some hooks
 		if ($reshook > 0) $result = $hookmanager->resPrint;
 		else $result .= $hookmanager->resPrint;
-
-        print 'resultado = '.$result;
             
 		return $result;
 	}
