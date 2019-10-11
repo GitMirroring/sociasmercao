@@ -381,7 +381,7 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
                     print $val['css'];
                     if ($cssforfield || $val['css']) print '"';
                     print '>';
-                    print $object->showOutputField($val, $key, $obj->$key);						
+                    print $obj->showOutputField($val, $key, $obj->$key);						
                     print '</td>';
                     if (! $i) $totalarray['nbfield']++;
 			      
