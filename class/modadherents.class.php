@@ -581,7 +581,6 @@ class ModAdherents extends CommonObject
 		if ($withpicto != 2) $result.= $this->ref;
 		$result .= $linkend;
 		//if ($withpicto != 2) $result.=(($addlabel && $this->label) ? $sep . dol_trunc($this->label, ($addlabel > 1 ? $addlabel : 0)) : '');
-        print $result;
         /* NO HOOKS HERE FOR NOW */
 		global $action,$hookmanager;
 		$hookmanager->initHooks(array('modadherents'));
@@ -590,7 +589,7 @@ class ModAdherents extends CommonObject
         print ' reshook:'.$reshook;
 		if ($reshook > 0) $result = $hookmanager->resPrint;
 		else $result .= $hookmanager->resPrint;
-        
+        print $result;
 		return $result;
 	}
 
