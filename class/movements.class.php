@@ -335,6 +335,7 @@ class Movements extends CommonObject
                 $record->credit_prev = $obj->credit_prev;
                 $record->credit_final = $obj->credit_final;
                 $record->mov_type = $obj->mov_type;
+                $record->ref = $obj->ref;
 
 				//var_dump($record->id);
 				$records[$record->id] = $record;
