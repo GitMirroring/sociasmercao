@@ -26,7 +26,7 @@ header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename=data.csv');
 
 
-$object = $_SESSION['object']:
+$object = $_SESSION['object'];
 $csv_header = array();
 
 foreach($object->fields as $key =>$val)
