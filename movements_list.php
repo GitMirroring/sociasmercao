@@ -260,6 +260,7 @@ $sql=preg_replace('/, $/','', $sql);
 */
 
 print "<p> sortfield: " . $sortfield . " , sortorder: " . $sortorder . " </p>";
+print "<p> sql: ". sql ." </p>";
 
 $sql.=$db->order($sortfield, $sortorder);
 
