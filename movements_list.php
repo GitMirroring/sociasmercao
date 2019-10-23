@@ -539,7 +539,7 @@ while ($i < min($num, $limit))
 			else
             {
                 print $object->showOutputField($val, $key, $obj->$key, '');
-                $csv_row[] = $object->showOutputField($val, $key, $obj->$key, '');
+                $csv_row[] = $obj->$key;
             }
 			print '</td>';
 			if (! $i) $totalarray['nbfield']++;
