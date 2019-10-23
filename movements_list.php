@@ -568,7 +568,7 @@ while ($i < min($num, $limit))
 	if (! $i) $totalarray['nbfield']++;
 
 	print '</tr>';
-    $csv_data[] = $row;
+    $csv_data[] = $csv_row;
 	$i++;
 }
 
