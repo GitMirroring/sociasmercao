@@ -374,7 +374,7 @@ $newcardbutton='';
 //    $newcardbutton.= '</a>';
 //}
 
-$export_button = '<a class="butActionNew" href="class/export.php&backtopage=' . urlencode($_SERVER['PHP_SELF']) . '"><span class="valignmiddle text-plus-circle">'.$langs->trans('Export').'</span>';
+$export_button = '<a class="butActionNew" href="class/export.php" target="_blank"><span class="valignmiddle text-plus-circle">'.$langs->trans('Export').'</span>';
 $export_button .= '<span class="fa fa-floppy-o valignmiddle"></span>';
 $export_button .= '</a>';
 
