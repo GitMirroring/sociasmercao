@@ -21,7 +21,7 @@
  * \ingroup sociasmercao
  * \brief   export session data to csv.
  */
-$status = session_status();
+
 // Load Dolibarr environment
 $res=0;
 // Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
@@ -44,8 +44,7 @@ header('Content-Disposition: attachment; filename=data.csv');
 
 $object = $_SESSION["object"];
 $csv_header = array();
-$csv_header[] = $status;
-$csv_header[] = session_status();
+$csv_header[] = $_SESSION["test"];
 foreach($object->fields as $key =>$val)
 {
     $csv_header[] = $key;
