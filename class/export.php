@@ -47,10 +47,10 @@ $csv_header = $_SESSION["csv_header"];
 $csv_data = $_SESSION["csv_data"];
 
 $output = fopen("php://output", "w");  
-fputcsv($output,$csv_header);
+fputcsv($output,$csv_header,';','"');
 
 foreach( $csv_data as $row )
-    fputcsv($output,$row,';');
+    fputcsv($output,$row,';','"');
    
 fclose($output);  
 
