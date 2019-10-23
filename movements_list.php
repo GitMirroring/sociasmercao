@@ -84,6 +84,9 @@ $optioncss  = GETPOST('optioncss', 'aZ');												// Option for the css outpu
 
 $id			= GETPOST('id', 'int');
 
+$csv_header = array();
+$csv_data = array();
+
 // Load variable for pagination
 $limit = GETPOST('limit', 'int')?GETPOST('limit', 'int'):$conf->liste_limit;
 $sortfield = GETPOST('sortfield', 'alpha');
@@ -378,10 +381,6 @@ $export_button = '<a class="butActionNew" href="class/export.php" target="_blank
 $export_button .= '<span class="fa fa-floppy-o valignmiddle"></span>';
 $export_button .= '</a>';
 
-$_SESSION["object"] = $object;
-$_SESSION["data"] = $resql;
-$_SESSION["test"] = "test";
-
 print_barre_liste($title, $page, $_SERVER["PHP_SELF"], $param, $sortfield, $sortorder, $massactionbutton, $num, $nbtotalofrecords, 'title_companies', 0, $export_button, '', $limit);
 
 // Add code for pre mass action (confirmation or email presend form)
@@ -462,6 +461,7 @@ foreach($object->fields as $key => $val)
 	if (! empty($arrayfields['t.'.$key]['checked']))
 	{
 		print getTitleFieldOfList($arrayfields['t.'.$key]['label'], 0, $_SERVER['PHP_SELF'], 't.'.$key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
+        $csv_header[] = $key;
 	}
 }
 // Extra fields
@@ -492,6 +492,8 @@ $i=0;
 $totalarray=array();
 while ($i < min($num, $limit))
 {
+    unset($csv_row);
+    $csv_row = array();
 	$obj = $db->fetch_object($resql);
 	if (empty($obj)) break;		// Should not happen
 
@@ -524,9 +526,21 @@ while ($i < min($num, $limit))
 			print $val['css'];
 			if ($cssforfield || $val['css']) print '"';
 			print '>';
-			if ($key == 'status') print $object->getLibStatut(5);
-			elseif (in_array($val['type'], array('date','datetime','timestamp'))) print $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
-			else print $object->showOutputField($val, $key, $obj->$key, '');
+			if ($key == 'status')
+            {
+                print $object->getLibStatut(5);
+                $csv_row[] = $obj->$key;
+            }
+			elseif (in_array($val['type'], array('date','datetime','timestamp')))
+            {
+                print $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
+                $csv_row[] = $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
+            }
+			else
+            {
+                print $object->showOutputField($val, $key, $obj->$key, '');
+                $csv_row[] = $object->showOutputField($val, $key, $obj->$key, '');
+            }
 			print '</td>';
 			if (! $i) $totalarray['nbfield']++;
 			if (! empty($val['isameasure']))
@@ -535,7 +549,7 @@ while ($i < min($num, $limit))
 				$totalarray['val']['t.'.$key] += $obj->$key;
 			}
 		}
-	}
+	}    
 	// Extra fields
 	include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_print_fields.tpl.php';
 	// Fields from hook
@@ -554,7 +568,7 @@ while ($i < min($num, $limit))
 	if (! $i) $totalarray['nbfield']++;
 
 	print '</tr>';
-
+    $csv_data[] = $row;
 	$i++;
 }
 
@@ -587,7 +601,8 @@ if ($num == 0)
 	foreach($arrayfields as $key => $val) { if (! empty($val['checked'])) $colspan++; }
 	print '<tr><td colspan="'.$colspan.'" class="opacitymedium">'.$langs->trans("NoRecordFound").'</td></tr>';
 }
-
+$_SESSION["csv_header"] = $csv_header;
+$_SESSION["csv_data"] = $csv_data;
 
 $db->free($resql);
 

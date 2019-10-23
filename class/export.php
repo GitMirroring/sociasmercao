@@ -42,16 +42,15 @@ header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename=data.csv');
 
 
-$object = $_SESSION["object"];
-$csv_header = array();
-$csv_header[] = $_SESSION["test"];
-foreach($object->fields as $key =>$val)
-{
-    $csv_header[] = $key;
-}
+
+$csv_header = $_SESSION["csv_header"];
+$csv_data = $_SESSION["csv_data"];
 
 $output = fopen("php://output", "w");  
-fputcsv($output,$csv_header);  
+fputcsv($output,$csv_header);
+
+foreach( $csv_data as $row )
+    fputcsv($output,$row,';');
    
 fclose($output);  
 
