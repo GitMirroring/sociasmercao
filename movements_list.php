@@ -367,7 +367,7 @@ $newcardbutton='';
 //}
 
 $export_button = '<a class="butActionNew" href="export.php?action=create&backtopage=' . urlencode($_SERVER['PHP_SELF']) . '"><span class="valignmiddle text-plus-circle">'.$langs->trans('Export').'</span>';
-$export_button .= '<span class="fa fa-plus-circle valignmiddle"></span>';
+$export_button .= '<span class="fa fa-plus-disk valignmiddle"></span>';
 $export_button .= '</a>';
 
 print_barre_liste($title, $page, $_SERVER["PHP_SELF"], $param, $sortfield, $sortorder, $massactionbutton, $num, $nbtotalofrecords, 'title_companies', 0, $export_button, '', $limit);
