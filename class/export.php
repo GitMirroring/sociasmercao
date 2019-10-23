@@ -33,7 +33,7 @@ foreach($object->fields as $key =>$val)
     $csv_header[] = $key;
 
 $output = fopen("php://output", "w");  
-fputcsv($output,$csv_header);  
+fputcsv($output,array(test1,test2));  
    
 fclose($output);  
 
