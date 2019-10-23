@@ -41,8 +41,8 @@
 //if (! defined("NOREDIRECTBYMAINTOLOGIN"))  define('NOREDIRECTBYMAINTOLOGIN',1);		// The main.inc.php does not make a redirect if not logged, instead show simple error message
 //if (! defined("XFRAMEOPTIONS_ALLOWALL"))   define('XFRAMEOPTIONS_ALLOWALL',1);		// Do not add the HTTP header 'X-Frame-Options: SAMEORIGIN' but 'X-Frame-Options: ALLOWALL'
 
-//session start for CSV exporting
-session_start();
+//session start for CSV exporting, seems to be already included in dolibarr's main.inc.php
+//session_start();
 
 // Load Dolibarr environment
 $res=0;
@@ -374,9 +374,12 @@ $newcardbutton='';
 //    $newcardbutton.= '</a>';
 //}
 
-$export_button = '<a class="butActionNew" href="export.php?action=create&backtopage=' . urlencode($_SERVER['PHP_SELF']) . '"><span class="valignmiddle text-plus-circle">'.$langs->trans('Export').'</span>';
+$export_button = '<a class="butActionNew" href="class/export.php&backtopage=' . urlencode($_SERVER['PHP_SELF']) . '"><span class="valignmiddle text-plus-circle">'.$langs->trans('Export').'</span>';
 $export_button .= '<span class="fa fa-floppy-o valignmiddle"></span>';
 $export_button .= '</a>';
+
+$_SESSION["object"] = $object;
+$_SESSION["data"] = $resql;
 
 print_barre_liste($title, $page, $_SERVER["PHP_SELF"], $param, $sortfield, $sortorder, $massactionbutton, $num, $nbtotalofrecords, 'title_companies', 0, $export_button, '', $limit);
 
