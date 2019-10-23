@@ -21,6 +21,7 @@
  * \ingroup sociasmercao
  * \brief   export session data to csv.
  */
+$status = session_status();
 session_start();
 header('Content-Type: text/csv; charset=utf-8');  
 header('Content-Disposition: attachment; filename=data.csv');
@@ -28,7 +29,8 @@ header('Content-Disposition: attachment; filename=data.csv');
 
 $object = $_SESSION["object"];
 $csv_header = array();
-$csv_header[] = $_SESSION["test"];
+$csv_header[] = $status;
+$csv_header[] = session_status();
 foreach($object->fields as $key =>$val)
 {
     $csv_header[] = $key;
