@@ -259,9 +259,11 @@ $sql.=$hookmanager->resPrint;
 $sql=preg_replace('/, $/','', $sql);
 */
 
-print "<p> sortfield: " . $sortfield . " , sortorder: " . $sortorder . " </p>";
-print "<p> sql: ". $sql ." </p>";
-
+if($sortfield == 't.rowid')
+{
+    $sort_field = 't.fk_user_creat';
+    $sortorder = 'desc';
+}
 $sql.=$db->order($sortfield, $sortorder);
 
 // Count total nb of records
