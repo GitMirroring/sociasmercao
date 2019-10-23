@@ -380,6 +380,7 @@ $export_button .= '</a>';
 
 $_SESSION["object"] = $object;
 $_SESSION["data"] = $resql;
+$_SESSION["test"] = "test";
 
 print_barre_liste($title, $page, $_SERVER["PHP_SELF"], $param, $sortfield, $sortorder, $massactionbutton, $num, $nbtotalofrecords, 'title_companies', 0, $export_button, '', $limit);
 

@@ -28,11 +28,10 @@ header('Content-Disposition: attachment; filename=data.csv');
 
 $object = $_SESSION["object"];
 $csv_header = array();
-
+$csv_header[] = $_SESSION["test"];
 foreach($object->fields as $key =>$val)
 {
     $csv_header[] = $key;
-    print $key;
 }
 
 $output = fopen("php://output", "w");  
