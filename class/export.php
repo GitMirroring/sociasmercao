@@ -26,14 +26,17 @@ header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename=data.csv');
 
 
-$object = $_SESSION['object'];
+$object = $_SESSION["object"];
 $csv_header = array();
 
 foreach($object->fields as $key =>$val)
+{
     $csv_header[] = $key;
+    print $key;
+}
 
 $output = fopen("php://output", "w");  
-fputcsv($output,array(test1,test2));  
+fputcsv($output,$csv_header);  
    
 fclose($output);  
 
