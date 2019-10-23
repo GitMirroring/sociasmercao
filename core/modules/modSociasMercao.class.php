@@ -1,18 +1,18 @@
 <?php
 /* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
+ * Socias Mercao is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
+ * Socias Mercao is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * GNU Affero General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU Affero General Public License
+ * along with Socias Mercao. If not, see <http://www.gnu.org/licenses/>.
  */
 
 /**
@@ -87,7 +87,7 @@ class modSociasMercao extends DolibarrModules
 		    'tpl' => 0,                                      	// Set this to 1 if module overwrite template dir (core/tpl)
 			 'barcode' => 0,                                  	// Set this to 1 if module has its own barcode directory (core/modules/barcode)
 			 'models' => 0,                                   	// Set this to 1 if module has its own models directory (core/modules/xxx)
-			 'css' => array('/sociasmercao/css/sociasmercao.css.php'),	// Set this to relative path of css file if module has its own css file
+			 'css' => array('/sociasmercao/css/sociasmercao.css'),	// Set this to relative path of css file if module has its own css file
 	 		 'js' => array('/sociasmercao/js/sociasmercao.js.php'),          // Set this to relative path of js file if module must load a js on all pages
 			 'hooks' => array('data'=>array('membertypecard','membercard','sociasmercao'), 'entity'=>'0'), 	// Set here all hooks context managed by module. To find available hook context, make a "grep -r '>initHooks(' *" on source code. You can also set hook context 'all'
 			 'moduleforexternal' => 0							// Set this to 1 if feature of module are opened to external users
