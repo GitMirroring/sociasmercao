@@ -504,16 +504,6 @@ while($obj = $db->fetch_object($resql))
     }
     if (($i < min($num, $offset + $limit)) && ($i >= $offset))
     {
-        // $obj = $db->fetch_object($resql);
-        // if (empty($obj)) break;		// Should not happen
-
-        // Store properties in $object
-        // $object->id = $obj->rowid;
-        // foreach($object->fields as $key => $val)
-        // {
-        //     if (isset($obj->$key)) $object->$key = $obj->$key;
-        // }
-
         // Show here line of result
         print '<tr class="oddeven">';
         foreach($object->fields as $key => $val)
