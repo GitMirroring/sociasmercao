@@ -490,86 +490,109 @@ if (is_array($extrafields->attributes[$object->table_element]['computed']) && co
 // --------------------------------------------------------------------
 $i=0;
 $totalarray=array();
-while ($i < min($num, $limit))
+while($obj = $db->fetch_object($resql))
 {
     unset($csv_row);
     $csv_row = array();
-	$obj = $db->fetch_object($resql);
-	if (empty($obj)) break;		// Should not happen
+    // Store properties in $object
+    $object->id = $obj->rowid;
+    foreach($object->fields as $key => $val)
+    {
+        if (isset($obj->$key)) $object->$key = $obj->$key;
+    }
+    if ($i < min($num, $limit))
+    {
+        // $obj = $db->fetch_object($resql);
+        // if (empty($obj)) break;		// Should not happen
 
-	// Store properties in $object
-	$object->id = $obj->rowid;
-	foreach($object->fields as $key => $val)
-	{
-		if (isset($obj->$key)) $object->$key = $obj->$key;
-	}
+        // Store properties in $object
+        // $object->id = $obj->rowid;
+        // foreach($object->fields as $key => $val)
+        // {
+        //     if (isset($obj->$key)) $object->$key = $obj->$key;
+        // }
 
-	// Show here line of result
-	print '<tr class="oddeven">';
-	foreach($object->fields as $key => $val)
-	{
-	    $cssforfield='';
-	    if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
-	    elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+        // Show here line of result
+        print '<tr class="oddeven">';
+        foreach($object->fields as $key => $val)
+        {
+            $cssforfield='';
+            if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
+            elseif ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
 
-	    if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
-	    elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
+            if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
+            elseif ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'nowrap';
 
-	    if (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'integer', 'real'))) $cssforfield.=($cssforfield?' ':'').'right';
+            if (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'integer', 'real'))) $cssforfield.=($cssforfield?' ':'').'right';
 
-	    if (! empty($arrayfields['t.'.$key]['checked']))
-		{
-			print '<td';
-			if ($cssforfield || $val['css']) print ' class="';
-			print $cssforfield;
-			if ($cssforfield && $val['css']) print ' ';
-			print $val['css'];
-			if ($cssforfield || $val['css']) print '"';
-			print '>';
-			if ($key == 'status')
+            if (! empty($arrayfields['t.'.$key]['checked']))
             {
-                print $object->getLibStatut(5);
-                $csv_row[] = $obj->$key;
+                print '<td';
+                if ($cssforfield || $val['css']) print ' class="';
+                print $cssforfield;
+                if ($cssforfield && $val['css']) print ' ';
+                print $val['css'];
+                if ($cssforfield || $val['css']) print '"';
+                print '>';
+                if ($key == 'status')
+                {
+                    print $object->getLibStatut(5);
+                    $csv_row[] = $obj->$key;
+                }
+                elseif (in_array($val['type'], array('date','datetime','timestamp')))
+                {
+                    print $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
+                    $csv_row[] = $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
+                }
+                else
+                {
+                    print $object->showOutputField($val, $key, $obj->$key, '');
+                    $csv_row[] = $obj->$key;
+                }
+                print '</td>';
+                if (! $i) $totalarray['nbfield']++;
+                if (! empty($val['isameasure']))
+                {
+                    if (! $i) $totalarray['pos'][$totalarray['nbfield']]='t.'.$key;
+                    $totalarray['val']['t.'.$key] += $obj->$key;
+                }
             }
-			elseif (in_array($val['type'], array('date','datetime','timestamp')))
-            {
-                print $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
-                $csv_row[] = $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
-            }
-			else
-            {
-                print $object->showOutputField($val, $key, $obj->$key, '');
-                $csv_row[] = $obj->$key;
-            }
-			print '</td>';
-			if (! $i) $totalarray['nbfield']++;
-			if (! empty($val['isameasure']))
-			{
-				if (! $i) $totalarray['pos'][$totalarray['nbfield']]='t.'.$key;
-				$totalarray['val']['t.'.$key] += $obj->$key;
-			}
-		}
-	}    
-	// Extra fields
-	include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_print_fields.tpl.php';
-	// Fields from hook
-	$parameters=array('arrayfields'=>$arrayfields, 'obj'=>$obj);
-	$reshook=$hookmanager->executeHooks('printFieldListValue', $parameters, $object);    // Note that $action and $object may have been modified by hook
-	print $hookmanager->resPrint;
-	// Action column
-	print '<td class="nowrap center">';
-	if ($massactionbutton || $massaction)   // If we are in select mode (massactionbutton defined) or if we have already selected and sent an action ($massaction) defined
-	{
-		$selected=0;
-		if (in_array($obj->rowid, $arrayofselected)) $selected=1;
-		print '<input id="cb'.$obj->rowid.'" class="flat checkforselect" type="checkbox" name="toselect[]" value="'.$obj->rowid.'"'.($selected?' checked="checked"':'').'>';
-	}
-	print '</td>';
-	if (! $i) $totalarray['nbfield']++;
+        }    
+        // Extra fields
+        include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_print_fields.tpl.php';
+        // Fields from hook
+        $parameters=array('arrayfields'=>$arrayfields, 'obj'=>$obj);
+        $reshook=$hookmanager->executeHooks('printFieldListValue', $parameters, $object);    // Note that $action and $object may have been modified by hook
+        print $hookmanager->resPrint;
+        // Action column
+        print '<td class="nowrap center">';
+        if ($massactionbutton || $massaction)   // If we are in select mode (massactionbutton defined) or if we have already selected and sent an action ($massaction) defined
+        {
+            $selected=0;
+            if (in_array($obj->rowid, $arrayofselected)) $selected=1;
+            print '<input id="cb'.$obj->rowid.'" class="flat checkforselect" type="checkbox" name="toselect[]" value="'.$obj->rowid.'"'.($selected?' checked="checked"':'').'>';
+        }
+        print '</td>';
+        if (! $i) $totalarray['nbfield']++;
 
-	print '</tr>';
+        print '</tr>';
+    }
+    else
+    {
+        foreach($object->fields as $key => $val)
+        {
+            if (! empty($arrayfields['t.'.$key]['checked']))
+            {               
+
+                if (in_array($val['type'], array('date','datetime','timestamp')))
+                    $csv_row[] = $object->showOutputField($val, $key, $db->jdate($obj->$key), '');
+                else
+                    $csv_row[] = $obj->$key;
+            }          
+        }
+    }
     $csv_data[] = $csv_row;
-	$i++;
+    $i++;
 }
 
 // Show total line
