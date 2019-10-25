@@ -80,8 +80,6 @@ From your browser:
   - You should now be able to find and enable the module
 
 
-
--->
 Copyright
 -----------------
 
@@ -90,14 +88,35 @@ Copyright (C) 2019, the developers:
 +  Pixelada S. Coop. And. <info(at)pixelada(dot)org>
 
 
+
+
+
+SCADA plastic rolling machine is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SCADA plastic rolling machine is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+
+
 Licenses
 --------
 
 ### Main code
 
-![GPLv3 logo](img/gplv3.png)
+![AGPLv3 logo](img/AGPLv3_Logo.png)
 
-GPLv3 or (at your option) any later version.
+
+
+
 
 See file COPYING for more information.
 
