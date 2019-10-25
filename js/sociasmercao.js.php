@@ -1,20 +1,20 @@
 <?php
-/* Copyright (C) ---Put here your own copyright and developer email---
+/* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This file is part of SociasMercao
  *
- * This program is distributed in the hope that it will be useful,
+ * SociasMercao is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as 
+ * published by the Free Software Foundation; either version 3 of the 
+ * License, or (at your option) any later version.
+ *
+ * SociasMercao is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * GNU Affero General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- *
- * Library javascript to enable Browser notifications
+ * You should have received a copy of the GNU Affero General Public License
+ * along with SociasMercao. If not, see <http://www.gnu.org/licenses/>.
  */
 
 if (!defined('NOREQUIREUSER'))  define('NOREQUIREUSER', '1');
@@ -30,9 +30,9 @@ if (!defined('NOREQUIREAJAX'))  define('NOREQUIREAJAX','1');
 
 
 /**
- * \file    htdocs/modulebuilder/template/js/mymodule.js.php
- * \ingroup mymodule
- * \brief   JavaScript file for module MyModule.
+ * \file    htdocs/sociasmercao/js/sociasmercao.js.php
+ * \ingroup socaismercao
+ * \brief   JavaScript file for module SociasMercao.
  */
 
 // Load Dolibarr environment
@@ -57,6 +57,6 @@ if (empty($dolibarr_nocache)) header('Cache-Control: max-age=3600, public, must-
 else header('Cache-Control: no-cache');
 ?>
 
-/* Javascript library of module MyModule */
+/* Javascript library of module SociasMercao */
 
 
