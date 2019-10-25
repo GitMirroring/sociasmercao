@@ -1,18 +1,20 @@
 <?php
 /* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
- * Socias Mercao is free software; you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published by
- * the Free Software Foundation; either version 3 of the License, or
- * (at your option) any later version.
+ * This file is part of SociasMercao
  *
- * Socias Mercao is distributed in the hope that it will be useful,
+ * SociasMercao is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as 
+ * published by the Free Software Foundation; either version 3 of the 
+ * License, or (at your option) any later version.
+ *
+ * SociasMercao is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Socias Mercao. If not, see <http://www.gnu.org/licenses/>.
+ * along with SociasMercao. If not, see <http://www.gnu.org/licenses/>.
  */
 
 /**
@@ -66,7 +68,7 @@ class modSociasMercao extends DolibarrModules
 		$this->editor_url = 'https://pixelada.org';
 
 		// Possible values for version are: 'development', 'experimental', 'dolibarr', 'dolibarr_deprecated' or a version string like 'x.y.z'
-		$this->version = 'experimental';
+		$this->version = '0.1.rc1';
 
         //Url to the file with your last numberversion of this module
         //$this->url_last_version = 'http://www.example.com/versionmodule.txt';
@@ -79,9 +81,9 @@ class modSociasMercao extends DolibarrModules
 
 		// Define some features supported by module (triggers, login, substitutions, menus, css, etc...)
 		$this->module_parts = array(
-		    'triggers' => 1,                                 	// Set this to 1 if module has its own trigger directory (core/triggers)
+		    'triggers' => 0,                                 	// Set this to 1 if module has its own trigger directory (core/triggers)
 			 'login' => 0,                                    	// Set this to 1 if module has its own login method file (core/login)
-			 'substitutions' => 1,                            	// Set this to 1 if module has its own substitution function file (core/substitutions)
+			 'substitutions' => 0,                            	// Set this to 1 if module has its own substitution function file (core/substitutions)
 			 'menus' => 0,                                    	// Set this to 1 if module has its own menus handler directory (core/menus)
 			 'theme' => 0,                                    	// Set this to 1 if module has its own theme directory (theme)
 		    'tpl' => 0,                                      	// Set this to 1 if module overwrite template dir (core/tpl)
