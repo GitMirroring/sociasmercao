@@ -18,9 +18,9 @@
 
 # CHANGELOG SOCIASMERCAO FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
 
-	## 0.1.rc1 (2019/10/25)
-	- Initial public testing version.
-	- adherents managment with quotas.
-	- adherents money movement managment for the market shop.
-	- etc.
+## 0.1.rc1 (2019/10/25)
++ Initial public testing version.
++ adherents managment with quotas.
++ adherents money movement managment for the market shop.
++ etc.
 
