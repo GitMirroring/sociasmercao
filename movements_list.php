@@ -282,10 +282,12 @@ if (empty($conf->global->MAIN_DISABLE_FULL_SCANLIST))
 	}
 }
 // if total of record found is smaller than limit, no need to do paging and to restart another select with limits set.
-if (is_numeric($nbtotalofrecords) && $limit > $nbtotalofrecords)
-{
+
+// if (is_numeric($nbtotalofrecords) && $limit > $nbtotalofrecords)
+// {
 	$num = $nbtotalofrecords;
-}
+// }
+/*
 else
 {
 	$sql.= $db->plimit($limit+1, $offset);
@@ -299,7 +301,7 @@ else
 
 	$num = $db->num_rows($resql);
 }
-
+*/
 // Direct jump if only one record found
 if ($num == 1 && ! empty($conf->global->MAIN_SEARCH_DIRECT_OPEN_IF_ONLY_ONE) && $search_all)
 {
