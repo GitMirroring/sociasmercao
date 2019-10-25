@@ -502,7 +502,7 @@ while($obj = $db->fetch_object($resql))
     {
         if (isset($obj->$key)) $object->$key = $obj->$key;
     }
-    if ($i < min($num, $limit))
+    if ($i < min($num, $offset + $limit) $$ $i >= $offset)
     {
         // $obj = $db->fetch_object($resql);
         // if (empty($obj)) break;		// Should not happen
