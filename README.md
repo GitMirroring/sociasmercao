@@ -50,18 +50,11 @@ Note: If this screen tell you there is no custom directory, check your setup is 
 
     For example :
 
-    - UNIX:
+    - GNU/Linux:
         ```php
         $dolibarr_main_url_root_alt = '/custom';
         $dolibarr_main_document_root_alt = '/var/www/Dolibarr/htdocs/custom';
-        ```
-
-    - Windows:
-        ```php
-        $dolibarr_main_url_root_alt = '/custom';
-        $dolibarr_main_document_root_alt = 'C:/My Web Sites/Dolibarr/htdocs/custom';
-        ```
-        
+        ```       
 ### From a GIT repository
 
 - Clone the repository in ```$dolibarr_main_document_root_alt/mymodule```
@@ -87,41 +80,24 @@ Copyright (C) 2019, the developers:
 
 +  Pixelada S. Coop. And. <info(at)pixelada(dot)org>
 
-
-
-
-
-SCADA plastic rolling machine is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SCADA plastic rolling machine is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-
-
-
-Licenses
+License
 --------
 
-### Main code
+ SociasMercao is free software; you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as 
+ published by the Free Software Foundation; either version 3 of the 
+ License, or (at your option) any later version.
+ 
+ SociasMercao is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+ 
+ You should have received a copy of the GNU Affero General Public License
+ along with SociasMercao. If not, see <http://www.gnu.org/licenses/>.
 
+ 
 ![AGPLv3 logo](img/AGPLv3_Logo.png)
-
-
-
-
 
 See file COPYING for more information.
 
-#### Documentation
-
-All texts and readmes.
-
-![GFDL logo](img/gfdl.png)
