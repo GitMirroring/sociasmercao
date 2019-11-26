@@ -62,7 +62,7 @@ class modSociasMercao extends DolibarrModules
 		// Module description, used if translation string 'ModuleSociasMercaoDesc' not found (SociasMercao is name of module).
 		$this->description = "Gestión de socias del Mercao Social";
 		// Used only if file README.md and README-LL.md not found.
-		$this->descriptionlong = "Gestión de socias del Mercao Social de Córdoba, con cuotas y pago de productos con cuota";
+		$this->descriptionlong = "Gestión de socias del Mercao Social de Córdoba, con cuotas y pago de productos con cuota. Atención, para Dolibarr 9, Dolibarr necesita pequeñas modificaciones en su módulo adherents";
 
 		$this->editor_name = 'Pixelada S. Coop. And.';
 		$this->editor_url = 'https://pixelada.org';
@@ -110,7 +110,7 @@ class modSociasMercao extends DolibarrModules
 		$this->conflictwith = array();	// List of module class names as string this module is in conflict with. Example: array('modModuleToDisable1', ...)
 		$this->langfiles = array("sociasmercao@sociasmercao");
 		//$this->phpmin = array(7);					// Minimum version of PHP required by module
-		$this->need_dolibarr_version = array(9,0);		// Minimum version of Dolibarr required by module
+		$this->need_dolibarr_version = array(10,9);		// Minimum version of Dolibarr required by module
 		$this->warnings_activation = array();			// Warning to show when we activate module. array('always'='text') or array('FR'='textfr','ES'='textes'...)
 		$this->warnings_activation_ext = array();		// Warning to show when we activate an external module. array('always'='text') or array('FR'='textfr','ES'='textes'...)
 		//$this->automatic_activation = array('FR'=>'MyModuleWasAutomaticallyActivatedBecauseOfYourCountryChoice');
