@@ -279,6 +279,7 @@ class QuotaManagement
             if(!$result) //no found, modadherents has no quotas in database
             {
                 //adherent already has no quota, creating list
+                dol_syslog('inside quotaManagement::upgradeQuotas(): $adherent->date_last_quota ='.$adherent->date_last_quota.' ,$adherent->date_creation = '.$adherent->date_creation, LOG_DEBUG);
                 if($adherent->date_last_quota === NULL || $adherent->date_last_quota == 0)
                 {
                     if($adherent->date_creation === NULL || $adherent->date_creation == 0)
