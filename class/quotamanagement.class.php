@@ -287,6 +287,7 @@ class QuotaManagement
                     }
                     $adherent->date_last_quota = $adherent->date_creation;
                 }
+                dol_syslog('inside quotaManagement::upgradeQuotas(): $from_date ='.date("Y-m-d h:m:i", $adherent->date_last_quota), LOG_DEBUG);
                 $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);
                 if($num_quotas <>0)
                 {
