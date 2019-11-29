@@ -50,6 +50,15 @@ MyModuleAboutPage = Página acerca del módulo Socias Mercao
 MyPageName = My page name
 
 #
+# Main page
+#
+main_header1 = 
+main_paragraph1 = 
+main_paragraph1b = 
+main_header2 = 
+main_paragraph2 = 
+
+#
 # Sample widget
 #
 MyWidget = My widget
