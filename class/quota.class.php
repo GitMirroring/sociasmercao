@@ -813,7 +813,7 @@ class Quota extends CommonObject
         if($this->date_quota)
         {
             $my_date_quota = new DateTime();
-            $mydate_quota->setTimestamp($this->date_quota);
+            $my_date_quota->setTimestamp($this->date_quota);
             $difference = $my_date_quota->diff(new DateTime());
             $interval_months = (int)$difference->m + (int)$difference->y*12;
             dol_syslog('in quota: date_quota is: '. date('Y-m-d h:i:s',$this->date_quota) .' and is being compared with now: '.  date('Y-m-d h:i:s'), LOG_DEBUG);
