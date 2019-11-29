@@ -740,9 +740,10 @@ class Quota extends CommonObject
         $now_sec = date("s");
 
         $now_date = date('Y-m-d h:i:s');
-        
+        dol_syslog('inside quota::createQuotas: $from_date = '.date("Y-m-d h:m:i",$from_date), LOG_DEBUG);
         $adherent_month = (int)date('m', $from_date);
         $adherent_year =  (int)date('Y', $from_date);
+        dol_syslog('inside quota::createQuotas: $from_date.year = '.$adherent_year, LOG_DEBUG);
 
         $sql = 'INSERT IGNORE INTO llx_'. $this->table_element;
         $sql .=' (ref, quota, quota_freq, date_quota, date_creation) VALUES';
