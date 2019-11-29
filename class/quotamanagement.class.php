@@ -324,7 +324,7 @@ class QuotaManagement
                 }
                 else
                 {
-                    $adherent->date_last_quota = $myQuota->$date_quota;
+                    $adherent->date_last_quota = $myQuota->date_quota;
                     $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);                       
 
                     if($num_quotas <>0)
