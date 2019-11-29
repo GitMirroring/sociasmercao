@@ -54,9 +54,9 @@ MyPageName = My page name
 #
 main_header1 = Socias Mercao Purpose!
 main_paragraph1 = Socias Mercao is a dolibarr's module intended to upgrade Dolibarr's options, principally for accomplishing advanced members management used at the La Tejedora Association (https://latejedora.org).
-main_paragraph1b = Is designed to be simple and easy to be used, upgraded, fixed and improved... If you have any question or you have seen any error, please! don't hesitate to write in the public mailing list: sociasmercao-support@nongnu.org , or open a support ticket at: <a href="https://savannah.nongnu.org/projects/sociasmercao/" target="_blank">
+main_paragraph1b = Is designed to be simple and easy to be used, upgraded, fixed and improved... If you have any question or you have seen any error, please! don't hesitate to write in the public mailing list: sociasmercao-support@nongnu.org , or open a support ticket at: <a href="https://savannah.nongnu.org/projects/sociasmercao/" target="_blank">https://savannah.nongnu.org/projects/sociasmercao/ </a>
 main_header2 = Licensed under the AGPLv3+!
-main_paragraph2 = As Socias Mercao is licensed under the AGPLv3+ free software license, we have to link where actual source code can be downloaded, it's updated source code repository is hosted at: https://git.savannah.nongnu.org/git/sociasmercao.git
+main_paragraph2 = As Socias Mercao is licensed under the AGPLv3+ free software license, we have to link where actual source code can be downloaded, it's updated source code repository is hosted at: <a href="https://git.savannah.nongnu.org/git/sociasmercao.git" target="_blank">https://git.savannah.nongnu.org/git/sociasmercao.git </a>
 
 #
 # Sample widget
