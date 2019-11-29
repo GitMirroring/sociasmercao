@@ -52,11 +52,11 @@ MyPageName = My page name
 #
 # Main page
 #
-main_header1 = 
-main_paragraph1 = 
-main_paragraph1b = 
-main_header2 = 
-main_paragraph2 = 
+main_header1 = Propósito de Socias Mercao!
+main_paragraph1 = Socias Mercao es un módulo para dolibarr que extiende sus capacidades para poder manejar la gestión de socias de la asociacion La Tejedora.
+main_paragraph1b = Está pensado para ser sencillo de usar, mantener y expandir. Si tienes dudas o ves errores, por favor escribe a la lista de correo pública: sociasmercao-support@nongnu.org , o abre un ticket de soporte en la página de su proyecto: https://savannah.nongnu.org/projects/sociasmercao/"
+main_header2 = Licenciado bajo la AGPLv3+!
+main_paragraph2 = Como la aplicación está licenciada bajo la licencia libre AGPLv3+, estamos obligadas a enlazar donde descargar el código fuente de Socias Mercao, su repositorio de código está en: https://git.savannah.nongnu.org/git/sociasmercao.git
 
 #
 # Sample widget
