@@ -734,7 +734,7 @@ class Quota extends CommonObject
 
         $now_month = (int)date("m");
         $now_year = (int)date("Y");
-        $now_day = date("d");
+        $now_day = '01'; //quota day always the first!
         $now_hour = date("h");
         $now_min = date("i");
         $now_sec = date("s");
