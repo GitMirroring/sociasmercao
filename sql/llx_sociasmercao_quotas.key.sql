@@ -20,4 +20,6 @@ ALTER TABLE llx_sociasmercao_quotas ADD INDEX idx_sociasmercao_quotas_rowid (row
 ALTER TABLE llx_sociasmercao_quotas ADD INDEX idx_sociasmercao_quotas_status (status);
 -- we use the reference as unique reference to member rowid
 ALTER TABLE llx_sociasmercao_quotas ADD UNIQUE(rowid);
+-- unique combination of member ref and date_quota
+ALTER TABLE llx_sociasmercao_quotas ADD UNIQUE(ref, date_quota);
 -- END MODULEBUILDER INDEXES
