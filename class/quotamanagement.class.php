@@ -222,7 +222,8 @@ class QuotaManagement
                 }
             }                
         }
-		return $error;
+        $this->output = 'this is a test message';
+		return 0;
 	}
 
     /**
