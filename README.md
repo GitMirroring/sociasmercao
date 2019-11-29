@@ -1,9 +1,5 @@
 # Socias Mercao module FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
 
-** BITBUCKET REPOSITORY IS ONLY A MIRROR, REFER TO:**
-https://savannah.nongnu.org/projects/sociasmercao/
-** FOR THE OFFICIAL REPOSITORY ** 
-
 ## Features
 
 This module expand adherents module, what we want:
