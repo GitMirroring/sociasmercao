@@ -79,6 +79,16 @@ print load_fiche_titre($langs->trans("SociasMercaoArea"),'','sociasmercao.png@so
 
 print '<div class="fichecenter"><div class="fichethirdleft">';
 
+print '<h2>' .$langs->trans("main_header1"). '<h2>';
+print '<p> ' .$langs->trans("main_paragraph1"). '</p>';
+print '<p> ' .$langs->trans("main_paragraph1b"). '</p>';
+
+print '<h2>' .$langs->trans("main_header2"). '<h2>';
+print '<p> ' .$langs->trans("main_paragraph2"). '</p>';
+print '<a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank">';
+print ' <img> src="./img/AGPLv3_Logo.png" style="width:200px" border-width:0;">';
+print '</a>';
+
 
 /* BEGIN MODULEBUILDER DRAFT MYOBJECT
 // Draft MyObject
