@@ -184,7 +184,8 @@ class QuotaManagement
                 //debug tag for forcing quota upgrading
                 $force_updating = TRUE;
                  
-                //define wich quotas to upgrade                
+                //define wich quotas to upgrade
+                dol_syslog('upgrading monthly quotas...yes!', LOG_DEBUG);
                 if(in_array((int)date('m'), $trimonth_array)|| $force_updating)
                 {
                     $update_3monthly_quotas = TRUE;
@@ -193,7 +194,7 @@ class QuotaManagement
                 {
                     $update_3monthly_quotas = FALSE;
                 }
-                
+                dol_syslog('upgrading 3-monthly quotas...'.($update_3monthly_quotas?'yes!':'no!'), LOG_DEBUG);
                 if(in_array((int)date('m'), $sexmonth_array)|| $force_updating)
                 {
                     $update_6monthly_quotas = TRUE;
@@ -202,7 +203,7 @@ class QuotaManagement
                 {
                     $update_6monthly_quotas = FALSE;
                 }
-                                
+                dol_syslog('upgrading 6-monthly quotas...'.($update_6monthly_quotas?'yes!':'no!'), LOG_DEBUG);            
                 if((int)date('m') == 1 || $force_updating)
                 {
                     $update_yearly_quotas = TRUE;
@@ -211,13 +212,14 @@ class QuotaManagement
                 {
                     $update_yearly_quotas = FALSE;
                 }
-                
+                dol_syslog('upgrading yearly quotas...'.($update_yearly_quotas?'yes!':'no!'), LOG_DEBUG);
                 //quotas upgrading
                 $error = $this->upgradeQuotas($my_adherents, $update_3monthly_quotas, $update_6monthly_quotas, $update_yearly_quotas);
                 
                 if($error == 0)
                 {
                     $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
+                    dol_syslog('everything\'s ok, so upgrading last updating quotas\'s date to: '.$conf->global->cronJobQuotaLastDate, LOG_DEBUG);
                     dolibarr_set_const($db, 'cronJobQuotaLastDate', $conf->global->cronJobQuotaLastDate);
                 }
             }                
