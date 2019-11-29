@@ -383,8 +383,8 @@ class ModAdherents extends CommonObject
                 $record->quota_type = $obj->quota_type;
                 $record->quota = $obj->quota;
                 $record->quota_freq = $obj->quota_freq;
-                $record->date_last_quota = $obj->date_last_quota;
-                $record->date_creation = $obj->date_creation;
+                $record->date_last_quota = strtotime($obj->date_last_quota);
+                $record->date_creation = strtotime($obj->date_creation);
 
 				//var_dump($record->id);
 				$records[$record->id] = $record;
