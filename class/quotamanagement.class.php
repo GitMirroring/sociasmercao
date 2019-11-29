@@ -283,13 +283,11 @@ class QuotaManagement
                 {
                     if(!$adherent->date_creation)
                     {
-                        $adherent->date_creation = "2016-12-12 01:01:01"; //TODO: what to do with a non creation date user?                        
+                        $adherent->date_creation = strtotime('2016-12-12 01:01:01'); //TODO: what to do with a non creation date user?                        
                     }
                     $adherent->date_last_quota = $adherent->date_creation;
                 }
-                dol_syslog('adherent last quota:'.$adherent->date_last_quota, LOG_DEBUG);
                 $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);
-
                 if($num_quotas <>0)
                 {
                     if($adherent->status <> -1)
