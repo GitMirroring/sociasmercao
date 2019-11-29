@@ -812,9 +812,9 @@ class Quota extends CommonObject
 
         if($this->date_quota)
         {
-            $interval = date_diff($this->date_quota, date('Y-m-d h:i:s'));
+            $interval = date_diff(date('Y-m-d h:i:s',$this->date_quota), date('Y-m-d h:i:s'));
             $interval_months = $interval->m + $interval->y*12;
-            dol_syslog('in quota: date_quota is: '. $this->date_quota .' and is being compared with now: '.  date('Y-m-d h:i:s'), LOG_DEBUG);
+            dol_syslog('in quota: date_quota is: '. date('Y-m-d h:i:s',$this->date_quota) .' and is being compared with now: '.  date('Y-m-d h:i:s'), LOG_DEBUG);
             dol_syslog('in quota: interval of months = '.$interval_months, LOG_DEBUG);
             if($this->quota_freq == 0 &&  $interval_months == 0)                          
                 $is_actual = 1;        
