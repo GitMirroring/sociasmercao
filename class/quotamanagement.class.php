@@ -222,7 +222,10 @@ class QuotaManagement
                 }
             }                
         }
-        $this->output = 'this is a test message';
+        if($error == 1)
+            $this->output = 'we are not in month, comparing month from:'.$conf->global->cronJobQuotaLastDate.' (month='.$month.') ,and month from now:'.date().' (month='.(int)date('m').')';
+        if($error == 0)
+            $this->output = 'Done and ok!';
 		return 0;
 	}
 
