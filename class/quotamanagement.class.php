@@ -279,9 +279,9 @@ class QuotaManagement
             if(!$result) //no found, modadherents has no quotas in database
             {
                 //adherent already has no quota, creating list
-                if(!$adherent->date_last_quota)
+                if($adherent->date_last_quota === NULL)
                 {
-                    if(!$adherent->date_creation)
+                    if($adherent->date_creation === NULL)
                     {
                         $adherent->date_creation = strtotime('2016-12-12 01:01:01'); //TODO: what to do with a non creation date user?                        
                     }
