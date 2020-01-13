@@ -38,7 +38,11 @@ require_once DOL_DOCUMENT_ROOT . "/core/lib/admin.lib.php";
 class QuotaManagement
 {
     public $date_last_quota;
-    
+
+    public $update_3monthly_quotas;
+    public $update_6monthly_quotas;
+    public $update_yearly_quotas;
+
 	/**
 	 * Constructor
 	 *
@@ -155,7 +159,53 @@ class QuotaManagement
         
         return $new_quota;
     }
-    
+
+    /**
+	 * Function for setting which quotas to update today!
+	 *
+	 * @return	int			0 if OK, <>0 if KO
+	 */
+	public function whichQuotasToday($force)
+	{
+        $trimonth_array = array(1,4,7,10);
+        $sexmonth_array = array(1,7);
+        if(!isset($force))
+        {
+            $force = FALSE;
+        }
+        //define which quotas to upgrade
+        dol_syslog('upgrading monthly quotas...yes!', LOG_DEBUG);
+        if(in_array((int)date('m'), $trimonth_array)|| $force)
+        {
+            $this->update_3monthly_quotas = TRUE;
+        }
+        else
+        {
+            $this->update_3monthly_quotas = FALSE;
+        }
+        dol_syslog('upgrading 3-monthly quotas...'.($this->update_3monthly_quotas?'yes!':'no!'), LOG_DEBUG);
+        if(in_array((int)date('m'), $sexmonth_array)|| $force)
+        {
+            $this->update_6monthly_quotas = TRUE;
+        }
+        else
+        {
+            $this->update_6monthly_quotas = FALSE;
+        }
+        dol_syslog('upgrading 6-monthly quotas...'.($this->update_6monthly_quotas?'yes!':'no!'), LOG_DEBUG);            
+        if((int)date('m') == 1 || $force)
+        {
+            $this->update_yearly_quotas = TRUE;
+        }
+        else
+        {
+            $this->update_yearly_quotas = FALSE;
+        }
+        dol_syslog('upgrading yearly quotas...'.($this->update_yearly_quotas?'yes!':'no!'), LOG_DEBUG);
+
+        return 0;
+    }
+
 	/**
 	 * Action executed by scheduler
 	 * CAN BE A CRON TASK. In such a case, paramerts come from the schedule job setup field 'Parameters'
@@ -168,8 +218,6 @@ class QuotaManagement
 		//to be executed every day
 		global $conf, $langs, $db;
 		$error = -1;
-        $trimonth_array = array(1,4,7,10);
-        $sexmonth_array = array(1,7);
         
 		if($conf->global->cronJobQuota && $conf->global->cronJobQuotaLastDate) //if configured
 		{
@@ -182,40 +230,11 @@ class QuotaManagement
                 $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
                 //debug tag for forcing quota upgrading
-                $force_updating = TRUE;
-                 
-                //define wich quotas to upgrade
-                dol_syslog('upgrading monthly quotas...yes!', LOG_DEBUG);
-                if(in_array((int)date('m'), $trimonth_array)|| $force_updating)
-                {
-                    $update_3monthly_quotas = TRUE;
-                }
-                else
-                {
-                    $update_3monthly_quotas = FALSE;
-                }
-                dol_syslog('upgrading 3-monthly quotas...'.($update_3monthly_quotas?'yes!':'no!'), LOG_DEBUG);
-                if(in_array((int)date('m'), $sexmonth_array)|| $force_updating)
-                {
-                    $update_6monthly_quotas = TRUE;
-                }
-                else
-                {
-                    $update_6monthly_quotas = FALSE;
-                }
-                dol_syslog('upgrading 6-monthly quotas...'.($update_6monthly_quotas?'yes!':'no!'), LOG_DEBUG);            
-                if((int)date('m') == 1 || $force_updating)
-                {
-                    $update_yearly_quotas = TRUE;
-                }
-                else
-                {
-                    $update_yearly_quotas = FALSE;
-                }
-                dol_syslog('upgrading yearly quotas...'.($update_yearly_quotas?'yes!':'no!'), LOG_DEBUG);
+                $force_updating = FALSE;
+                //define which quotas to upgrade
+                $this->whichQuotasToday($force_updating);            
                 //quotas upgrading
-                $error = $this->upgradeQuotas($my_adherents, $update_3monthly_quotas, $update_6monthly_quotas, $update_yearly_quotas);
-                
+                $error = $this->upgradeQuotas($my_adherents);            
                 if($error == 0)
                 {
                     $conf->global->cronJobQuotaLastDate = date("Y-m-d H:i:s");
@@ -234,13 +253,10 @@ class QuotaManagement
     /**
 	 * Function for upgrading adherents quotas
 	 * @param array(modAdherent) array with all adherents to process, passed by reference as we modify it and cut it with all already procesed adherents removed.
-     * @param bool upgrade 3 monthly quotas
-     * @param bool upgrade 6 monthly quotas
-     * @param bool upgrade yearly quotas
 	 *
 	 * @return  int error  0 ok,  <> 0 if error.
 	 */
-	public function upgradeQuotas(&$my_adherents, $updt3monthly, $updt6monthly, $updtyearly)
+	public function upgradeQuotas(&$my_adherents)
 	{
 		//to be executed every day
 		global $conf, $langs, $db, $user;
@@ -256,20 +272,20 @@ class QuotaManagement
             //checking if we are upgrading monthly quotas or also 3monthly, 6monthly or yearly quotas
             if($adherent->quota_freq == 1)
             {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updt3monthly == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
-                if($updt3monthly == FALSE)
+                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($this->update_3monthly_quotas == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
+                if($this->update_3monthly_quotas == FALSE)
                     break 1;
             }
             if($adherent->quota_freq == 2)
             {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updt6monthly == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
-                if($updt6monthly == FALSE)
+                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($this->update_6monthly_quotas == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
+                if($this->update_6monthly_quotas == FALSE)
                     break 1;
             }
             if($adherent->quota_freq == 3)
             {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($updtyearly == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
-                if($updtyearly == FALSE)
+                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($this->update_yearly_quotas == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
+                if($this->update_yearly_quotas == FALSE)
                     break 1;
             }
 
