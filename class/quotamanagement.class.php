@@ -161,6 +161,33 @@ class QuotaManagement
     }
 
     /**
+	 * Function for telling us if adherent should have it's quota upgraded
+	 *
+	 * @return	bool 		true or false
+	 */
+	public function hasQuotaUpgrading($quota_frequency)
+	{
+        $do_upgrade = FALSE;
+        if($quota_frequency == 0)
+        {
+            $do_upgrade = TRUE;
+        }
+        else if($quota_frequency == 1 && $this->update_3monthly_quotas)
+        {
+            $do_upgrade = TRUE;
+        }
+        else if($quota_frequency == 2 && $this->update_6monthly_quotas)
+        {
+            $do_upgrade = TRUE;
+        }
+        else if($quota_frequency == 3 && $this->update_yearly_quotas)
+        {
+            $do_upgrade = TRUE;
+        }
+        return $do_upgrade;
+    }   
+
+    /**
 	 * Function for setting which quotas to update today!
 	 *
 	 * @return	int			0 if OK, <>0 if KO
@@ -225,7 +252,7 @@ class QuotaManagement
             $month = (int)date('m',strtotime($conf->global->cronJobQuotaLastDate));
 			if((int)date('m') != $month) //if today is new month:
 			{
-               	dol_syslog(__METHOD__, LOG_DEBUG);
+               	dol_syslog(__METHOD__ .', '.dol_now(), LOG_DEBUG);
                 //select all adherents ordered by quota_freq
                 $tmpAdherent = new modAdherents($db);
                 $my_adherents = $tmpAdherent->fetchAll('ASC', 'quota_freq', NULL, 0, array('status' => '>=0'));
@@ -265,58 +292,21 @@ class QuotaManagement
         //go throw all modadherents
         foreach ($my_adherents as $index => $adherent)
         {
-            if($adherent->quota_freq == 0)
-            {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...TRUE!', LOG_DEBUG);
-            }
-            //checking if we are upgrading monthly quotas or also 3monthly, 6monthly or yearly quotas
-            if($adherent->quota_freq == 1)
-            {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($this->update_3monthly_quotas == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
-                if($this->update_3monthly_quotas == FALSE)
+            // adherent has to hav it's quota ugpraded?
+            $do_upgrade = $this->hasQuotaUpgrading($adherent->quota_freq);
+            dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($do_upgrade == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
+            if($do_upgrade == FALSE)
                     break 1;
-            }
-            if($adherent->quota_freq == 2)
-            {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($this->update_6monthly_quotas == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
-                if($this->update_6monthly_quotas == FALSE)
-                    break 1;
-            }
-            if($adherent->quota_freq == 3)
-            {
-                dol_syslog('upgrading adherent:'.$adherent->ref.' ,id:'.$adherent->id.' ,do we upgrade it?...'.($this->update_yearly_quotas == TRUE?'TRUE!':'FALSE!'), LOG_DEBUG);
-                if($this->update_yearly_quotas == FALSE)
-                    break 1;
-            }
-
             //getting las quota of adherent
             $myQuota = new quota($db);
             $result = $myQuota->fetchLast(NULL, $adherent->ref);
             if(!$result) //no found, modadherents has no quotas in database
             {
-                //adherent already has no quota, creating list
-                if($adherent->date_last_quota === NULL || $adherent->date_last_quota == 0)
-                {
-                    if($adherent->date_creation === NULL || $adherent->date_creation == 0)
-                    {
-                        $adherent->date_creation = strtotime('2016-12-01 01:01:01'); //TODO: what to do with a non creation date user?                        
-                    }
-                    $adherent->date_last_quota = $adherent->date_creation;
-                }
+                $adherent->checkDatesConsistency();
                 $num_quotas = $myQuota->createQuotas($adherent->date_last_quota, $adherent->quota_freq, $adherent->quota, $adherent->ref);
                 if($num_quotas <>0)
                 {
-                    if($adherent->status <> -1)
-                    {
-                        if($num_quotas == 1)
-                        {
-                            $adherent->status = 0;
-                        }
-                        if($num_quotas > 1)
-                        {
-                            $adherent->status = 2;
-                        }
-                    }
+                    $adherent->updateStatus($num_quotas);                    
                     $adherent->update($user); //TODO: in one sql transaction would be nicer
                 }
             }
@@ -343,17 +333,7 @@ class QuotaManagement
 
                     if($num_quotas <>0)
                     {
-                        if($adherent->status <> -1)
-                        {
-                            if($num_quotas == 1)
-                            {
-                                $adherent->status = 0;
-                            }
-                            if($num_quotas > 1)
-                            {
-                                $adherent->status = 2;
-                            }
-                        }
+                        $adherent->updateStatus($num_quotas); 
                         $adherent->update($user); //TODO: in one sql transaction would be nicer
                     }
                 }

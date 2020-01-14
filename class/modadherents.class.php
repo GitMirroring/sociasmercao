@@ -846,19 +846,52 @@ class ModAdherents extends CommonObject
         $result = $movements->fetch(NULL,$this->rowid);
         
         return $error;		
-    }  
-/**
- * Class MyObjectLine. You can also remove this and generate a CRUD class for lines objects.
- */
-/*
-class MyObjectLine
-{
-	// @var int ID
-	public $id;
-	// @var mixed Sample line property 1
-	public $prop1;
-	// @var mixed Sample line property 2
-	public $prop2;
-}
-*/
-}
+    }
+
+    /**
+	 * RefreshUpdate $this->status variable, with all unpayid quotas as parameter
+     * @param int number of unpaid quotas
+     * Returns error value, 0 if ok, <> 0 if error.
+	 *
+	 * @return int 
+	 */
+	public function updateStatus($num_quotas)
+	{
+        if($this->status <> -1) // if not disabled
+        {
+            if($num_quotas == 1)
+            {
+                $this->status = 0; // delay
+            }
+            if($num_quotas > 1)
+            {
+                $this->status = 2; // long delay
+            }
+        }
+        return 0;		
+    }
+
+    /**
+	 * checkDatesConsistency, function for checking date_creation and date_last_quota dates
+     * this is needed as we are not 100% sure to already have them after a CSV import
+     *
+     * Returns error value, 0 if ok, <> 0 if error.
+	 *
+	 * @return int 
+	 */
+	public function checkDatesConsistency()
+	{
+        $ret = 0;
+        if($this->date_last_quota === NULL || $this->date_last_quota == 0)
+        {
+            $ret = 1;
+            if($this->date_creation === NULL || $this->date_creation == 0)
+            {
+                $ret = 2;
+                $this->date_creation = dol_now(); // TODO: is it correct to be now?
+                //strtotime('2016-12-01 01:01:01'); // TODO: is it correct to be now?
+            }
+            $this->date_last_quota = $this->date_creation;
+        }
+        return $ret;
+    }
