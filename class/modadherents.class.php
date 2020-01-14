@@ -895,3 +895,4 @@ class ModAdherents extends CommonObject
         }
         return $ret;
     }
+}
