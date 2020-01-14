@@ -321,7 +321,7 @@ class Quota extends CommonObject
 	public function fetchLast($id, $ref = null)
 	{
         
-		$result = $this->fetchCommon($id, $ref, " ORDER BY date_payment DESC ");
+		$result = $this->fetchCommon($id, $ref, " ORDER BY date_quota DESC ");
 		if ($result > 0 && ! empty($this->table_element_line)) $this->fetchLines();
 		return $result;
 	}
