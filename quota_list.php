@@ -413,7 +413,7 @@ $form_adherents = array_map('adherent_info', $my_adherents);
 print '<tr><td style="margin-right:5px;">' .$langs->trans("Member"). '</td>';
 print '<td style="margin-right:5px;">';
 print $id. ' ';
-print $form->selectarray("member_name", $form_adherents, ($id?$form_adherents[$id]:$form_Adherents[1]));
+print $form->selectarray("member_name", $form_adherents, ($id?$id:1));
 print '</td>';
 print '<td style="margin-right:5px;">';
 print '<input type="submit" class="button" name="search_member" value="' .$langs->trans("Load"). '">';
