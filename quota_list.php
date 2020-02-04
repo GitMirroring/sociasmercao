@@ -140,8 +140,12 @@ foreach($object->fields as $key => $val)
         $search[$key]=GETPOST('search_'.$key, 'alpha');
     // id member filtering by added filtering fields added on top of table
     if ($key == 'ref')
-        if ($id)
+    {
+        if ($id && $search[$key] == '')
             $search[$key] = $id;
+        else
+            $id = $search[$key];
+    }
 }
 
 // List of fields to search into when doing a "search in all"
