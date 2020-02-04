@@ -440,16 +440,19 @@ $newcardbutton='';
 print_barre_liste($title, $page, $_SERVER["PHP_SELF"], $param, $sortfield, $sortorder, $massactionbutton, $num, $nbtotalofrecords, 'title_companies', 0, $newcardbutton, '', $limit);
 
 // Add code for pre mass action (confirmation or email presend form)
-$topicmail="SendQuotaRef";
-$modelmail="quota";
-$objecttmp=new Quota($db);
-$trackid='xxxx'.$object->id;
+$topicmail = "SendQuotaRef";
+$modelmail = "quota";
+$objecttmp = new Quota($db);
+$trackid = 'xxxx' .$object->id;
 include DOL_DOCUMENT_ROOT.'/core/tpl/massactions_pre.tpl.php';
 
 if ($search_all)
 {
-	foreach($fieldstosearchall as $key => $val) $fieldstosearchall[$key]=$langs->trans($val);
-	print '<div class="divsearchfieldfilter">'.$langs->trans("FilterOnInto", $search_all) . join(', ', $fieldstosearchall).'</div>';
+	foreach($fieldstosearchall as $key => $val)
+        $fieldstosearchall[$key]=$langs->trans($val);
+	print '<div class="divsearchfieldfilter">';
+    print $langs->trans("FilterOnInto", $search_all) . join(', ', $fieldstosearchall);
+    print '</div>';
 }
 
 $moreforfilter = '';
@@ -469,13 +472,12 @@ if (! empty($moreforfilter))
 	print '</div>';
 }
 
-$varpage=empty($contextpage)?$_SERVER["PHP_SELF"]:$contextpage;
-$selectedfields=$form->multiSelectArrayWithCheckbox('selectedfields', $arrayfields, $varpage);	// This also change content of $arrayfields
-$selectedfields.=(count($arrayofmassactions) ? $form->showCheckAddButtons('checkforselect', 1) : '');
+$varpage = empty($contextpage)?$_SERVER["PHP_SELF"]:$contextpage;
+$selectedfields = $form->multiSelectArrayWithCheckbox('selectedfields', $arrayfields, $varpage);	// This also change content of $arrayfields
+$selectedfields .= (count($arrayofmassactions) ? $form->showCheckAddButtons('checkforselect', 1) : '');
 
 print '<div class="div-table-responsive">';		// You can use div-table-responsive-no-min if you dont need reserved height for your table
-print '<table class="tagtable liste'.($moreforfilter?" listwithfilterbefore":"").'">'."\n";
-
+print '<table class="tagtable liste' .($moreforfilter?" listwithfilterbefore":""). '">';
 
 // Fields title search
 // --------------------------------------------------------------------
@@ -487,7 +489,7 @@ foreach($object->fields as $key => $val)
 	if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	if (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'integer', 'real'))) $cssforfield.=($cssforfield?' ':'').'right';
 	if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-    if($key != 'ref')
+    if ($key != 'ref')
     {
         if (! empty($arrayfields['t.'.$key]['checked']))
             print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
@@ -523,6 +525,7 @@ foreach($object->fields as $key => $val)
         if ($key == 'ref')
         {
             $arrayfields['t.'.$key]['label'] = $langs->trans('Member');
+            $cssforfield.=($cssforfield?' ':'').'right';
         }
 		print getTitleFieldOfList($arrayfields['t.'.$key]['label'], 0, $_SERVER['PHP_SELF'], 't.'.$key, '', $param, ($cssforfield?'class="'.$cssforfield.'"':''), $sortfield, $sortorder, ($cssforfield?$cssforfield.' ':''))."\n";
 	}
