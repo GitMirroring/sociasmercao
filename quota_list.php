@@ -1,6 +1,6 @@
 <?php
 /* Copyright (C) 2007-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
+ * Copyright (C) 2019-2020 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
  * This file is part of SociasMercao
  *

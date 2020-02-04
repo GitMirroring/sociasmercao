@@ -588,6 +588,8 @@ while($obj = $db->fetch_object($resql))
                 {
                     print $object->showOutputField($val, $key, $obj->$key, '');
                     $csv_row[] = $obj->$key;
+                    if($key == 'ref')
+                        print ' - ' . $my_adherents[$obj->$key]->lastname . ' ' . $my_adherents[$obj->$key]->firstname;
                 }
                 print '</td>';
                 if (! $i) $totalarray['nbfield']++;
