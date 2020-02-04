@@ -126,7 +126,7 @@ if ($user->societe_id > 0)	// Protection if external user
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all", 'alpha'));
 $search=array();
-
+print $id;
 foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key, 'alpha'))
@@ -287,7 +287,7 @@ $sql=preg_replace('/, $/','', $sql);
 */
 
 $sql.=$db->order($sortfield, $sortorder);
-
+print '\n' .$sql;
 // Count total nb of records
 $nbtotalofrecords = '';
 if (empty($conf->global->MAIN_DISABLE_FULL_SCANLIST))
