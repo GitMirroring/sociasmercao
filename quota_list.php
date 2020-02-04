@@ -211,9 +211,9 @@ if( $search_member == $langs->trans("Load"))
 }
 // print $id . "\n";
 
-$form=new Form($db);
+$form = new Form($db);
 
-$now=dol_now();
+$now = dol_now();
 
 //$help_url="EN:Module_MyObject|FR:Module_MyObject_FR|ES:Módulo_MyObject";
 $help_url='';
@@ -228,30 +228,45 @@ foreach($object->fields as $key => $val)
 }
 // Add fields from extrafields
 if (! empty($extrafields->attributes[$object->table_element]['label']))
-	foreach ($extrafields->attributes[$object->table_element]['label'] as $key => $val) $sql.=($extrafields->attributes[$object->table_element]['type'][$key] != 'separate' ? "ef.".$key.' as options_'.$key.', ' : '');
+	foreach ($extrafields->attributes[$object->table_element]['label'] as $key => $val)
+        $sql.=($extrafields->attributes[$object->table_element]['type'][$key] != 'separate' ? "ef.".$key.' as options_'.$key.', ' : '');
 // Add fields from hooks
 $parameters=array();
 $reshook=$hookmanager->executeHooks('printFieldListSelect', $parameters, $object);    // Note that $action and $object may have been modified by hook
 $sql.=$hookmanager->resPrint;
 $sql=preg_replace('/, $/', '', $sql);
 $sql.= " FROM ".MAIN_DB_PREFIX.$object->table_element." as t";
-if (is_array($extrafields->attributes[$object->table_element]['label']) && count($extrafields->attributes[$object->table_element]['label'])) $sql.= " LEFT JOIN ".MAIN_DB_PREFIX.$object->table_element."_extrafields as ef on (t.rowid = ef.fk_object)";
-if ($object->ismultientitymanaged == 1) $sql.= " WHERE t.entity IN (".getEntity($object->element).")";
-else $sql.=" WHERE 1 = 1";
+
+if (is_array($extrafields->attributes[$object->table_element]['label']) && count($extrafields->attributes[$object->table_element]['label']))
+    $sql.= " LEFT JOIN ".MAIN_DB_PREFIX.$object->table_element."_extrafields as ef on (t.rowid = ef.fk_object)";
+
+if ($object->ismultientitymanaged == 1)
+    $sql.= " WHERE t.entity IN (".getEntity($object->element).")";
+else
+    $sql.=" WHERE 1 = 1";
+
 foreach($search as $key => $val)
 {
-	if ($key == 'status' && $search[$key] == -1) continue;
-	$mode_search=(($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]))?1:0);
-	if ($search[$key] != '') $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
+	if ($key == 'status' && $search[$key] == -1)
+        continue;
+	$mode_search = (($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]))?1:0);
+
+	if ($search[$key] != '')
+        $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
 }
+
 //$id member filtering
 if($id)
 {
     $sql .= ' AND t.ref = "' . $id . '"';
 }
-if ($search_all) $sql.= natural_search(array_keys($fieldstosearchall), $search_all);
+
+if ($search_all)
+    $sql.= natural_search(array_keys($fieldstosearchall), $search_all);
+
 // Add where from extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_sql.tpl.php';
+
 // Add where from hooks
 $parameters=array();
 $reshook=$hookmanager->executeHooks('printFieldListWhere', $parameters, $object);    // Note that $action and $object may have been modified by hook
@@ -289,9 +304,7 @@ if (empty($conf->global->MAIN_DISABLE_FULL_SCANLIST))
 }
 // if total of record found is smaller than limit, no need to do paging and to restart another select with limits set.
 if (is_numeric($nbtotalofrecords) && $limit > $nbtotalofrecords)
-{
-	$num = $nbtotalofrecords;
-}
+    $num = $nbtotalofrecords;
 else
 {
 	$sql.= $db->plimit($limit+1, $offset);
@@ -322,6 +335,7 @@ if ($num == 1 && ! empty($conf->global->MAIN_SEARCH_DIRECT_OPEN_IF_ONLY_ONE) && 
 llxHeader('', $title, $help_url);
 
 // Example : Adding jquery code
+/*
 print '<script type="text/javascript" language="javascript">
 jQuery(document).ready(function() {
 	function init_myfunc()
@@ -335,63 +349,77 @@ jQuery(document).ready(function() {
 	});
 });
 </script>';
+*/
 
-$arrayofselected=is_array($toselect)?$toselect:array();
-
+$arrayofselected = is_array($toselect)?$toselect:array();
 $param='';
-if (! empty($contextpage) && $contextpage != $_SERVER["PHP_SELF"]) $param.='&contextpage='.urlencode($contextpage);
-if ($limit > 0 && $limit != $conf->liste_limit) $param.='&limit='.urlencode($limit);
+
+if (! empty($contextpage) && $contextpage != $_SERVER["PHP_SELF"])
+    $param .= '&contextpage='.urlencode($contextpage);
+if ($limit > 0 && $limit != $conf->liste_limit)
+    $param .= '&limit='.urlencode($limit);
+
 foreach($search as $key => $val)
 {
-    if (is_array($search[$key]) && count($search[$key])) foreach($search[$key] as $skey) $param.='&search_'.$key.'[]='.urlencode($skey);
-    else $param.= '&search_'.$key.'='.urlencode($search[$key]);
+    if (is_array($search[$key]) && count($search[$key]))
+        foreach($search[$key] as $skey)
+            $param .= '&search_' .$key. '[]=' .urlencode($skey);
+    else $param .= '&search_' .$key. '=' .urlencode($search[$key]);
 }
 if($id)
-{
     $param .= '&id='.$id;
-}
-if ($optioncss != '')     $param.='&optioncss='.urlencode($optioncss);
+if ($optioncss != '')
+    $param.='&optioncss='.urlencode($optioncss);
 // Add $param from extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_param.tpl.php';
-
 // List of mass actions available
 $arrayofmassactions =  array(
 	//'presend'=>$langs->trans("SendByMail"),
 	//'builddoc'=>$langs->trans("PDFMerge"),
 );
-if ($user->rights->sociasmercao->delete) $arrayofmassactions['predelete']='<span class="fa fa-trash paddingrightonly"></span>'.$langs->trans("Delete");
-if (GETPOST('nomassaction', 'int') || in_array($massaction, array('presend','predelete'))) $arrayofmassactions=array();
-$massactionbutton=$form->selectMassAction('', $arrayofmassactions);
+if ($user->rights->sociasmercao->delete)
+    $arrayofmassactions['predelete'] = '<span class="fa fa-trash paddingrightonly"></span>' .$langs->trans("Delete");
+if (GETPOST('nomassaction', 'int') || in_array($massaction, array('presend','predelete')))
+    $arrayofmassactions = array();
+$massactionbutton = $form->selectMassAction('', $arrayofmassactions);
 
-print '<form method="POST" id="searchFormList" action="'.$_SERVER["PHP_SELF"].'">';
-if ($optioncss != '') print '<input type="hidden" name="optioncss" value="'.$optioncss.'">';
-print '<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
+// HTML form
+// filtering by member number, or member name
+print '<form method="POST" id="searchFormList" action="' .$_SERVER["PHP_SELF"]. '">';
+if ($optioncss != '') print '<input type="hidden" name="optioncss" value="' .$optioncss. '">';
+print '<input type="hidden" name="token" value="' .$_SESSION['newtoken']. '">';
 print '<input type="hidden" name="formfilteraction" id="formfilteraction" value="list">';
 print '<input type="hidden" name="action" value="list">';
-print '<input type="hidden" name="sortfield" value="'.$sortfield.'">';
-print '<input type="hidden" name="sortorder" value="'.$sortorder.'">';
-print '<input type="hidden" name="page" value="'.$page.'">';
-print '<input type="hidden" name="contextpage" value="'.$contextpage.'">';
+print '<input type="hidden" name="sortfield" value="' .$sortfield. '">';
+print '<input type="hidden" name="sortorder" value="' .$sortorder. '">';
+print '<input type="hidden" name="page" value="' .$page. '">';
+print '<input type="hidden" name="contextpage" value="' .$contextpage. '">';
 
-// adherent selection menu
-print '<table class="border" width="100%">'."\n";
-//search by member number
-print '<tr><td>'.$langs->trans("Number").'</td><td><';
-print 'input type="number" name="id" size="10" step="1" min="1" value="'.($id?$id:1).'"></td>';
-print '<td><input type="submit" class="button" name="search_num" value="'.$langs->trans("Load").'"> </td>';
+// adherent filtering menu
+print '<table class="border">'."\n";
+// filter by member number
+print '<tr><td style="margin-right:5px;">' .$langs->trans("Number"). '</td>';
+print '<td style="margin-right:5px;">';
+print '<input type="number" name="id" size="10" step="1" min="1" value="' .($id?$id:1). '"></td>';
+print '<td style="margin-right:5px;">';
+print '<input type="submit" class="button" name="search_num" value="' .$langs->trans("Load"). '"> </td>';
 print '</tr>'."\n";
 
 function adherent_info($n)
 {
-    return ($n->lastname. ' '. $n->firstname . ' - ' . $n->id);
+    return ($n->lastname. ' ' .$n->firstname. ' - ' .$n->id);
 }
 
 $form_adherents = array_map('adherent_info', $my_adherents);
 
-// search by member lastname, firstname
-print '<tr><td>'.$langs->trans("Member").'</td><td>';
-print $form->selectarray("member_name", $form_adherents, ($id?$form_adherents[$id]:$form_Adherents[1])) . '</td>';
-print '<td><input type="submit" class="button" name="search_member" value="'.$langs->trans("Load").'"> </td>';
+// filter by member lastname, firstname
+print '<tr><td style="margin-right:5px;">' .$langs->trans("Member"). '</td><td>';
+print '<td style="margin-right:5px;">'
+print $form->selectarray("member_name", $form_adherents, ($id?$form_adherents[$id]:$form_Adherents[1]));
+print'</td>';
+print '<td style="margin-right:5px;">';
+print '<input type="submit" class="button" name="search_member" value="' .$langs->trans("Load") '">';
+print '</td>';
 print "</tr> \n";
 print '</table>'."\n";
 
