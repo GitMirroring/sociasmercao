@@ -494,6 +494,11 @@ foreach($object->fields as $key => $val)
         if (! empty($arrayfields['t.'.$key]['checked']))
             print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
     }
+    // if first column, blank cell,
+    // as it's to difficult to make a personalizes search for member id or name
+    // TODO?
+    else
+        print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"></td>';
 }
 // Extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_input.tpl.php';
