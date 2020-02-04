@@ -126,7 +126,14 @@ if ($user->societe_id > 0)	// Protection if external user
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all", 'alpha'));
 $search=array();
-print $id;
+
+//if search_member triggered
+if( $search_member == $langs->trans("Load"))
+{
+    $id = (int)$member_name;
+}
+//
+
 foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key, 'alpha'))
@@ -162,8 +169,6 @@ if (is_array($extrafields->attributes[$object->table_element]['label']) && count
 }
 $object->fields = dol_sort_array($object->fields, 'position');
 $arrayfields = dol_sort_array($arrayfields, 'position');
-
-
 
 /*
  * Actions
@@ -209,11 +214,6 @@ if (empty($reshook))
 /*
  * View
  */
-if( $search_member == $langs->trans("Load"))
-{
-    $id = (int)$member_name;
-}
-// print $id . "\n";
 
 $form = new Form($db);
 
