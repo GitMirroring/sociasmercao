@@ -490,16 +490,9 @@ foreach($object->fields as $key => $val)
 	if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	if (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'integer', 'real'))) $cssforfield.=($cssforfield?' ':'').'right';
 	if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-    //if ($key != 'ref')
-        //{
-        if (! empty($arrayfields['t.'.$key]['checked']))
-            print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
-        //}
-    // if first column, blank cell,
-    // as it's to difficult to make a personalizes search for member id or name
-    // TODO?
-    //else
-    //    print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"></td>';
+    if ($key == 'ref') $cssforfield.=($cssforfield?' ':'').'right';
+    if (! empty($arrayfields['t.'.$key]['checked']))
+        print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
 }
 // Extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_input.tpl.php';
