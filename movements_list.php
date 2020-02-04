@@ -1,6 +1,6 @@
 <?php
 /* Copyright (C) 2007-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
+ * Copyright (C) 2019-2020 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
  * This file is part of SociasMercao
  *
@@ -64,6 +64,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php';
 
 // load mymodule libraries
 require_once __DIR__ . '/class/movements.class.php';
+require_once __DIR__ . '/class/modadherents.class.php';
 
 // for other modules
 //dol_include_once('/othermodule/class/otherobject.class.php');
