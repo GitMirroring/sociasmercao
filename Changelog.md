@@ -1,5 +1,11 @@
 # CHANGELOG MYMODULE FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
 
+## 0.1.rc2 (2020/02/04)
++ BUGFIX: automatic quotas creation task
++ IMPROVE: custom filters in quotas and movements list added and improved
++ IMPROVE: automatic movement by default in new deposit and new buy
++ IMPROVE: upgraded translations (es, en, fr)
+
 ## 0.1.rc1 (2019/10/25)
 + Initial public testing version.
 + adherents managment with quotas.
@@ -7,7 +13,7 @@
 + etc.
 
 ```
- Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org)>
+ Copyright (C) 2019-2020 Pixelada S. Coop. And. <info(at)pixelada(dot)org)>
  
  This file is part of SociasMercao
  
