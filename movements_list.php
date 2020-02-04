@@ -387,6 +387,7 @@ print '<input type="hidden" name="page" value="'.$page.'">';
 print '<input type="hidden" name="contextpage" value="'.$contextpage.'">';
 
 // filter by member number
+print '<table>';
 print '<tr><td style="margin-right:5px;">' .$langs->trans("Number"). '</td>';
 print '<td style="margin-right:5px;">';
 print '<input type="number" name="id" size="10" step="1" min="1" value="' .($id?$id:1). '"></td>';
