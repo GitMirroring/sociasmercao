@@ -253,7 +253,7 @@ foreach($search as $key => $val)
 {
 	if ($key == 'status' && $search[$key] == -1)
         continue;
-	$mode_search = (($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]))?1:0);
+	$mode_search = (($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]) || $key == 'ref')?1:0);
 
 	if ($search[$key] != '')
         $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
