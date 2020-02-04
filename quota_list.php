@@ -126,9 +126,15 @@ if ($user->societe_id > 0)	// Protection if external user
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all", 'alpha'));
 $search=array();
+
 foreach($object->fields as $key => $val)
 {
-	if (GETPOST('search_'.$key, 'alpha')) $search[$key]=GETPOST('search_'.$key, 'alpha');
+	if (GETPOST('search_'.$key, 'alpha'))
+        $search[$key]=GETPOST('search_'.$key, 'alpha');
+    // id member filtering by added filtering fields added on top of table
+    if ($key == 'ref')
+        if ($id)
+            $search[$key] = $id;
 }
 
 // List of fields to search into when doing a "search in all"
@@ -200,8 +206,6 @@ if (empty($reshook))
 	include DOL_DOCUMENT_ROOT.'/core/actions_massactions.inc.php';
 }
 
-
-
 /*
  * View
  */
@@ -253,12 +257,6 @@ foreach($search as $key => $val)
 
 	if ($search[$key] != '')
         $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
-}
-
-//$id member filtering
-if($id)
-{
-    $sql .= ' AND t.ref = "' . $id . '"';
 }
 
 if ($search_all)
