@@ -418,7 +418,7 @@ print '<td style="margin-right:5px;">';
 print $form->selectarray("member_name", $form_adherents, ($id?$form_adherents[$id]:$form_Adherents[1]));
 print '</td>';
 print '<td style="margin-right:5px;">';
-print '<input type="submit" class="button" name="search_member" value="' .$langs->trans("Load") '">';
+print '<input type="submit" class="button" name="search_member" value="' .$langs->trans("Load"). '">';
 print '</td>';
 print "</tr> \n";
 print '</table>'."\n";
