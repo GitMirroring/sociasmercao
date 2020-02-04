@@ -517,8 +517,10 @@ foreach($object->fields as $key => $val)
 	$cssforfield='';
 	if (in_array($val['type'], array('date','datetime','timestamp'))) $cssforfield.=($cssforfield?' ':'').'center';
 	if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
-	if (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'integer', 'real'))) $cssforfield.=($cssforfield?' ':'').'right';
-	if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
+	if (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'double(10,2)', 'integer', 'real')) && $key != 'status')
+        $cssforfield.=($cssforfield?' ':'').'right';
+	if ($key == 'status')
+        $cssforfield.=($cssforfield?' ':'').'center';
 	if (! empty($arrayfields['t.'.$key]['checked']))
 	{
         if ($key == 'ref')
