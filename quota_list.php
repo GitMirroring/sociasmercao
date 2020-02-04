@@ -412,7 +412,6 @@ $form_adherents = array_map('adherent_info', $my_adherents);
 // filter by member lastname, firstname
 print '<tr><td style="margin-right:5px;">' .$langs->trans("Member"). '</td>';
 print '<td style="margin-right:5px;">';
-print $id. ' ';
 print $form->selectarray("member_name", $form_adherents, ($id?$id:1));
 print '</td>';
 print '<td style="margin-right:5px;">';
@@ -487,16 +486,16 @@ foreach($object->fields as $key => $val)
 	if (in_array($val['type'], array('timestamp'))) $cssforfield.=($cssforfield?' ':'').'nowrap';
 	if (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'integer', 'real'))) $cssforfield.=($cssforfield?' ':'').'right';
 	if ($key == 'status') $cssforfield.=($cssforfield?' ':'').'center';
-    if ($key != 'ref')
-    {
+    //if ($key != 'ref')
+        //{
         if (! empty($arrayfields['t.'.$key]['checked']))
             print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"><input type="text" class="flat maxwidth75" name="search_'.$key.'" value="'.dol_escape_htmltag($search[$key]).'"></td>';
-    }
+        //}
     // if first column, blank cell,
     // as it's to difficult to make a personalizes search for member id or name
     // TODO?
-    else
-        print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"></td>';
+    //else
+    //    print '<td class="liste_titre'.($cssforfield?' '.$cssforfield:'').'"></td>';
 }
 // Extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_input.tpl.php';
