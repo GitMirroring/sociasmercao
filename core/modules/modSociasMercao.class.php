@@ -1,5 +1,5 @@
 <?php
-/* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
+/* Copyright (C) 2019-2020 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
  *
  * This file is part of SociasMercao
  *
@@ -68,7 +68,7 @@ class modSociasMercao extends DolibarrModules
 		$this->editor_url = 'https://pixelada.org';
 
 		// Possible values for version are: 'development', 'experimental', 'dolibarr', 'dolibarr_deprecated' or a version string like 'x.y.z'
-		$this->version = '0.1.rc1';
+		$this->version = '0.1.rc2';
 
         //Url to the file with your last numberversion of this module
         //$this->url_last_version = 'http://www.example.com/versionmodule.txt';
