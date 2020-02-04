@@ -75,3 +75,12 @@ QuotaType = Fee payment method
 MemberQuota = Fee amount
 PaymentManual = Manual payment
 PaymentMonthly = Monthly payment
+
+# fields, in new movement forms
+MovementType = Movement type
+NewBuy = New buy
+OtherPayments = Other payments
+NewDeposit = New deposit
+ProductBack = Product back
+BottlesBack = Bottle back
+Member = Member

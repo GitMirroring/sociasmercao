@@ -23,7 +23,8 @@
 ModuleMyModuleName = SociasMercao
 # Module description 'ModuleMyModuleDesc'
 ModuleMyModuleDesc = SociasMercao est un module de Dolibarr, pensé pour une gestion advancée des adherents. 
-SociasMercaoArea = ¡Bienvenue à Socias Mercao! 
+SociasMercaoArea = ¡Bienvenue à Socias Mercao!
+Load = Charger
 
 #
 # Page d'administration
@@ -54,3 +55,12 @@ MyWidgetDescription = Description de mon widget
 
 QuotaType = Façon de payer la contribution
 MemberQuota = Contribution
+
+# fields, in new movement forms
+MovementType = Type de movèment
+NewBuy = Nouvelle achete
+OtherPayments = Autres payments
+NewDeposit = Nouvell deposit
+ProductBack = Produits retournes
+BottlesBack = Bottles retournes
+Member = Adhérent
