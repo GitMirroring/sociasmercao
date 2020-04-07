@@ -149,7 +149,7 @@ foreach($object->fields as $key => $val)
             $id = $search[$key];
     }
 }
-
+print ($id);
 // List of fields to search into when doing a "search in all"
 $fieldstosearchall = array();
 foreach($object->fields as $key => $val)
