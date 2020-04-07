@@ -79,6 +79,7 @@ $confirm    = GETPOST('confirm', 'alpha');												// Result of a confirmatio
 $search_member   = GETPOST('search_member', 'alpha');									// Searching by member
 $member_name = GETPOST('member_name', 'alpha');                                         // search id, by form combobox member selection
 $search_num   = GETPOST('search_num', 'alpha');									        // Searching by member number
+$member_id			= GETPOST('member_id', 'int');
 $cancel     = GETPOST('cancel', 'alpha');												// We click on a Cancel button
 $toselect   = GETPOST('toselect', 'array');												// Array of ids of elements selected into a list
 $contextpage= GETPOST('contextpage', 'aZ')?GETPOST('contextpage', 'aZ'):'myobjectlist';   // To manage different context of search
@@ -126,13 +127,7 @@ if ($user->societe_id > 0)	// Protection if external user
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all", 'alpha'));
 $search=array();
-//if search_num triggered, we override ref search, part1
-$member_id = 0;
-if( $search_num == $langs->trans("Load"))
-{
-	$member_id = $id;
-}
-//
+
 foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key, 'alpha'))
