@@ -85,7 +85,7 @@ $backtopage = GETPOST('backtopage', 'alpha');											// Go back to a dedicate
 $optioncss  = GETPOST('optioncss', 'aZ');												// Option for the css output (always '' except when 'print')
 
 $id			= GETPOST('id', 'int');
-print($id);
+
 $csv_header = array();
 $csv_data = array();
 
@@ -135,7 +135,7 @@ if( $search_member == $langs->trans("Load"))
     $id = (int)$member_name;
 }
 //
-
+print ($id);
 foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key, 'alpha'))
