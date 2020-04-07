@@ -78,6 +78,7 @@ $show_files = GETPOST('show_files', 'int');												// Show files area genera
 $confirm    = GETPOST('confirm', 'alpha');												// Result of a confirmation
 $search_member   = GETPOST('search_member', 'alpha');									// Searching by member
 $member_name = GETPOST('member_name', 'alpha');  
+$member_id			= GETPOST('member_id', 'int');
 $search_num   = GETPOST('search_num', 'alpha');									// Searching by member id
 $cancel     = GETPOST('cancel', 'alpha');												// We click on a Cancel button
 $toselect   = GETPOST('toselect', 'array');												// Array of ids of elements selected into a list
@@ -130,12 +131,6 @@ if ($user->societe_id > 0)	// Protection if external user
 $search_all=trim(GETPOST("search_all", 'alpha'));
 $search=array();
 
-//if search_num triggered, we override ref search, part1
-$member_id = 0;
-if( $search_num == $langs->trans("Load"))
-{
-	$member_id = $id;
-}
 //
 foreach($object->fields as $key => $val)
 {	
@@ -403,7 +398,7 @@ print '<input type="hidden" name="contextpage" value="'.$contextpage.'">';
 print '<table>';
 print '<tr><td style="margin-right:5px;">' .$langs->trans("Number"). '</td>';
 print '<td style="margin-right:5px;">';
-print '<input type="number" name="id" size="10" step="1" min="1" value="' .($id?$id:1). '"></td>';
+print '<input type="number" name="member_id" size="10" step="1" min="1" value="' .($id?$id:1). '"></td>';
 print '<td style="margin-right:5px;">';
 print '<input type="submit" class="button" name="search_num" value="' .$langs->trans("Load"). '"> </td>';
 print '</tr>'."\n";
