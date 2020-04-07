@@ -146,17 +146,20 @@ foreach($object->fields as $key => $val)
 			$id = $search[$key];
     }
 }
+print('id='.$id.' and $search[ref]='.$search['ref']);
 //if search_member triggered, we override ref search
 if( $search_member == $langs->trans("Load"))
 {
 	$search['ref'] = (int)$member_name;
 	$id = (int)$member_name;
 }
+print('id='.$id.' and $search[ref]='.$search['ref']);
 if( $search_num == $langs->trans("Load"))
 {
 	$search['ref'] = (int)$member_id;
 	$id = (int)$member_id;
 }
+print('id='.$id.' and $search[ref]='.$search['ref']);
 //
 // List of fields to search into when doing a "search in all"
 $fieldstosearchall = array();
