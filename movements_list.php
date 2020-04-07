@@ -364,7 +364,8 @@ jQuery(document).ready(function() {
 	jQuery("#mybutton").click(function() {
 		init_myfunc();
 	});
-});
+	jQuery("#button_removefilter_x").focus();
+});  
 </script>';
 
 $arrayofselected=is_array($toselect)?$toselect:array();
