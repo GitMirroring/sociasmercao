@@ -297,7 +297,7 @@ if($sortfield == 't.rowid')
     $sortorder = 'desc';
 }
 $sql.=$db->order($sortfield, $sortorder);
-
+print($sql);
 // Count total nb of records
 $nbtotalofrecords = '';
 if (empty($conf->global->MAIN_DISABLE_FULL_SCANLIST))
