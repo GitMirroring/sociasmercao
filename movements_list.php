@@ -132,7 +132,8 @@ $search=array();
 //if search_member triggered
 if( $search_member == $langs->trans("Load"))
 {
-    $search['ref'] = (int)$member_name;
+	$search['ref'] = (int)$member_name;
+	$id = (int)$member_name;
 }
 //
 foreach($object->fields as $key => $val)
