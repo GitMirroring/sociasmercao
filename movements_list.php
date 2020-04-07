@@ -132,10 +132,9 @@ $search=array();
 //if search_member triggered
 if( $search_member == $langs->trans("Load"))
 {
-    $id = (int)$member_name;
+    $search['ref'] = (int)$member_name;
 }
 //
-print ($id);
 foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key, 'alpha'))
