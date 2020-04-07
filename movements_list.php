@@ -142,7 +142,6 @@ foreach($object->fields as $key => $val)
 			$id = $search[$key];
     }
 }
-
 //if search_member triggered, we override ref search
 if( $search_member == $langs->trans("Load"))
 {
