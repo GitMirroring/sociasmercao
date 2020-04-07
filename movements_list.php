@@ -144,6 +144,7 @@ foreach($object->fields as $key => $val)
     // id member filtering by added filtering fields added on top of table
     if ($key == 'ref')
     {
+		print('id='.$id.' and $search['.$key.']='.$search[$key]);
         if ($id && $search[$key] == '')
             $search[$key] = $id;
 		else
