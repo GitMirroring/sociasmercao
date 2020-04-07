@@ -126,14 +126,13 @@ if ($user->societe_id > 0)	// Protection if external user
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all", 'alpha'));
 $search=array();
-
-//if search_member triggered
-if( $search_member == $langs->trans("Load"))
+//if search_num triggered, we override ref search, part1
+$member_id = 0;
+if( $search_num == $langs->trans("Load"))
 {
-    $id = (int)$member_name;
+	$member_id = $id;
 }
 //
-
 foreach($object->fields as $key => $val)
 {
 	if (GETPOST('search_'.$key, 'alpha'))
@@ -147,6 +146,18 @@ foreach($object->fields as $key => $val)
             $id = $search[$key];
     }
 }
+//if search_member triggered, we override ref search
+if( $search_member == $langs->trans("Load"))
+{
+	$search['ref'] = (int)$member_name;
+	$id = (int)$member_name;
+}
+if( $search_num == $langs->trans("Load"))
+{
+	$search['ref'] = (int)$member_id;
+	$id = (int)$member_id;
+}
+//
 
 // List of fields to search into when doing a "search in all"
 $fieldstosearchall = array();
