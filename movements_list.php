@@ -158,8 +158,8 @@ if( $search_member == $langs->trans("Load"))
 }
 if( $search_num == $langs->trans("Load"))
 {
-	$search['ref'] = (int)$member_num;
-	$id = (int)$member_num;
+	$search['ref'] = (int)$member_id;
+	$id = (int)$member_id;
 }
 //
 
