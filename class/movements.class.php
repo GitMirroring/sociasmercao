@@ -83,7 +83,7 @@ class Movements extends CommonObject
      * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
      */
 	public $fields=array(
-	    'rowid' => array('type'=>'integer', 'label'=>'TechnicalID', 'enabled'=>1, 'visible'=>-1, 'position'=>1, 'notnull'=>1, 'index'=>1, 'comment'=>"Id",),
+	    	'rowid' => array('type'=>'integer', 'label'=>'TechnicalID', 'enabled'=>1, 'visible'=>-1, 'position'=>1, 'notnull'=>1, 'index'=>1, 'comment'=>"Id",),
 		'ref' => array('type'=>'varchar(128)', 'label'=>'UserId', 'enabled'=>1, 'visible'=>1, 'position'=>10, 'notnull'=>1, 'index'=>1, 'searchall'=>1, 'comment'=>"Reference of member", 'showoncombobox'=>'1',),
 		'label' => array('type'=>'varchar(255)', 'label'=>'Label', 'enabled'=>1, 'visible'=>-1, 'position'=>30, 'notnull'=>-1, 'searchall'=>1, 'help'=>"Help text", 'showoncombobox'=>'1',),
 		'amount' => array('type'=>'double(10,2)', 'label'=>'Amount', 'enabled'=>1, 'visible'=>1, 'position'=>40, 'notnull'=>1, 'isameasure'=>'1', 'help'=>"Amount",),
@@ -95,10 +95,10 @@ class Movements extends CommonObject
 		'fk_user_modif' => array('type'=>'integer', 'label'=>'UserModif', 'enabled'=>1, 'visible'=>-2, 'position'=>511, 'notnull'=>-1,),
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>1, 'visible'=>-2, 'position'=>1000, 'notnull'=>-1,),
 		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>-1, 'position'=>1000, 'notnull'=>0, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Borrador', '1'=>'Activo', '-1'=>'Cancelado')),
-	    'credit_prev'        =>array('type'=>'double(10,2)',      'label'=>'CreditPrev', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>530),
-	    'credit_final'        =>array('type'=>'double(10,2)',      'label'=>'CreditFinal', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>540),
-	    'mov_type'        =>array('type'=>'integer', 'label'=>'MovementType', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1, 'index'=>1, 'position'=>520),
-       	'quota_type'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>0,  'default'=>0, 'notnull'=>0,  'index'=>1, 'position'=>550),
+	    	'credit_prev'        =>array('type'=>'double(10,2)',      'label'=>'CreditPrev', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>530),
+		'credit_final'        =>array('type'=>'double(10,2)',      'label'=>'CreditFinal', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1,  'index'=>1, 'position'=>540),
+	    	'mov_type'        =>array('type'=>'integer', 'label'=>'MovementType', 'enabled'=>1, 'visible'=>1,  'default'=>0, 'notnull'=>1, 'index'=>1, 'position'=>520),
+       		'quota_type'        =>array('type'=>'integer',      'label'=>'QuotaType',           'enabled'=>1, 'visible'=>0,  'default'=>0, 'notnull'=>0,  'index'=>1, 'position'=>550),
 	);
 
 	public $rowid;
