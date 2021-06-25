@@ -204,7 +204,7 @@ if (empty($reshook))
            ($action == 'addPayment'?$myModAdherents->credit = $myModAdherents->credit - $object->amount:$myModAdherents->credit = $myModAdherents->credit + $object->amount);        
            $object->credit_final = $myModAdherents->credit;
            $object->quota_type = $myModAdherents->quota_type;
-          	   	
+           if($action == 'addPayment') $object->mov_type = 20;	   	
 		   $result = $object->create($user);
 		   if ($result > 0)
 		   {
@@ -430,9 +430,12 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
     print '<tr><td class="fieldrequired">'.$langs->trans("Amount").'</td><td><input type="number" name="amount" size="20" step="0.01" min="0.01" value="'.($object->amount?$object->amount:NULL).'"></td></tr>'."\n";
    
     // movement type
-    print '<tr><td>'.$langs->trans("MovementType").'</td><td>';
-	print $form->selectarray("mov_type", ($action == 'newDeposit'?$object->array_DepositMovement_type:$object->array_PaymentMovement_type), ($object->mov_type>0?$object->mov_type:($action == 'newDeposit'?10:20)));
-	print "</td></tr>";
+    // showed only in case of newdeposit
+    if ($action == 'newDeposit') {
+        print '<tr><td>'.$langs->trans("MovementType").'</td><td>';
+        print $form->selectarray("mov_type", ($action == 'newDeposit'?$object->array_DepositMovement_type:$object->array_PaymentMovement_type), ($object->mov_type>0?$object->mov_type:($action == 'newDeposit'?10:20)));
+        print "</td></tr>";
+    }
       
     //date
     print '<tr><td class="fieldrequired">'.$langs->trans("Date").'</td>'."\n";
