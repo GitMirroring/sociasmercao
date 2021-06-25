@@ -254,10 +254,12 @@ $sql .= " WHERE t.ref = d.rowid";
 ////
 foreach($search as $key => $val)
 {
-	if ($key == 'status' && $search[$key] == -1) continue;
-	$mode_search=(($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]))?1:0);
-	if ($search[$key] != '') $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
-	if ($search[$key] == 't.ref') $search[$key] = 't,rowid'; 
+	if ($key == 'status' && $search[$key] == -1) continue; // Does nothing ????
+    // Check if we need '=' or 'LIKE' as operator
+	// Note that we need to specifically introduce a condition for t.ref, since it contains an string (VARCHAR in database)
+	$mode_search=(($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]) || $key == 't.ref')?1:0);
+    if ($search[$key] != '') $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
+	if ($search[$key] == 't.ref') $search[$key] = 't,rowid'; // Always false, checking value against key
 }
 if ($search_all) $sql.= natural_search(array_keys($fieldstosearchall), $search_all);
 // Add where from extra fields
