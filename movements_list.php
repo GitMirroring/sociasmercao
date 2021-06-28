@@ -655,7 +655,7 @@ while($obj = $db->fetch_object($resql))
 }
 
 // Show total line
-if (isset($totalarray['pos']))
+/* if (isset($totalarray['pos']))
 {
 	print '<tr class="liste_total">';
 	$i=0;
@@ -674,7 +674,7 @@ if (isset($totalarray['pos']))
 		}
 	}
 	print '</tr>';
-}
+}*/
 
 // If no record found
 if ($num == 0)
