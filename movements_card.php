@@ -220,7 +220,7 @@ if (empty($reshook))
                    $my_quota_management_system->payQuota($myModAdherents, $object->amount, $object->date_creation);
                }
                $myModAdherents->update($user);
-			   $urltogo = $backtopage = dol_buildpath('/sociasmercao/movements_list.php',1);
+			   $urltogo = $backtopage = dol_buildpath('/sociasmercao/movements_list.php?id=' . $object->ref, 1);
 			   header("Location: ".$urltogo);
 			   exit;		
 		   }
