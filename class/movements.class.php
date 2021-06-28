@@ -821,7 +821,8 @@ class Movements extends CommonObject
         //deposit movements
         10 => $langs->trans("NewDeposit"),
         11 => $langs->trans("ProductBack"),
-        12 => $langs->trans("BottlesBack"),                
+        12 => $langs->trans("BottlesBack"),
+        13 => $langs->trans("NewDepositFromCredit"),
         );
         $this->array_PaymentMovement_type = array(
         0 => $langs->trans("Undefined"),        

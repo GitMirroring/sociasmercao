@@ -121,6 +121,7 @@ OtherPayments = Otros pagos
 NewDeposit = Nuevo depósito
 ProductBack = Devolución productos
 BottlesBack = Devolución envases
+NewDepositFromCredit = Nuevo depósito con tarjeta
 Member = Socia
 
 # custom errors
