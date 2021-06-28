@@ -156,7 +156,7 @@ if (empty($reshook))
 		   elseif ($object->fields[$key]['type']=='datetime') 
 		   {
 			   $value = dol_mktime((GETPOST($key.'hour')?GETPOST($key.'hour'):date('H')), (GETPOST($key.'min')?GETPOST($key.'min'):date('i')), 0, GETPOST($key.'month'), GETPOST($key.'day'), GETPOST($key.'year'));
-		   } 
+		   }
 		   elseif ($object->fields[$key]['type']=='price') 
 		   {
 			   $value = price2num(GETPOST($key));
@@ -200,8 +200,9 @@ if (empty($reshook))
            $myModAdherents->fetch(null,$object->ref);  
            //updating quotas and credits
            $object->credit_prev = $myModAdherents->credit;
-           if($object->amount <= 0) $object->amount = 1;
-           ($action == 'addPayment'?$myModAdherents->credit = $myModAdherents->credit - $object->amount:$myModAdherents->credit = $myModAdherents->credit + $object->amount);        
+           if($object->amount <= 0) $object->amount *= -1;
+           if($action == 'addPayment') $object->amount *= -1;
+           $myModAdherents->credit += $object->amount;        
            $object->credit_final = $myModAdherents->credit;
            $object->quota_type = $myModAdherents->quota_type;
            if($action == 'addPayment') $object->mov_type = 20;	   	
