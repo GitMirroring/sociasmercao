@@ -89,9 +89,9 @@ class Movements extends CommonObject
 		'amount' => array('type'=>'double(10,2)', 'label'=>'Amount', 'enabled'=>1, 'visible'=>1, 'position'=>530, 'notnull'=>1, 'isameasure'=>'1', 'help'=>"Amount",),
 		'fk_soc' => array('type'=>'integer:Societe:societe/class/societe.class.php', 'label'=>'ThirdParty', 'enabled'=>1, 'visible'=>-1, 'position'=>50, 'notnull'=>-1, 'index'=>1, 'help'=>"LinkToThirparty",),
 		'description' => array('type'=>'text', 'label'=>'Description', 'enabled'=>1, 'visible'=>1, 'position'=>520, 'notnull'=>-1,),
-		'date_creation' => array('type'=>'datetime', 'label'=>'DateCreation', 'enabled'=>1, 'visible'=>1, 'position'=>500, 'notnull'=>1,),
+		'date_creation' => array('type'=>'datetime', 'label'=>'DateCreation', 'enabled'=>1, 'visible'=>1, 'position'=>505, 'notnull'=>1,),
 		'tms' => array('type'=>'timestamp', 'label'=>'DateModification', 'enabled'=>1, 'visible'=>-2, 'position'=>501, 'notnull'=>1,),
-		'fk_user_creat' => array('type'=>'integer', 'label'=>'UserAuthor', 'enabled'=>1, 'visible'=>1, 'position'=>505, 'notnull'=>1, 'foreignkey'=>'llx_user.rowid',),
+		'fk_user_creat' => array('type'=>'integer', 'label'=>'UserAuthor', 'enabled'=>1, 'visible'=>1, 'position'=>500, 'notnull'=>1, 'foreignkey'=>'llx_user.rowid',),
 		'fk_user_modif' => array('type'=>'integer', 'label'=>'UserModif', 'enabled'=>1, 'visible'=>-2, 'position'=>511, 'notnull'=>-1,),
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>1, 'visible'=>-2, 'position'=>1000, 'notnull'=>-1,),
 		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>-1, 'position'=>1000, 'notnull'=>0, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Borrador', '1'=>'Activo', '-1'=>'Cancelado')),
@@ -338,6 +338,7 @@ class Movements extends CommonObject
                 $record->credit_final = $obj->credit_final;
                 $record->mov_type = $obj->mov_type;
                 $record->ref = $obj->ref;
+                $record->fields = dol_sort_array($record->fields, 'position');
 
 				//var_dump($record->id);
 				$records[$record->id] = $record;

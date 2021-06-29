@@ -108,6 +108,8 @@ if (empty($action) && empty($id) && empty($ref)) $action='view';
 //$isdraft = (($object->statut == ModAdherents::STATUS_DRAFT) ? 1 : 0);
 //$result = restrictedArea($user, 'sociasmercao', $object->id, '', '', 'fk_soc', 'rowid', $isdraft);
 
+$object->fields = dol_sort_array($object->fields, 'position');
+$arrayfields = dol_sort_array($arrayfields, 'position');
 
 /*
  * Actions
