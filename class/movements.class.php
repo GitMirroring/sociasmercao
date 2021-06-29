@@ -307,7 +307,7 @@ class Movements extends CommonObject
 		$sql .= ' FROM ' . MAIN_DB_PREFIX . $this->table_element. ' as t';
 		$sql .= ' WHERE t.ref = '.$ref;
 
-        $sortfield = 't.date_creation';
+        $sortfield = 't.rowid';
         $sortorder = 'DESC';
         $limit = 5;
 
