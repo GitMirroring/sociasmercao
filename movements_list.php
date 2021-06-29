@@ -87,7 +87,7 @@ $backtopage = GETPOST('backtopage', 'alpha');											// Go back to a dedicate
 $optioncss  = GETPOST('optioncss', 'aZ');												// Option for the css output (always '' except when 'print')
 
 $id			= GETPOST('id', 'int');
-print('$id GETPOST='.$id);
+//print('$id GETPOST='.$id);
 $csv_header = array();
 $csv_data = array();
 
