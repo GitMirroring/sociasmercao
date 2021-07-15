@@ -391,7 +391,11 @@ if (($action == 'newPayment' || $action == 'newDeposit') && $id > 0)
                     if ($cssforfield || $val['css']) print '"';
                     print '>';
 
-                    print $obj->showOutputField($val, $key, $obj->$key);
+                    if (in_array($val['type'], array('date','datetime','timestamp'))) 
+                        print $obj->showOutputField($val, $key, $db->jdate($obj->$key), '');
+                    else 
+                        print $obj->showOutputField($val, $key, $obj->$key);
+                    
                     
                     print '</td>';
                     if (! $i) $totalarray['nbfield']++;
