@@ -361,7 +361,7 @@ class ActionsSociasMercao
              {
                  $MyAdh->fetch(null,$object->id);
                  $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$MyAdh->credit.'" style="font-weight: bold;" readonly></td></tr>';
-                 $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Phone").'</p></td><td><input type="text" name="credit" size="20" value="'.$object->phone.'" style="font-weight: bold;" readonly></td></tr>';
+                 $this->resprints .= '<tr><td>'.$langs->trans("Phone").'</td><td class="valeur">'.$object->phone.'</td></tr>';
                  	
              }
         }
