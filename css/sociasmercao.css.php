@@ -72,6 +72,6 @@ else header('Cache-Control: no-cache');
 ?>
 
 // sociasmercao logo image 
-div.fichier img {
+div.fiche img {
     max-width: 100px;
 }
