@@ -104,12 +104,63 @@ class ActionsSociasMercao
     	
     	$error = 0; // Error counter
 
-       /* TAKING REMOVING; UPDATING DATA FROM ADHERENTS FORM */
-       /* print_r($parameters); print_r($object); echo "action: " . $action; */
-       if (in_array($parameters['currentcontext'], array('membercard')))  
-       {
-           if($action == 'update') //member creation
-           {           	           	   
+        /* TAKING REMOVING; UPDATING DATA FROM ADHERENTS FORM */
+        print_r($parameters); print_r($object); echo "action: " . $action;
+        if (in_array($parameters['currentcontext'], array('membercard')))  
+        {
+            if($action == 'create') //member creation
+            {           	           	   
+                $ToModify = new ModAdherents($this->db);
+                $ToModify->ref = $object->id;
+                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
+            
+                $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
+                $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
+
+                if($ToModify->myIsExistingObject(null, $ToModify->ref))
+                {
+                    $OldAdherent = new ModAdherents($this->db);
+                    $OldAdherent->fetch(NULL,$ToModify->ref);
+                    //recovering original data
+                    $ToModify->id = $OldAdherent->id;
+                    $ToModify->label = $OldAdherent->label;
+                    $ToModify->amount = $OldAdherent->amount;
+                    $ToModify->fk_soc = $OldAdherent->fk_soc;
+                    $ToModify->description = $OldAdherent->description;
+                    $ToModify->note_public = $OldAdherent->note_public;
+                    $ToModify->note_private = $OldAdherent->note_private;
+                    $ToModify->date_creation = $OldAdherent->date_creation;
+                    //no tms needed
+                    $ToModify->fk_user_creat = $OldAdherent->fk_user_creat;
+                    $ToModify->fk_user_modif = $OldAdherent->fk_user_modif;
+                    $ToModify->import_key = $OldAdherent->import_key;
+                    $ToModify->status = $OldAdherent->status;
+                    $ToModify->credit = $OldAdherent->credit;
+                    $ToModify->date_last_quota = $OldAdherent->date_last_quota;
+                
+                    if($OldAdherent->quota_freq != $ToModify->quota_freq || $OldAdherent->quota != $ToModify->quota)
+                    {
+                        $myQuotaManager = new QuotaManagement();
+                        $myQuotaManager->upgradingQuota($ToModify);
+                        if($myQuotaManager->date_last_quota)
+                            $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
+                    }
+
+                    $ToModify->update($user);
+                } 
+                else 
+                {
+                    $ToModify->credit = 0;
+                    $myQuotaManager = new QuotaManagement();
+                    $myQuotaManager->upgradingQuota($ToModify);
+                    if($myQuotaManager->date_last_quota)
+                        $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
+                
+                    $ToModify->create($user);
+                }    
+            } 
+            if($action == 'update') //member creation
+            {           	           	   
                $ToModify = new ModAdherents($this->db);
                $ToModify->ref = $object->id;
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
