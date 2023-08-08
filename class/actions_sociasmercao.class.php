@@ -162,7 +162,11 @@ class ActionsSociasMercao
                     $myQuotaManager->upgradingQuota($ToModify);
                     if($myQuotaManager->date_last_quota)
                         $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
-                
+                    else
+                    {
+                        $now = new DateTime();
+                        $ToModify->date_last_quota = $myQuotaManager->date_last_quota = $now->format('Y-m-d H:i:s');
+                    }
                     $ToModify->create($user);
                 }
             } 
@@ -216,7 +220,11 @@ class ActionsSociasMercao
                     $myQuotaManager->upgradingQuota($ToModify);
                     if($myQuotaManager->date_last_quota)
                         $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
-                   
+                    else
+                    {
+                        $now = new DateTime();
+                        $ToModify->date_last_quota = $myQuotaManager->date_last_quota = $now->format('Y-m-d H:i:s');
+                    }
                     $ToModify->create($user);
                 }        
             }
