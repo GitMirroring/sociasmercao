@@ -116,7 +116,7 @@ class ActionsSociasMercao
             {
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
-                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
+                $ToModify->quota = (GETPOST("quota", 'alpha')?trim(GETPOST("quota", 'alpha')):0);
             
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
@@ -175,7 +175,7 @@ class ActionsSociasMercao
                 dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id); 	           	   
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
-                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
+                $ToModify->quota = trim(GETPOST("quota", 'alpha');
                
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
@@ -408,11 +408,11 @@ class ActionsSociasMercao
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
         if (in_array($parameters['currentcontext'], array('membercard')))  
         {
-        		 $MyAdh = new ModAdherents($this->db);
-             if($action == 'create') //member creation
-             {
-		           $this->resprints .= '<tr><td><p style="color:red">'.$langs->trans("UserCreationExplanation").'</p></td><td>';
-		       }
+        	$MyAdh = new ModAdherents($this->db);
+            if($action == 'create') //member creation
+            {
+		        $this->resprints .= '<tr><td><p style="color:red">'.$langs->trans("UserCreationExplanation").'</p></td><td>';
+		    }
             if($action == 'edit')
             {
              	$MyAdh->fetch(null,$object->id);
@@ -424,8 +424,7 @@ class ActionsSociasMercao
      	        $this->resprints .= '<tr><td>'.$langs->trans("QuotaFreq").'</td><td>';
 		        $this->resprints .= $form->selectarray("QuotaFreq", $MyAdh->array_quota_freq, $id = $MyAdh->quota_freq);
 		        $this->resprints .= "</td></tr>";
-                $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
-                $this->resprints .= '<tr><td> ref: ' .$MyAdh->ref. ' </td></tr>';
+                $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'" min="0"></td></tr>';
                 $results['id'] = $object->id;        
              }
              if($action != 'edit' && $parameters['id'] > 0) //show member card
