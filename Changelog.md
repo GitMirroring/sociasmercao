@@ -1,9 +1,21 @@
-# CHANGELOG MYMODULE FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
+# CHANGELOG SOCIASMERCAO FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
+
+## 0.2 (2023/)
++ BUGFIX: index page logo size.
+
+## 0.1 (2023/)
++ BUGFIX: movements are ordered by id of creation, not by Date.
++ IMPROVE: reordered movements list page, removed 'previous credit field'
++ IMPROVE: simplifying GUI, in new purchase page, the purchase kind is simply new purchase with no other options.
++ IMPROVE: new deposit by credit card option added, new deposit is now new deposit by cash now.
++ IMPROVE: reordered table field of movements in new purchase screen.
++ IMPROVE: in new purchase, in member movements table, the quantity of old purchases is shown as negative values.
++ minimum Dolibarr version needed set to 14.0
 
 ## 0.1.rc2 (2020/02/04)
 + BUGFIX: automatic quotas creation task
 + IMPROVE: custom filters in quotas and movements list added and improved
-+ IMPROVE: automatic movement by default in new deposit and new buy
++ IMPROVE: automatic movement by default in new deposit and new purchase
 + IMPROVE: upgraded translations (es, en, fr)
 
 ## 0.1.rc1 (2019/10/25)
@@ -14,6 +26,7 @@
 
 ```
  Copyright (C) 2019-2020 Pixelada S. Coop. And. <info(at)pixelada(dot)org)>
+ Copyright (C) 2023 Joaquín Cuéllar <joa(dot)cuellar(at)riseup(dot)net)>
  
  This file is part of SociasMercao
  
