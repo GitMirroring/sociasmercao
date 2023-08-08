@@ -105,11 +105,12 @@ class ActionsSociasMercao
     	$error = 0; // Error counter
 
         /* TAKING REMOVING; UPDATING DATA FROM ADHERENTS FORM */
-        print_r($parameters); print_r($object); echo "action: " . $action;
+        // print_r($parameters); print_r($object); echo "action: " . $action;
         if (in_array($parameters['currentcontext'], array('membercard')))  
         {
             if($action == 'create') //member creation
-            {           	           	   
+            {
+                print_r('creating member');
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
                 $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
@@ -160,7 +161,8 @@ class ActionsSociasMercao
                 }    
             } 
             if($action == 'update') //member creation
-            {           	           	   
+            {   
+                print_r('updating member');        	           	   
                $ToModify = new ModAdherents($this->db);
                $ToModify->ref = $object->id;
                $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
