@@ -73,6 +73,6 @@ else header('Cache-Control: no-cache');
 ?>
 
 // sociasmercao logo image 
-table.table-fiche-title img {
+.pictotitle {
     max-width: 100px;
 }
