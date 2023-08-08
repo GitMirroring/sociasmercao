@@ -175,7 +175,7 @@ class ActionsSociasMercao
                 dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id); 	           	   
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
-                $ToModify->quota = trim(GETPOST("quota", 'alpha');
+                $ToModify->quota = trim(GETPOST("quota", 'alpha'));
                
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
