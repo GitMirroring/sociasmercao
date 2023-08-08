@@ -1,5 +1,6 @@
 <?php
 /* Copyright (C) 2019 Pixelada S. Coop. And. <info(at)pixelada(dot)org>
+ * Copyright (C) 2023 Joaquín Cuéllar <joa(dot)cuellar(at)riseup(dot)net>
  *
  * This file is part of SociasMercao
  *
@@ -72,6 +73,6 @@ else header('Cache-Control: no-cache');
 ?>
 
 // sociasmercao logo image 
-div.fiche img {
+table.table-fiche-title img {
     max-width: 100px;
 }
