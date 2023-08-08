@@ -108,22 +108,25 @@ class ActionsSociasMercao
         // print_r($parameters); print_r($object); echo "action: " . $action;
         if (in_array($parameters['currentcontext'], array('membercard')))  
         {
-            dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id); 
-            if($action == 'create') //member creation
+            dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id);
+            /* TODO: Dolibarr limitation, adherents module has no trigger when item is created, only when form is opened
+            so we don't know if adherent is correctly created or not, neither it's id
+            We are going to check is modadherents is creted when it's going to be edited, creating it then */
+            if($action == 'edit') //member edition
             {
-                print_r('creating member');
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
                 $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
             
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
-
-                if($ToModify->myIsExistingObject(null, $ToModify->ref))
+                $ret = $ToModify->myIsExistingObject(null, $ToModify->ref);
+                if($ret > 0)
                 {
                     dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id); 
                     $OldAdherent = new ModAdherents($this->db);
                     $OldAdherent->fetch(NULL,$ToModify->ref);
+                    dol_syslog("DEBUG: action '$action' updating old modadherent id=".$OldAdherent->id);
                     //recovering original data
                     $ToModify->id = $OldAdherent->id;
                     $ToModify->label = $OldAdherent->label;
@@ -151,8 +154,9 @@ class ActionsSociasMercao
 
                     $ToModify->update($user);
                 } 
-                else 
+                else if($ret == 0)
                 {
+                    dol_syslog("DEBUG: action '$action' creating new modadherent");
                     $ToModify->credit = 0;
                     $myQuotaManager = new QuotaManagement();
                     $myQuotaManager->upgradingQuota($ToModify);
@@ -160,7 +164,7 @@ class ActionsSociasMercao
                         $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
                 
                     $ToModify->create($user);
-                }    
+                }
             } 
             if($action == 'update') //member creation
             {   
@@ -171,11 +175,12 @@ class ActionsSociasMercao
                
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
-
-                if($ToModify->myIsExistingObject(null, $ToModify->ref))
+                $ret = $ToModify->myIsExistingObject(null, $ToModify->ref);
+                if($ret > 0)
                 {
                     $OldAdherent = new ModAdherents($this->db);
                     $OldAdherent->fetch(NULL,$ToModify->ref);
+                    dol_syslog("DEBUG: action '$action' updating old modadherent id=".$OldAdherent->id); 
                     //recovering original data
                     $ToModify->id = $OldAdherent->id;
                     $ToModify->label = $OldAdherent->label;
@@ -203,8 +208,9 @@ class ActionsSociasMercao
 
                     $ToModify->update($user);
                 } 
-                else 
+                else if( $ret == 0)
                 {
+                    dol_syslog("DEBUG: action '$action' creating new modadherent"); 
                     $ToModify->credit = 0;
                     $myQuotaManager = new QuotaManagement();
                     $myQuotaManager->upgradingQuota($ToModify);
@@ -216,11 +222,12 @@ class ActionsSociasMercao
             }
            //delete member
            elseif($action=='confirm_delete' && $user->rights->adherent->supprimer && $parameters['confirm'] == 'yes')
-           {
-               $ToModify = new ModAdherents($this->db);
-               $ToModify->fetch(NULL,$object->id);
-               $result = $ToModify->delete($user);
-               //TODO: and what to do with it's quotas???
+           {   
+                $ToModify = new ModAdherents($this->db);
+                $ToModify->fetch(NULL,$object->id);
+                dol_syslog("DEBUG: action '$action' deleting old modadherent id=".$ToModify->id);
+                $result = $ToModify->delete($user);
+                //TODO: and what to do with it's quotas???
            }		
        }
        /* print_r($parameters); print_r($object); echo "action: " . $action; */
