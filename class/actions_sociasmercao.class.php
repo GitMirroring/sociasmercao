@@ -108,6 +108,7 @@ class ActionsSociasMercao
         // print_r($parameters); print_r($object); echo "action: " . $action;
         if (in_array($parameters['currentcontext'], array('membercard')))  
         {
+            dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id); 
             if($action == 'create') //member creation
             {
                 print_r('creating member');
@@ -120,7 +121,7 @@ class ActionsSociasMercao
 
                 if($ToModify->myIsExistingObject(null, $ToModify->ref))
                 {
-                    dol_syslog("Trigger for action '$action' launched. id=".$object->id); 
+                    dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id); 
                     $OldAdherent = new ModAdherents($this->db);
                     $OldAdherent->fetch(NULL,$ToModify->ref);
                     //recovering original data
@@ -163,7 +164,7 @@ class ActionsSociasMercao
             } 
             if($action == 'update') //member creation
             {   
-                dol_syslog("Trigger for action '$action' launched. id=".$object->id); 	           	   
+                dol_syslog("DEBUG: Trigger for action '$action' launched. id=".$object->id); 	           	   
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
                 $ToModify->quota = 	trim(GETPOST("quota", 'alpha'));
