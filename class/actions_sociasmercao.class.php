@@ -424,7 +424,7 @@ class ActionsSociasMercao
      	           $this->resprints .= '<tr><td>'.$langs->trans("QuotaFreq").'</td><td>';
 		           $this->resprints .= $form->selectarray("QuotaFreq", $MyAdh->array_quota_freq, $id = $MyAdh->quota_freq);
 		           $this->resprints .= "</td></tr>";
-                   $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
+                   // $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
                    $this->resprints .= '<p> cuota: ' .$MyAdh->quota. ' </p>';
                    $results['id'] = $object->id;        
              }
