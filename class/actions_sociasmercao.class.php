@@ -413,20 +413,20 @@ class ActionsSociasMercao
              {
 		           $this->resprints .= '<tr><td><p style="color:red">'.$langs->trans("UserCreationExplanation").'</p></td><td>';
 		       }
-             if($action == 'edit')
-             {
-             	  $MyAdh->fetch(null,$object->id);
-             	  $form = new Form($this->db);
+            if($action == 'edit')
+            {
+             	$MyAdh->fetch(null,$object->id);
+             	$form = new Form($this->db);
 
-		           $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
-		           $this->resprints .= $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->quota_type);
-		           $this->resprints .= "</td></tr>";
-     	           $this->resprints .= '<tr><td>'.$langs->trans("QuotaFreq").'</td><td>';
-		           $this->resprints .= $form->selectarray("QuotaFreq", $MyAdh->array_quota_freq, $id = $MyAdh->quota_freq);
-		           $this->resprints .= "</td></tr>";
-                   $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
-                   $this->resprints .= '<tr><td> cuota: ' .$MyAdh->quota. ' </td></tr>';
-                   $results['id'] = $object->id;        
+		        $this->resprints .= '<tr><td>'.$langs->trans("QuotaType").'</td><td>';
+		        $this->resprints .= $form->selectarray("QuotaType", $MyAdh->array_quota_type, $id = $MyAdh->quota_type);
+		        $this->resprints .= "</td></tr>";
+     	        $this->resprints .= '<tr><td>'.$langs->trans("QuotaFreq").'</td><td>';
+		        $this->resprints .= $form->selectarray("QuotaFreq", $MyAdh->array_quota_freq, $id = $MyAdh->quota_freq);
+		        $this->resprints .= "</td></tr>";
+                $this->resprints .= '<tr><td>'.$langs->trans("MemberQuota").'</td><td><input type="number" name="quota" size="20" value="'.(GETPOST('quota', 'alpha')?GETPOST('quota', 'alpha'):$MyAdh->quota).'"></td></tr>';
+                $this->resprints .= '<tr><td> ref: ' .$MyAdh->ref. ' </td></tr>';
+                $results['id'] = $object->id;        
              }
              if($action != 'edit' && $parameters['id'] > 0) //show member card
              {
