@@ -284,9 +284,9 @@ $reshook=$hookmanager->executeHooks('printFieldListGroupBy',$parameters);    // 
 $sql.=$hookmanager->resPrint;
 $sql=preg_replace('/, $/','', $sql);
 */
-
+dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 $sql.=$db->order($sortfield,$sortorder);
-
+dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 // Count total nb of records
 $nbtotalofrecords = '';
 if (empty($conf->global->MAIN_DISABLE_FULL_SCANLIST))
