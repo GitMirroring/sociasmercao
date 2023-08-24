@@ -430,7 +430,7 @@ class ActionsSociasMercao
              {
                  $MyAdh->fetch(null,$object->id);
                  // we want to show the adherent credit here
-                 $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$MyAdh->credit.'" style="font-weight: bold;" readonly></td></tr>';                 	
+                 $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$MyAdh->credit.'" style="font-weight: bold;" readonly></td></tr>';
              }
              else
              {
@@ -452,6 +452,7 @@ class ActionsSociasMercao
                         $newModAdherent->date_last_quota = $myQuotaManager->date_last_quota = $now->format('Y-m-d H:i:s');
                     }
                     $newModAdherent->create($user);
+                    $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$newModAdherent->credit.'" style="font-weight: bold;" readonly></td></tr>';
                 }
              }
         }
