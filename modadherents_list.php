@@ -261,7 +261,6 @@ foreach($search as $key => $val)
 	// $mode_search=(($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]))?1:0);
     if ($search[$key] != '') $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
 }
-dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 if ($search_all) $sql.= natural_search(array_keys($fieldstosearchall), $search_all);
 // Add where from extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_sql.tpl.php';
@@ -285,7 +284,6 @@ $reshook=$hookmanager->executeHooks('printFieldListGroupBy',$parameters);    // 
 $sql.=$hookmanager->resPrint;
 $sql=preg_replace('/, $/','', $sql);
 */
-dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 $sql.=$db->order($sortfield,$sortorder);
 // Count total nb of records
 $nbtotalofrecords = '';
