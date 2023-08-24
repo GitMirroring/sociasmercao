@@ -432,6 +432,28 @@ class ActionsSociasMercao
                  // we want to show the adherent credit here
                  $this->resprints .= '<tr><td><p style="font-weight:bold;">'.$langs->trans("Credit").'</p></td><td><input type="text" name="credit" size="20" value="'.$MyAdh->credit.'" style="font-weight: bold;" readonly></td></tr>';                 	
              }
+             else
+             {
+                $newModAdherent = new ModAdherents($this->db);
+                $newModAdherent->ref = $object->id;
+        
+                $ret = $newModAdherent->myIsExistingObject(null, $object->id);
+                if ($ret == 0)
+                {
+                    dol_syslog("DEBUG: -in formObjectOptions hook- action '$action' creating new modadherent");
+                    $newModAdherent->credit = 0;
+                    $myQuotaManager = new QuotaManagement();
+                    $myQuotaManager->upgradingQuota($newModAdherent);
+                    if($myQuotaManager->date_last_quota)
+                        $newModAdherent->date_last_quota = $myQuotaManager->date_last_quota;
+                    else
+                    {
+                        $now = new DateTime();
+                        $newModAdherent->date_last_quota = $myQuotaManager->date_last_quota = $now->format('Y-m-d H:i:s');
+                    }
+                    $newModAdherent->create($user);
+                }
+             }
         }
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
         if (in_array($parameters['currentcontext'], array('somecontext1','somecontext2')))	    // do something only for the context 'somecontext1' or 'somecontext2'
