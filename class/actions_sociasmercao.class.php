@@ -178,7 +178,6 @@ class ActionsSociasMercao
                 $ToModify->quota = trim(GETPOST("quota", 'alpha'));
                 if(!isset($ToModify->quota) || empty($ToModify->quota))
                     $ToModify->quota = 0;
-                dol_syslog("DEBUG: action '$action' quota = ". $ToModify->quota); 
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
                 $ret = $ToModify->myIsExistingObject(null, $ToModify->ref);
@@ -186,7 +185,6 @@ class ActionsSociasMercao
                 {
                     $OldAdherent = new ModAdherents($this->db);
                     $OldAdherent->fetch(NULL,$ToModify->ref);
-                    dol_syslog("DEBUG: action '$action' updating old modadherent id=".$OldAdherent->id); 
                     //recovering original data
                     $ToModify->id = $OldAdherent->id;
                     $ToModify->label = $OldAdherent->label;
@@ -211,7 +209,6 @@ class ActionsSociasMercao
                         if($myQuotaManager->date_last_quota)
                             $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
                     }
-                    dol_syslog("DEBUG: action '$action' final quota = ". $ToModify->quota);
                     $ToModify->update($user);
                 } 
                 else if( $ret == 0)
