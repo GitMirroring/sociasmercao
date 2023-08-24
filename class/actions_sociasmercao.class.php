@@ -178,6 +178,7 @@ class ActionsSociasMercao
                 $ToModify->quota = trim(GETPOST("quota", 'alpha'));
                 if(!isset($ToModify->quota))
                     $ToModify->quota = 0;
+                dol_syslog("DEBUG: action '$action' quota = ". $ToModify->quota); 
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
                 $ret = $ToModify->myIsExistingObject(null, $ToModify->ref);
@@ -210,7 +211,7 @@ class ActionsSociasMercao
                         if($myQuotaManager->date_last_quota)
                             $ToModify->date_last_quota = $myQuotaManager->date_last_quota;
                     }
-
+                    dol_syslog("DEBUG: action '$action' final quota = ". $ToModify->quota);
                     $ToModify->update($user);
                 } 
                 else if( $ret == 0)
