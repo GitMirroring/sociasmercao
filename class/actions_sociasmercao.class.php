@@ -176,7 +176,8 @@ class ActionsSociasMercao
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
                 $ToModify->quota = trim(GETPOST("quota", 'alpha'));
-               
+                if(!isset($ToModify->quota))
+                    $ToModify->quota = 0;
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
                 $ToModify->quota_freq = (int)trim(GETPOST("QuotaFreq", 'alpha'));
                 $ret = $ToModify->myIsExistingObject(null, $ToModify->ref);
