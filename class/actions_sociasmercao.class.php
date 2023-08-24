@@ -176,7 +176,7 @@ class ActionsSociasMercao
                 $ToModify = new ModAdherents($this->db);
                 $ToModify->ref = $object->id;
                 $ToModify->quota = trim(GETPOST("quota", 'alpha'));
-                if(!isset($ToModify->quota))
+                if(!isset($ToModify->quota) || empty($ToModify->quota))
                     $ToModify->quota = 0;
                 dol_syslog("DEBUG: action '$action' quota = ". $ToModify->quota); 
                 $ToModify->quota_type = (int)trim(GETPOST("QuotaType", 'alpha'));
