@@ -259,8 +259,8 @@ foreach($search as $key => $val)
 	// Note that we need to specifically introduce a condition for t.ref, since it contains an string (VARCHAR in database)
 	$mode_search=(($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]) || $key == 't.ref')?1:0);
     if ($search[$key] != '') $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
-	if ($search[$key] == 't.ref') $search[$key] = 't,rowid'; // Always false, checking value against key
 }
+dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 if ($search_all) $sql.= natural_search(array_keys($fieldstosearchall), $search_all);
 // Add where from extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_sql.tpl.php';
@@ -286,7 +286,6 @@ $sql=preg_replace('/, $/','', $sql);
 */
 dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 $sql.=$db->order($sortfield,$sortorder);
-dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 // Count total nb of records
 $nbtotalofrecords = '';
 if (empty($conf->global->MAIN_DISABLE_FULL_SCANLIST))
