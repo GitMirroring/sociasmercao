@@ -259,6 +259,7 @@ foreach($search as $key => $val)
 	// Note that we need to specifically introduce a condition for t.ref, since it contains an string (VARCHAR in database)
 	$mode_search=(($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key]) || $key == 't.ref')?1:0);
     if ($search[$key] != '') $sql.=natural_search($key, $search[$key], (($key == 'status')?2:$mode_search));
+	if ( $key == 't.ref') $value = strval($value);
 }
 dol_syslog("DEBUG: listing adherents sql = ". $sql); 
 if ($search_all) $sql.= natural_search(array_keys($fieldstosearchall), $search_all);
