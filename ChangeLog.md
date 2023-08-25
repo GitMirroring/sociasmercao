@@ -1,7 +1,12 @@
 # CHANGELOG SOCIASMERCAO FOR <a href="https://www.dolibarr.org">DOLIBARR ERP CRM</a>
 
-## 0.2 (2023/)
-+ BUGFIX: index page logo size.
+## 0.2 (2023/08/23)
++ FIX: index page logo size.
++ FIX: modadherent created always now when an adherent is, not using two steps.
++ FIX: permissions working now.
++ FIX: quota and credit can't be now nulls, default is 0.
++ FIX: some minor fixes.
++ IMPROVE: some code cleaning.
 
 ## 0.1 (2023/)
 + BUGFIX: movements are ordered by id of creation, not by Date.
