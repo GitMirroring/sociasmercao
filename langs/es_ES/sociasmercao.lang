@@ -27,8 +27,8 @@ SociasMercaoArea = ¡Bienvenida a Socias Mercao!
 Load = Carga
 
 # Module permissions
-Read movements of SociasMercao = Consultar movimientos de socias con SociasMercao
-Create/Update movements of SociasMercao = Crear nuevas compras o depósitos de socias con SociasMercao
+PerReadMovements = Consultar movimientos de socias con SociasMercao
+PerCreateMovements = Crear nuevas compras o depósitos de socias con SociasMercao
 
 #
 # Admin page

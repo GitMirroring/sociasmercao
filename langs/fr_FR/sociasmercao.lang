@@ -27,8 +27,8 @@ SociasMercaoArea = ¡Bienvenue à Socias Mercao!
 Load = Charger
 
 # Module permissions
-Read movements of SociasMercao = Read movements of SociasMercao
-Create/Update movements of SociasMercao = Create/Update movements of SociasMercao
+PerReadMovements = Read movements of SociasMercao
+PerCreateMovements = Create/Update movements of SociasMercao
 
 #
 # Page d'administration
