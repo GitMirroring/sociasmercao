@@ -23,7 +23,12 @@
 ModuleMyModuleName = SociasMercao
 # Module description 'ModuleMyModuleDesc'
 ModuleMyModuleDesc = SociasMercao is a Dolibarr's module for advanced adherents management, adding them a quota that can be used to buy products. 
-SociasMercaoArea = ¡Welcome to SociasMercao! 
+SociasMercaoArea = ¡Welcome to SociasMercao!
+
+# Module permissions
+Read movements of SociasMercao = Read movements of SociasMercao
+Create/Update movements of SociasMercao = Create/Update movements of SociasMercao
+
 
 #
 # Admin page
@@ -36,6 +41,12 @@ MYMODULE_MYPARAM1Tooltip = My param 1 tooltip
 MYMODULE_MYPARAM2=My param 2
 MYMODULE_MYPARAM2Tooltip=My param 2 tooltip
 
+#
+# Help page
+#
+SociasMercaoHelp = Help with SociasMercao
+main_help_header1 = How to obtain help
+main_help_paragraph1 = Sociasmercao is a communitary dolibarr's module supported and developed by people from the Social Market of Córdoba -La Tejedora-, feel free to improve it, and please, share back your changes.
 
 #
 # About page

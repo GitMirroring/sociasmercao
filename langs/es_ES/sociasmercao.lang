@@ -26,6 +26,10 @@ ModuleMyModuleDesc = SociasMercao es un módulo para la gestión de cuotas de so
 SociasMercaoArea = ¡Bienvenida a Socias Mercao!
 Load = Carga
 
+# Module permissions
+Read movements of SociasMercao = Consultar movimientos de socias con SociasMercao
+Create/Update movements of SociasMercao = Crear nuevas compras o depósitos de socias con SociasMercao
+
 #
 # Admin page
 #
@@ -37,6 +41,13 @@ cronJobQuota = Actualizar cuotas domiciliadas automáticamente
 cronJobQuotaTooltip = Si es distinto de 0, cada mes se dará por domiciliada la cuota de una socia con esa opción de pago. Si es 0, este procedimiento no es automático.
 cronJobQuotaLastDate = Fecha de la última actualización
 cronJobQuotaLastDateTooltip = Registro de la última fecha en que se actualizaron las cuotas.
+
+#
+# Help page
+#
+SociasMercaoHelp = Ayuda con SociasMercao
+main_help_header1 = Como obtener ayuda
+main_help_paragraph1 = Sociasmercao es un módulo de Dolibarr desarrollado de forma comunitaria por participantes del Mercao social de Córdoba, La Tejedora. , siéntete libre de mejorarlo, pero por favor, comparte los cambios que veas.
 
 #
 # About page

@@ -26,12 +26,23 @@ ModuleMyModuleDesc = SociasMercao est un module de Dolibarr, pensé pour une ges
 SociasMercaoArea = ¡Bienvenue à Socias Mercao!
 Load = Charger
 
+# Module permissions
+Read movements of SociasMercao = Read movements of SociasMercao
+Create/Update movements of SociasMercao = Create/Update movements of SociasMercao
+
 #
 # Page d'administration
 #
 MyModuleSetup = Configuration du module MyModule
 Settings = Réglages
 MyModuleSetupPage = Page de configuration du module MyModule
+
+#
+# Help page
+#
+SociasMercaoHelp = Help with SociasMercao
+main_help_header1 = How to obtain help
+main_help_paragraph1 = Sociasmercao is a communitary dolibarr's module supported and developed by people from the Social Market of Córdoba -La Tejedora-, feel free to improve it, and please, share back your changes.
 
 #
 # Page À propos
