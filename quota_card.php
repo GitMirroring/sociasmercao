@@ -69,6 +69,7 @@ require_once __DIR__ . '/class/movements.class.php';
 
 // Load translation files required by the page
 $langs->loadLangs(array("sociasmercao@sociasmercao","other"));
+if (! $user->rights->sociasmercao->write) accessforbidden();
 
 // Get parameters
 $id			= GETPOST('id', 'int');
