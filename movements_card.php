@@ -71,7 +71,7 @@ require_once __DIR__ . '/class/quotamanagement.class.php';
 // Load translation files required by the page
 $langs->loadLangs(array("sociasmercao@sociasmercao","other"));
 
-if (! $user->rights->sociasmercao->write) accessforbidden();
+if (! $user->rights->sociasmercao->edit) accessforbidden();
 
 // Get parameters
 $id			= GETPOST('id', 'int');
@@ -571,7 +571,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
 	{
     $langs->load("projects");
     $morehtmlref.='<br>'.$langs->trans('Project') . ' ';
-    if ($user->rights->sociasmercao->write)
+    if ($user->rights->sociasmercao->edit)
     {
     if ($action != 'classify')
     $morehtmlref.='<a href="' . $_SERVER['PHP_SELF'] . '?action=classify&amp;id=' . $object->id . '">' . img_edit($langs->transnoentitiesnoconv('SetProject')) . '</a> : ';
@@ -637,7 +637,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
             print '<a class="butAction" href="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . '&action=presend&mode=init#formmailbeforetitle">' . $langs->trans('SendMail') . '</a>'."\n";
 
             // Modify
-    		if ($user->rights->sociasmercao->write)
+    		if ($user->rights->sociasmercao->edit)
     		{
     			print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?id='.$object->id.'&amp;action=edit">'.$langs->trans("Modify").'</a>'."\n";
     		}
@@ -647,13 +647,13 @@ if ($object->id > 0 && (empty($action) || ($action != 'newDeposit' && $action !=
     		}
 
     		// Clone
-    		if ($user->rights->sociasmercao->write)
+    		if ($user->rights->sociasmercao->edit)
     		{
     			print '<div class="inline-block divButAction"><a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?id=' . $object->id . '&amp;socid=' . $object->socid . '&amp;action=clone&amp;object=order">' . $langs->trans("ToClone") . '</a></div>';
     		}
 
     		/*
-              if ($user->rights->sociasmercao->write)
+              if ($user->rights->sociasmercao->edit)
               {
               if ($object->status == 1)
               {
