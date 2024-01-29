@@ -127,8 +127,8 @@ if (empty($reshook))
 {
 	$error=0;
 
-	$permissiontoadd = $user->rights->sociasmercao->movements;
-	$permissiontodelete = $user->rights->sociasmercao->movements || ($permissiontoadd && $object->status == 0);
+	$permissiontoadd = $user->rights->sociasmercao->edit;
+	$permissiontodelete = $user->rights->sociasmercao->edit || ($permissiontoadd && $object->status == 0);
    //$backurlforlist = dol_buildpath('/sociasmercao/movements_list.php',1);
 	//if (empty($backtopage)) {
 	    //if (empty($id)) $backtopage = $backurlforlist;
