@@ -119,8 +119,8 @@ if (empty($reshook))
 {
 	$error=0;
 
-	$permissiontoadd = $user->rights->sociasmercao->write;
-	$permissiontodelete = $user->rights->sociasmercao->write || ($permissiontoadd && $object->status == 0);
+	$permissiontoadd = $user->rights->sociasmercao->edit;
+	$permissiontodelete = $user->rights->sociasmercao->edit || ($permissiontoadd && $object->status == 0);
     	$backurlforlist = dol_buildpath('/sociasmercao/modadherents_list.php',1);
 	if (empty($backtopage)) {
 	    if (empty($id)) $backtopage = $backurlforlist;
@@ -305,7 +305,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	{
 	    $langs->load("projects");
 	    $morehtmlref.='<br>'.$langs->trans('Project') . ' ';
-	    if ($user->rights->sociasmercao->write)
+	    if ($user->rights->sociasmercao->edit)
 	    {
 	        if ($action != 'classify')
 	            $morehtmlref.='<a href="' . $_SERVER['PHP_SELF'] . '?action=classify&amp;id=' . $object->id . '">' . img_edit($langs->transnoentitiesnoconv('SetProject')) . '</a> : ';
@@ -371,7 +371,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
             print '<a class="butAction" href="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . '&action=presend&mode=init#formmailbeforetitle">' . $langs->trans('SendMail') . '</a>'."\n";
 
             // Modify
-    		if ($user->rights->sociasmercao->write)
+    		if ($user->rights->sociasmercao->edit)
     		{
     			print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?id='.$object->id.'&amp;action=edit">'.$langs->trans("Modify").'</a>'."\n";
     		}
@@ -381,13 +381,13 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
     		}
 
     		// Clone
-    		if ($user->rights->sociasmercao->write)
+    		if ($user->rights->sociasmercao->edit)
     		{
     			print '<div class="inline-block divButAction"><a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?id=' . $object->id . '&amp;socid=' . $object->socid . '&amp;action=clone&amp;object=order">' . $langs->trans("ToClone") . '</a></div>';
     		}
 
     		/*
-    		if ($user->rights->sociasmercao->write)
+    		if ($user->rights->sociasmercao->edit)
     		{
     			if ($object->status == 1)
     		 	{
