@@ -119,13 +119,9 @@ if (! $sortfield) $sortfield="t.".key($object->fields);   // Set here default se
 if (! $sortorder) $sortorder="ASC";
 
 // Security check
-$socid=0;
-if ($user->societe_id > 0)	// Protection if external user
-{
-	//$socid = $user->societe_id;
-	accessforbidden();
-}
-//$result = restrictedArea($user, 'mymodule', $id, '');
+// Protection if external user
+if ($user->societe_id > 0)	accessforbidden();
+if (empty($conf->sociasmercao->enabled)) accessforbidden('Module not enabled');
 
 // Initialize array of search criterias
 $search_all=trim(GETPOST("search_all", 'alpha'));
@@ -226,9 +222,6 @@ if (empty($reshook))
 	$uploaddir = $conf->sociasmercao->dir_output;
 	include DOL_DOCUMENT_ROOT.'/core/actions_massactions.inc.php';
 }
-
-
-
 /*
  * View
  */
@@ -419,20 +412,6 @@ print '<input type="submit" class="button" name="search_member" value="' .$langs
 print '</td>';
 print "</tr> \n";
 print '</table>'."\n";
-
-$newcardbutton='';
-//if ($user->rights->mymodule->creer)
-//{
-//	$newcardbutton='<a class="butActionNew" href="myobject_card.php?action=create&backtopage='.urlencode($_SERVER['PHP_SELF']).'"><span class="valignmiddle text-plus-circle">'.$langs->trans('New').'</span>';
-//	$newcardbutton.= '<span class="fa fa-plus-circle valignmiddle"></span>';
-//	$newcardbutton.= '</a>';
-//}
-//else
-//{
-//    $newcardbutton='<a class="butActionNewRefused" href="#"><span class="valignmiddle text-plus-circle">'.$langs->trans('New').'</span>;
-//    $newcardbutton.= '<span class="fa fa-plus-circle valignmiddle"></span>';
-//    $newcardbutton.= '</a>';
-//}
 
 $export_button = '<a class="butActionNew" href="class/export.php" target="_blank"><span class="valignmiddle text-plus-circle">'.$langs->trans('Export').'</span>';
 $export_button .= '<span class="fa fa-floppy-o valignmiddle"></span>';

@@ -127,7 +127,6 @@ if (! $sortorder) $sortorder="ASC";
 $socid=0;
 if ($user->societe_id > 0)	// Protection if external user
 {
-	//$socid = $user->societe_id;
 	accessforbidden();
 }
 //$result = restrictedArea($user, 'mymodule', $id, '');
@@ -523,12 +522,7 @@ if ($enablepermissioncheck) {
 
 // Security check (enable the most restrictive one)
 if ($user->socid > 0) accessforbidden();
-//if ($user->socid > 0) accessforbidden();
-//$socid = 0; if ($user->socid > 0) $socid = $user->socid;
-//$isdraft = (($object->status == $object::STATUS_DRAFT) ? 1 : 0);
-//restrictedArea($user, $object->element, 0, $object->table_element, '', 'fk_soc', 'rowid', $isdraft);
 if (empty($conf->sociasmercao->enabled)) accessforbidden('Module not enabled');
-if (!$permissiontoadd) accessforbidden();
 
 // Hook fields
 $parameters=array('arrayfields'=>$arrayfields,'param'=>$param,'sortfield'=>$sortfield,'sortorder'=>$sortorder);
