@@ -381,7 +381,7 @@ class QuotaManagement
                     $amount_to_pay = -1;
                 }
                 $my_quota->date_payment = $date_payment;
-                $amount_to_pay = $amount_to_pay - (real)$my_quota->quota;
+                $amount_to_pay = $amount_to_pay - (float)$my_quota->quota;
                 if($my_quota->update($user))
                     $error = 0;
                 
