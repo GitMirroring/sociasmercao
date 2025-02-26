@@ -55,8 +55,25 @@ header('Content-Type: application/javascript');
 // You can use CTRL+F5 to refresh your browser cache.
 if (empty($dolibarr_nocache)) header('Cache-Control: max-age=3600, public, must-revalidate');
 else header('Cache-Control: no-cache');
+
 ?>
 
 /* Javascript library of module SociasMercao */
 
+<?php
+// Cabecera para indicar que es un archivo JavaScript
+header("Content-Type: application/javascript");
+?>
 
+function toggleSolution(element) {
+    var solutionBox = element.querySelector(".solution-content");
+    var arrow = element.querySelector(".arrow");
+
+    if (solutionBox.style.display === "none" || solutionBox.style.display === "") {
+        solutionBox.style.display = "block";
+        arrow.innerHTML = "▼"; // Flecha hacia abajo cuando está abierto
+    } else {
+        solutionBox.style.display = "none";
+        arrow.innerHTML = "▶"; // Flecha hacia la derecha cuando está cerrado
+    }
+}
