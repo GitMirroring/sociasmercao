@@ -76,9 +76,10 @@ From your browser:
 Copyright
 -----------------
 
-Copyright (C) 2019, the developers:
+Copyright (C) 2019-2024:
 
-+  Pixelada S. Coop. And. <info(at)pixelada(dot)org>
++ Pixelada S. Coop. And. <info(at)pixelada(dot)org>
++ Joaquín Cuéllar <joa(at)riseup(dot)org>
 
 License
 --------
