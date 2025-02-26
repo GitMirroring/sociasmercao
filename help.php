@@ -46,17 +46,49 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php';
 // Secure user access
 if (! $user->rights->sociasmercao->read) accessforbidden();
 
+
 /*
  * View
  */
 
- llxHeader("",$langs->trans("SociasMercaoHelp"));
+llxHeader("",$langs->trans("SociasMercaoHelp"));
+
+print '<div class="help-intro">';
+print '<h2>' .$langs->trans("main_help_header1"). '</h2>';
+print '<p> ' .$langs->trans("main_help_paragraph1"). '</p>';
+
+print '<div class="help-container">';
+
+// Lista de problemas y soluciones
+$helpItems = [
+    "No puedo acceder al módulo" => "Verifica que tu usuario tenga los permisos adecuados en Dolibarr. Si el problema persiste, contacta con el administrador.",
+    "No puedo ver mis compras" => "Asegúrate de que tu usuario tenga los permisos correctos en Dolibarr. También puedes intentar cerrar sesión y volver a entrar.",
+    "No se guardan mis cambios" => "Verifica que tu sesión no haya caducado y que tienes permisos de escritura en los módulos adecuados.",
+    "No se guardan mi pagos" => "Verifica que tu sesión no haya caducado y que tienes permisos de escritura en los módulos adecuados.",
+];
+
+foreach ($helpItems as $title => $solution) {
+    print '<div class="help-item" onclick="toggleSolution(this)">'; 
+    print '  <div class="help-header">'; 
+    print '    <span class="arrow">▶</span>';
+    print '    <span class="help-title-text">'.$title.'</span>';
+    print '  </div>';
+    print '  <div class="help-line"></div>'; // Línea separadora
+    print '  <div class="solution-content">'; 
+    print '    <p><strong>Posible solución:</strong> '.$solution.'</p>';
+    print '  </div>';
+    print '</div>';
+}
+
+print '</div>'; // Cierre de help-container
+print '</div>'; // Cierre de help-intro
+
+print '<script type="text/javascript" src="'.DOL_URL_ROOT.'/sociasmercao/js/sociasmercao.js.php"></script>';
+
+llxFooter();
 
 
- print '<div class="help-intro">';
- 
- print '<h2>' .$langs->trans("main_help_header1"). '</h2>';
- print '<p> ' .$langs->trans("main_help_paragraph1"). '</p>';
+
  /*
     better using external url!
     feedback email contact also.
